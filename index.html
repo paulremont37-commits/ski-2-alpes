@@ -86,7 +86,7 @@ legend{padding:0;margin-bottom:12px;font:700 27px/1.1 "Barlow Condensed","Arial 
     <fieldset><legend>Combien on est</legend><div class="num"><button type="button" id="less" aria-label="Une personne de moins">−</button><output id="n">6</output><button type="button" id="more" aria-label="Une personne de plus">+</button></div></fieldset>
   </div>
   <fieldset><legend>Ton forfait, 6 jours</legend><div class="opt" id="pass"></div></fieldset>
-  <fieldset><legend>Ton matériel chez Versant Nord, 6 jours</legend><div class="opt" id="kit"></div></fieldset>
+  <fieldset><legend>Ton matériel chez Versant Nord, 6 jours</legend><p style="margin:0 0 14px">La couleur, c'est ton niveau, comme les pistes : <b>bleu</b> si tu débutes, <b>rouge</b> si tu te débrouilles, <b>noir</b> si tu skies bien partout.</p><div class="opt" id="kit"></div></fieldset>
 </div></section>
 
 <style>
@@ -133,7 +133,7 @@ const P=[
 {id:'gb',t:'Full Grand-Bornand',y:221,o:260,d:'90 km de pistes. Prix au guichet, moins cher en ligne si on achète tôt.'},
 {id:'lc',t:'Full La Clusaz',y:275,o:275,d:'125 km de pistes avec Manigod. Prix en ligne, 10 jours avant.'},
 {id:'33',t:'3 jours + 3 jours',y:283.5,o:305.7,d:'Trois jours dans chaque station, avec deux forfaits séparés.'}];
-const K=[['bleu','Ski Bleu',130,'Skis et chaussures'],['rouge','Ski Rouge',159,'Skis et chaussures'],['noir','Ski Noir',183,'Skis et chaussures'],['srouge','Snowboard Rouge',157,'Pack complet'],['snoir','Snowboard Noir',175,'Pack complet'],['non',"J'ai mon matériel",0,'Rien à louer']];
+const K=[['bleu','Ski Bleu',130,'Niveau débutant. Skis et chaussures.'],['rouge','Ski Rouge',159,'Niveau intermédiaire. Skis et chaussures.'],['noir','Ski Noir',183,'Bon niveau. Skis et chaussures.'],['srouge','Snowboard Rouge',157,'Niveau débutant à intermédiaire. Pack complet.'],['snoir','Snowboard Noir',175,'Bon niveau. Pack complet.'],['non',"J'ai mon matériel",0,'Rien à louer.']];
 const $=s=>document.querySelector(s),val=n=>$(`input[name=${n}]:checked`).value;
 const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
 let n=6;
