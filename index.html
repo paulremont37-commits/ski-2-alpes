@@ -71,8 +71,14 @@ legend{padding:0;margin-bottom:12px;font:700 27px/1.1 "Barlow Condensed","Arial 
 .seg input:checked+span{background:var(--ink);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .num{display:flex;gap:10px;align-items:center}
-.num button{width:48px;height:48px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 26px/1 Barlow,sans-serif;cursor:pointer}
+.num button{flex:none;width:48px;height:48px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 26px/1 Barlow,sans-serif;cursor:pointer}
 .num output{min-width:58px;text-align:center;font:700 38px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.note{margin:0 0 14px}
+details{margin-top:12px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fld{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:end}
+.fld label{display:grid;gap:6px;font-weight:600}
+.fld input{width:100%;min-height:46px;padding:8px 12px;border:2px solid #7d93a8;border-radius:8px;background:#fff;color:var(--ink);font:17px Barlow,system-ui,sans-serif}
 .two{display:flex;flex-wrap:wrap;gap:0 56px}
 </style>
 <main>
@@ -87,18 +93,33 @@ legend{padding:0;margin-bottom:12px;font:700 27px/1.1 "Barlow Condensed","Arial 
   </div>
   <fieldset><legend>Ton forfait, 6 jours</legend><div class="opt" id="pass"></div></fieldset>
   <fieldset><legend>Ton matériel chez Versant Nord, 6 jours</legend><p style="margin:0 0 14px">La couleur, c'est ton niveau, comme les pistes : <b>bleu</b> si tu débutes, <b>rouge</b> si tu te débrouilles, <b>noir</b> si tu skies bien partout.</p><div class="opt" id="kit"></div></fieldset>
+  <fieldset><legend>La route depuis Tours</legend>
+    <p class="note">Environ 605 km et 6 h de route. L'essence et le péage de toutes les voitures sont partagés entre tout le monde.</p>
+    <div class="opt" id="road"></div>
+    <div class="num" style="margin-top:16px"><button type="button" id="pless" aria-label="Une personne de moins par voiture">−</button><output id="pc">4</output><button type="button" id="pmore" aria-label="Une personne de plus par voiture">+</button><span>par voiture au maximum, soit <b id="cars"></b></span></div>
+    <details><summary>Changer l'essence, le péage ou la distance</summary><div class="fld">
+      <label for="f-c">Consommation (L/100 km)<input id="f-c" type="number" inputmode="decimal" min="2" max="25" step="any"></label>
+      <label for="f-l">Prix du litre (€)<input id="f-l" type="number" inputmode="decimal" min="0.5" max="5" step="any"></label>
+      <label for="f-t">Péage, un aller (€)<input id="f-t" type="number" inputmode="decimal" min="0" max="200" step="any"></label>
+      <label for="f-k">Distance, un aller (km)<input id="f-k" type="number" inputmode="decimal" min="1" max="2000" step="any"></label>
+    </div></details>
+  </fieldset>
+  <fieldset><legend>Les courses au chalet, 7 jours</legend><div class="opt" id="food"></div></fieldset>
+  <fieldset><legend>Le midi sur les pistes, 6 jours</legend><div class="opt" id="lunch"></div></fieldset>
+  <fieldset><legend>En plus, si tu veux</legend><div class="opt" id="extra"></div></fieldset>
 </div></section>
 
 <style>
 .res{background:var(--red);color:#fff}
-.res .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 36px;align-items:end}
-.res .big{display:block;white-space:nowrap;font-size:clamp(46px,7vw,64px);font-weight:700}
-.res .in>div:first-child .big{font-size:clamp(64px,8vw,88px)}
+.res .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 60px;align-items:center}
+.res .big{display:block;white-space:nowrap;font-size:clamp(72px,12vw,120px);font-weight:700}
+.res dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px}
+.res dt,.res dd{margin:0;padding:8px 0;border-bottom:1px solid #ffffff66}
+.res dd{font-weight:600;text-align:right;white-space:nowrap}
 </style>
-<section class="band res" aria-live="polite"><div class="in">
-  <div><span class="big" id="pp"></span><span id="det"></span></div>
-  <div><span class="big" id="tot"></span><span id="totl"></span></div>
-  <div><span class="big" id="car"></span><span>à 5 par voiture, plutôt 4 avec les skis et les sacs</span></div>
+<section class="band res" id="total"><div class="in">
+  <div aria-live="polite"><span class="big" id="pp"></span><p>par personne pour toute la semaine, environ. Le chalet est gratuit.</p><p id="totl" style="margin-top:12px"></p></div>
+  <dl id="lines"></dl>
 </div></section>
 
 <style>
@@ -113,7 +134,7 @@ ol b{font:700 25px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
     <li><b>Tout de suite</b><p>Chacun dit s'il vient, s'il a une voiture, et quel forfait il préfère. On skie tous au même endroit, donc on choisit ensemble.</p></li>
     <li><b>Cette semaine</b><p>Appeler Versant Nord au <a href="tel:+33450321002">04 50 32 10 02</a> pour réserver le matériel de tout le monde et demander un prix de groupe.</p></li>
     <li><b>Avant le 21 janvier</b><p>Acheter les forfaits en ligne. <a href="https://pass.legrandbornand.com/fr/tarifs">Au Grand-Bornand</a>, plus on s'y prend tôt, moins c'est cher. <a href="https://forfait.laclusaz.com/fr/tarifs-forfait-la-clusaz">À La Clusaz</a>, il faut au moins 10 jours d'avance pour payer 275 € au lieu de 285&nbsp;€.</p></li>
-    <li><b>Avant de partir</b><p>Pneus neige ou chaînes dans chaque voiture. Récupérer les skis à Thônes, 48 avenue d'Annecy, le samedi en arrivant : le magasin est ouvert jusqu'à 19 h le week-end.</p></li>
+    <li><b>Avant de partir</b><p>Pneus neige ou chaînes dans chaque voiture. Partir de Tours avant 11 h pour récupérer les skis à Thônes, 48 avenue d'Annecy, le samedi en arrivant : le magasin est ouvert jusqu'à 19 h le week-end.</p></li>
   </ol>
 </div></section>
 </main>
@@ -123,8 +144,8 @@ footer{background:var(--ink);color:#fff}
 footer p+p{margin-top:12px}
 </style>
 <footer class="band"><div class="in">
-  <p><b>Non compris :</b> essence, parking en station, courses, casque et assurance ski.</p>
-  <p>Prix relevés le 27 décembre 2026. Matériel : tarifs affichés en magasin, à confirmer avec Versant Nord. Il n'y a plus de forfait commun aux deux stations cette saison.</p>
+  <p><b>D'où viennent les chiffres.</b> Forfaits, matériel, parking et essence (1,90 € le litre de SP95-E10) : prix relevés le 27 décembre 2026. Péage : environ 62 € l'aller par l'A71, l'A79 et l'A40. Consommation comptée : 7 L aux 100. Pistes : 15 km l'aller.</p>
+  <p><b>À prendre comme des estimations :</b> courses, restos, casque, assurance et apéros. Parking : 5 € par jour et par voiture à La Clusaz, en réservant en ligne avec le forfait ; rien de compté au Grand-Bornand, à vérifier. Matériel : tarifs affichés en magasin, à confirmer avec Versant Nord. Il n'y a plus de forfait commun aux deux stations cette saison.</p>
 </div></footer>
 
 <script>
@@ -134,27 +155,55 @@ const P=[
 {id:'lc',t:'Full La Clusaz',y:275,o:275,d:'125 km de pistes avec Manigod. Prix en ligne, 10 jours avant.'},
 {id:'33',t:'3 jours + 3 jours',y:283.5,o:305.7,d:'Trois jours dans chaque station, avec deux forfaits séparés.'}];
 const K=[['bleu','Ski Bleu',130,'Niveau débutant. Skis et chaussures.'],['rouge','Ski Rouge',159,'Niveau intermédiaire. Skis et chaussures.'],['noir','Ski Noir',183,'Bon niveau. Skis et chaussures.'],['srouge','Snowboard Rouge',157,'Niveau débutant à intermédiaire. Pack complet.'],['snoir','Snowboard Noir',175,'Bon niveau. Pack complet.'],['non',"J'ai mon matériel",0,'Rien à louer.']];
+const R=[['oui','Je pars avec le groupe','','Essence et péage, aller et retour.'],['non2','Je viens par mes moyens',0,'Seule la montée aux pistes est comptée.']];
+const F=[['f8','Petit budget',8,'Pâtes, riz, on cuisine tout.'],['f12','Normal',12,'Petit-déj, pique-nique et dîner.'],['f18','On se fait plaisir',18,'Avec raclette et fondue.']];
+const L=[['l0','Pique-nique',0,'Déjà compté dans les courses.'],['l2','Deux restos',40,'Deux midis à 20 €, pique-nique le reste.'],['l6','Resto tous les midis',120,'Six midis à 20 €.']];
+const X=[['x1','Casque',18,'En location, 3 € par jour. Prix à demander.'],['x2','Assurance ski',21,'Secours sur piste et soins, 3,50 € par jour.'],['x3','Apéros et sorties',40,'Budget pour la semaine.']];
 const $=s=>document.querySelector(s),val=n=>$(`input[name=${n}]:checked`).value;
 const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
-let n=6;
-$('#pass').innerHTML=P.map((p,i)=>`<label><input type="radio" name="p" id="p-${p.id}" value="${p.id}"${i?'':' checked'}><b>${p.t}</b><b data-e="${p.id}"></b><span><strong data-p="${p.id}"></strong> ${p.d}</span></label>`).join('');
-$('#kit').innerHTML=K.map((k,i)=>`<label><input type="radio" name="k" id="k-${k[0]}" value="${k[0]}"${i===1?' checked':''}><b>${k[1]}</b><b data-e="${k[0]}"></b><span>${k[2]?`<strong>${eur(k[2])}.</strong> `:''}${k[3]}</span></label>`).join('');
-try{const o=JSON.parse(localStorage.getItem('chalet'));if(o){for(const id of o.on||[]){const e=document.getElementById(id);if(e?.type==='radio')e.checked=true}if(o.n>=1&&o.n<=16)n=Math.round(o.n)}}catch{}
+const DEF={c:7,l:1.9,t:62,k:605};
+let n=6,pc=4;
+const cards=(box,name,list,def)=>{$(box).innerHTML=list.map(k=>`<label><input type="${name==='x'?'checkbox':'radio'}" name="${name}" id="${name}-${k[0]}" value="${k[0]}"${k[0]===def?' checked':''}><b>${k[1]}</b><b data-e="${name}-${k[0]}"></b><span>${typeof k[2]==='number'&&k[2]?`<strong>${eur(k[2])}${name==='f'?' par jour':''}.</strong> `:''}${k[3]}</span></label>`).join('')};
+$('#pass').innerHTML=P.map((p,i)=>`<label><input type="radio" name="p" id="p-${p.id}" value="${p.id}"${i?'':' checked'}><b>${p.t}</b><b data-e="p-${p.id}"></b><span><strong data-p="${p.id}"></strong> ${p.d}</span></label>`).join('');
+cards('#kit','k',K,'rouge');cards('#road','r',R,'oui');cards('#food','f',F,'f12');cards('#lunch','l',L,'l0');cards('#extra','x',X,'');
+for(const f in DEF)$('#f-'+f).value=DEF[f];
+try{const o=JSON.parse(localStorage.getItem('chalet'));if(o){
+  for(const id of o.on||[]){const e=document.getElementById(id);if(e&&/radio|checkbox/.test(e.type))e.checked=true}
+  if(o.n>=1&&o.n<=16)n=Math.round(o.n);if(o.pc>=2&&o.pc<=5)pc=Math.round(o.pc);
+  for(const f in DEF)if(o.f&&+o.f[f]>=0&&o.f[f]!=='')$('#f-'+f).value=+o.f[f];
+}}catch{}
+const num=f=>{const e=$('#f-'+f),v=parseFloat(e.value);return v>=+e.min&&v<=+e.max?v:DEF[f]};
+const state=()=>({a:val('a'),p:val('p'),k:val('k'),r:val('r'),f:val('f'),l:val('l'),x:[...document.querySelectorAll('input[name=x]:checked')].map(e=>e.value)});
+const get=(list,id)=>list.find(z=>z[0]===id);
+function parts(st){
+  const p=P.find(z=>z.id===st.p),cars=Math.ceil(n/pc),km=num('c')/100*num('l'),pk={gb:0,lc:30,'33':15}[st.p];
+  return [['Forfait 6 jours',st.a==='1'?p.y:p.o],['Matériel',get(K,st.k)[2]],
+    ['Route depuis Tours, aller et retour',st.r==='oui'?cars*2*(num('k')*km+num('t'))/n:0],
+    [pk?'Montée aux pistes et parking':'Montée aux pistes',cars*(6*30*km+pk)/n],
+    ['Courses, 7 jours',get(F,st.f)[2]*7],['Midis au resto',get(L,st.l)[2]],
+    ...X.filter(z=>st.x.includes(z[0])).map(z=>[z[1],z[2]])];
+}
+const sum=st=>Math.round(parts(st).reduce((t,z)=>t+z[1],0));
 function draw(){
-  const young=val('a')==='1',cost=p=>young?p.y:p.o,p=P.find(x=>x.id===val('p')),k=K.find(x=>x[0]===val('k')),one=cost(p)+k[2],c=Math.ceil(n/5);
-  const gap=(id,x,ref,on)=>{const d=Math.round((x-ref)*100)/100;$(`[data-e="${id}"]`).textContent=on?'Choisi':d?(d>0?'+ ':'− ')+eur(Math.abs(d)):'Même prix'};
-  P.forEach(x=>{$(`[data-p="${x.id}"]`).textContent=eur(cost(x))+'.';gap(x.id,cost(x),cost(p),x===p)});
-  K.forEach(x=>gap(x[0],x[2],k[2],x===k));
+  const st=state(),one=sum(st),cars=Math.ceil(n/pc);
+  P.forEach(x=>$(`[data-p="${x.id}"]`).textContent=eur(st.a==='1'?x.y:x.o)+'.');
+  document.querySelectorAll('[data-e]').forEach(b=>{
+    const i=document.getElementById(b.dataset.e),on=i.checked,g=i.name;
+    const d=g==='x'?get(X,i.value)[2]:sum({...st,[g]:i.value})-one;
+    b.textContent=g==='x'?(on?'Ajouté':'+ '+eur(d)):on?'Choisi':d?(d>0?'+ ':'− ')+eur(Math.abs(d)):'Même prix';
+  });
   $('#n').textContent=n;$('#less').disabled=n<=1;$('#more').disabled=n>=16;
+  $('#pc').textContent=pc;$('#pless').disabled=pc<=2;$('#pmore').disabled=pc>=5;$('#cars').textContent=cars>1?`${cars} voitures`:'1 voiture';
   $('#pp').textContent=eur(one);
-  $('#det').textContent=`par personne : ${eur(cost(p))} de forfait${k[2]?` et ${eur(k[2])} de matériel`:', sans location'}. Le chalet est gratuit.`;
-  $('#tot').textContent=eur(Math.round(one*n));$('#totl').textContent=n>1?`pour ${n}, si tout le monde prend la même chose`:'pour une personne';
-  $('#car').textContent=c>1?`${c} voitures`:'1 voiture';
-  try{localStorage.setItem('chalet',JSON.stringify({n,on:[...document.querySelectorAll('input:checked')].map(e=>e.id)}))}catch{}
+  $('#totl').textContent=n>1?`Soit ${eur(one*n)} pour ${n}, dans ${cars>1?cars+' voitures':'une voiture'}, si tout le monde choisit pareil.`:'';
+  $('#lines').innerHTML=parts(st).filter(z=>z[1]>0).map(z=>`<dt>${z[0]}</dt><dd>${eur(Math.round(z[1]))}</dd>`).join('');
+  try{localStorage.setItem('chalet',JSON.stringify({n,pc,f:Object.fromEntries(Object.keys(DEF).map(f=>[f,$('#f-'+f).value])),on:[...document.querySelectorAll('input:checked')].map(e=>e.id)}))}catch{}
 }
 document.addEventListener('change',draw);
-$('#less').onclick=()=>{n=Math.max(1,n-1);draw()};
-$('#more').onclick=()=>{n=Math.min(16,n+1);draw()};
+document.querySelectorAll('.fld input').forEach(i=>i.oninput=draw);
+const step=(id,f)=>$(id).onclick=()=>{f();draw()};
+step('#less',()=>n=Math.max(1,n-1));step('#more',()=>n=Math.min(16,n+1));
+step('#pless',()=>pc=Math.max(2,pc-1));step('#pmore',()=>pc=Math.min(5,pc+1));
 draw();
 }
 </script>
