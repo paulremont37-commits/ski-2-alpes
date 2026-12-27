@@ -137,12 +137,14 @@ const K=[['bleu','Ski Bleu',130,'Skis et chaussures'],['rouge','Ski Rouge',159,'
 const $=s=>document.querySelector(s),val=n=>$(`input[name=${n}]:checked`).value;
 const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
 let n=6;
-$('#pass').innerHTML=P.map((p,i)=>`<label><input type="radio" name="p" id="p-${p.id}" value="${p.id}"${i?'':' checked'}><b>${p.t}</b><b data-p="${p.id}"></b><span>${p.d}</span></label>`).join('');
-$('#kit').innerHTML=K.map((k,i)=>`<label><input type="radio" name="k" id="k-${k[0]}" value="${k[0]}"${i===1?' checked':''}><b>${k[1]}</b><b>${eur(k[2])}</b><span>${k[3]}</span></label>`).join('');
+$('#pass').innerHTML=P.map((p,i)=>`<label><input type="radio" name="p" id="p-${p.id}" value="${p.id}"${i?'':' checked'}><b>${p.t}</b><b data-e="${p.id}"></b><span><strong data-p="${p.id}"></strong> ${p.d}</span></label>`).join('');
+$('#kit').innerHTML=K.map((k,i)=>`<label><input type="radio" name="k" id="k-${k[0]}" value="${k[0]}"${i===1?' checked':''}><b>${k[1]}</b><b data-e="${k[0]}"></b><span>${k[2]?`<strong>${eur(k[2])}.</strong> `:''}${k[3]}</span></label>`).join('');
 try{const o=JSON.parse(localStorage.getItem('chalet'));if(o){for(const id of o.on||[]){const e=document.getElementById(id);if(e?.type==='radio')e.checked=true}if(o.n>=1&&o.n<=16)n=Math.round(o.n)}}catch{}
 function draw(){
   const young=val('a')==='1',cost=p=>young?p.y:p.o,p=P.find(x=>x.id===val('p')),k=K.find(x=>x[0]===val('k')),one=cost(p)+k[2],c=Math.ceil(n/5);
-  P.forEach(x=>$(`[data-p="${x.id}"]`).textContent=eur(cost(x)));
+  const gap=(id,x,ref,on)=>{const d=Math.round((x-ref)*100)/100;$(`[data-e="${id}"]`).textContent=on?'Choisi':d?(d>0?'+ ':'− ')+eur(Math.abs(d)):'Même prix'};
+  P.forEach(x=>{$(`[data-p="${x.id}"]`).textContent=eur(cost(x))+'.';gap(x.id,cost(x),cost(p),x===p)});
+  K.forEach(x=>gap(x[0],x[2],k[2],x===k));
   $('#n').textContent=n;$('#less').disabled=n<=1;$('#more').disabled=n>=16;
   $('#pp').textContent=eur(one);
   $('#det').textContent=`par personne : ${eur(cost(p))} de forfait${k[2]?` et ${eur(k[2])} de matériel`:', sans location'}. Le chalet est gratuit.`;
