@@ -131,7 +131,7 @@ body.sel footer{padding-bottom:110px}
 </style>
 <section class="band cha" id="chalet"><div class="in">
   <h2>Ou le chalet à Thônes, logement gratuit</h2>
-  <p class="lead">On peut y dormir jusqu'à 20, donc tout le monde peut venir. On monte skier en voiture, à une dizaine de kilomètres. Il n'y a plus de forfait commun aux deux stations cette saison : pour faire les deux, on achète trois jours dans chacune. L'essence et le parking ne sont pas comptés.</p>
+  <p class="lead">On peut y dormir jusqu'à 16, donc tout le monde peut venir. On monte skier en voiture, à une dizaine de kilomètres. Il n'y a plus de forfait commun aux deux stations cette saison : pour faire les deux, on achète trois jours dans chacune. L'essence et le parking ne sont pas comptés.</p>
   <div id="chl"></div>
   <div class="vn">
     <p><b>Skis chez Versant Nord, à Thônes.</b> 48 avenue d'Annecy, <a href="tel:+33450321002">04 50 32 10 02</a>, tous les jours en hiver. Leurs prix ne sont pas publiés : tant qu'on ne les a pas, la page reprend 82 ou 140 € comme estimation.</p>
@@ -261,7 +261,7 @@ const C=[
 {id:'chalet-gb',t:'Full Grand-Bornand',f:221,fx:'221 €, 6 jours au Grand-Bornand, tarif 12-25 ans',u:'https://pass.legrandbornand.com/fr/tarifs',i:['221 € au guichet, tarif 12-25 ans','Moins cher en ligne si on achète tôt','90 km de pistes']},
 {id:'chalet-lc',t:'Full La Clusaz',f:275,fx:'275 €, 6 jours à La Clusaz, réservé 10 jours avant',u:'https://forfait.laclusaz.com/fr/tarifs-forfait-la-clusaz',i:['275 € en ligne 10 jours avant, sinon 285 €','Pas de tarif jeune sur 6 jours','125 km de pistes avec Manigod']},
 {id:'chalet-33',t:'3 jours + 3 jours',f:283.5,fx:'157,50 € (3 jours à La Clusaz) + 126 € (3 jours au Grand-Bornand)',u:'',i:['La Clusaz, 3 jours : 157,50 €','Grand-Bornand, 3 jours : 126 €, tarif 12-25 ans','Les deux domaines dans la semaine']}
-].map(d=>({...d,ch:1,tot:0,max:20,p:[],l:'Thônes, une dizaine de km des pistes, en voiture',mn:'À faire nous-mêmes',pk:'Au chalet'}));
+].map(d=>({...d,ch:1,tot:0,max:16,p:[],l:'Thônes, une dizaine de km des pistes, en voiture',mn:'À faire nous-mêmes',pk:'Au chalet'}));
 const $=s=>document.querySelector(s),val=n=>+$(`input[name=${n}]:checked`).value,eur=x=>x.toLocaleString('fr-FR')+' €';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const url=u=>/^https?:\/\//i.test(u||'')?u:'';
@@ -298,7 +298,7 @@ function draw(){
     r.querySelectorAll('img').forEach(i=>i.onerror=()=>{i.remove();if(!r.children.length)b.classList.add('off')});
   });
   $('#chl').innerHTML=C.map(d=>`<article><div class="top"><h3>${d.t}</h3><div><span class="big">${eur(price(d,n))}</span><small>par personne</small></div></div>
-  <p class="sub">${s?(vn()===null?`Avec skis à ${eur(s)}, prix estimé`:`Avec skis Versant Nord à ${eur(vn())}`):'Sans les skis'}. Même prix par personne, de 4 à 20.</p>
+  <p class="sub">${s?(vn()===null?`Avec skis à ${eur(s)}, prix estimé`:`Avec skis Versant Nord à ${eur(vn())}`):'Sans les skis'}. Même prix par personne, de 4 à 16.</p>
   <ul>${d.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="go2"><button class="btn" data-c="${d.id}"></button>${d.u?`<a class="go" href="${d.u}" target="_blank" rel="noopener">Voir le forfait</a>`:''}</div></article>`).join('');
   compare();
 }
@@ -315,7 +315,7 @@ function compare(){
     $('#cmp').innerHTML=`<thead><tr><td></td>${S.map(d=>`<th scope="col">${d.p[0]?`<img src="${d.p[0]}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${d.ch?'Chalet, ':''}${esc(d.ch?d.t.toLowerCase().replace('grand-bornand','Grand-Bornand').replace('la clusaz','La Clusaz'):d.t)}</th>`).join('')}</tr></thead><tbody>`+
     [4,5,6].map(q=>row(`À ${q}`,d=>d.max<q?'<span style="font-size:17px;font-family:Barlow,sans-serif;font-weight:400">Trop petit</span>':eur(price(d,q))+(k>1&&price(d,q)===low(q)?'<em>Le moins cher</em>':''),q===n?'cur':'')).join('')+
     row('Logement, total',d=>d.ch?'Gratuit':eur(d.tot))+row('Forfait',d=>d.fx||'190 €, 6 jours aux 2 Alpes, carte étudiante comprise')+
-    row('Skis',d=>d.ch?'Versant Nord à Thônes, '+(vn()===null?'prix à demander':eur(vn())):'En station, 82 ou 140 €')+row('Couchages',d=>d.ch?"Jusqu'à 20":d.max)+
+    row('Skis',d=>d.ch?'Versant Nord à Thônes, '+(vn()===null?'prix à demander':eur(vn())):'En station, 82 ou 140 €')+row('Couchages',d=>d.ch?"Jusqu'à 16":d.max)+
     row('Surface',d=>d.m?`${d.m} m²${d.max>=n?`, soit ${(d.m/n).toLocaleString('fr-FR',{maximumFractionDigits:1})} m² chacun`:''}${k>1&&d.m===wide?'<em>Le plus grand</em>':''}`:na)+
     row('Situation',d=>esc(d.l)||na)+row('Dates',d=>d.me?'À vérifier':d.da||'Du sam. 30 janvier au sam. 6 février')+
     row('Ménage',d=>d.me?'À vérifier':d.mn)+row('Parking',d=>d.pk||na)+
