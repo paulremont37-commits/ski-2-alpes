@@ -24,7 +24,8 @@ a{color:inherit}a[href^="tel"]{white-space:nowrap}
 </head>
 <body>
 <style>
-header{background:var(--sky);color:#fff}
+header{position:relative;background:var(--sky);color:#fff}
+.ver{position:absolute;top:8px;right:14px;font:600 14px/1.2 Barlow,system-ui,sans-serif}
 header .in{padding:clamp(28px,5vw,56px) max(5vw,16px) 0;max-width:1290px}
 h1{font-size:clamp(42px,min(9vw,16vh),88px);font-weight:700}
 header p{font-size:clamp(18px,2.4vw,22px);margin-top:12px}
@@ -39,6 +40,7 @@ nav button:focus-visible{outline-offset:-5px}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
+  <span class="ver">v1.16</span>
   <div class="in"><h1>Le chalet ou les 2 Alpes&nbsp;?</h1>
   <p>Une semaine de ski, fin janvier et début février 2027. Choisis tes options, ton prix suit.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
