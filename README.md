@@ -1,3 +1,3 @@
-# Ski au chalet
+# Ski : chalet ou 2 Alpes
 
-Calcul du prix d'une semaine de ski à Thônes, du 30 janvier au 6 février 2027. Tout est dans `index.html`, sans installation.
+Calcul et comparaison du prix d'une semaine de ski, fin janvier 2027. Tout est dans `index.html`, sans installation.
