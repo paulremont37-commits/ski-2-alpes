@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width">
 <meta name="referrer" content="no-referrer">
 <title>Ski aux 2 Alpes</title>
-<meta name="claude:search" content="Comparateur de logements pour une semaine de ski aux 2 Alpes entre potes. On choisit 4, 5 ou 6 personnes et ses skis, et la page classe six logements avec photos par prix par personne, forfait compris.">
-<meta property="og:title" content="Les 2 Alpes entre potes">
-<meta property="og:description" content="Du 30 janvier au 6 février. Six logements comparés à 4, 5 ou 6, forfait compris.">
+<meta name="claude:search" content="Comparateur de logements pour une semaine de ski aux 2 Alpes entre potes. On choisit 4, 5 ou 6 personnes et ses skis, et la page classe six logements avec photos par prix par personne, forfait compris. Un chalet à Thônes avec trois choix de forfait et un tableau de comparaison complètent la page.">
+<meta property="og:title" content="Les 2 Alpes ou le chalet ?">
+<meta property="og:description" content="Du 30 janvier au 6 février. Six logements aux 2 Alpes et le chalet à Thônes, comparés à 4, 5 ou 6, forfait compris.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--sky:#1f74d1;--ink:#0c2238;--snow:#fff;--ice:#e4f1fc;--red:#d92b2b;--soft:#48607a}
@@ -36,8 +36,8 @@ header svg{display:block;width:100%;height:clamp(190px,32vw,380px);margin-top:-1
 </style>
 <header>
   <div class="in">
-    <h1>Les 2 Alpes entre potes</h1>
-    <p>Du samedi 30 janvier au samedi 6 février 2027. Six jours de ski, à partir de 337&nbsp;€ chacun, logement et forfait compris.</p>
+    <h1>Les 2 Alpes ou le chalet&nbsp;?</h1>
+    <p>Du samedi 30 janvier au samedi 6 février 2027. Six jours de ski, à partir de 221&nbsp;€ chacun au chalet ou 337&nbsp;€ aux 2 Alpes, logement et forfait compris.</p>
   </div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
     <circle cx="930" cy="95" r="46" fill="#fff3c4"/>
@@ -91,9 +91,11 @@ article ul{margin:10px 0 14px;padding-left:20px}
 .btn[aria-pressed=true]{background:var(--ink);color:#fff}
 .btn.del{border-color:var(--red);color:var(--red);margin-top:8px}
 #bar{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;gap:14px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;font-weight:600}
+a[href^="tel"]{white-space:nowrap}
 #bar a{display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;color:var(--ink);text-decoration:none}
 #bar[hidden]{display:none}
 body.sel footer{padding-bottom:110px}
+.sec{margin-top:34px;font-size:clamp(28px,4vw,36px)}
 #small{margin-top:26px;color:var(--soft)}
 </style>
 <main>
@@ -112,8 +114,29 @@ body.sel footer{padding-bottom:110px}
     </div></fieldset>
   </div>
   <p id="sum" aria-live="polite"></p>
+  <h2 class="sec">Les logements aux 2 Alpes</h2>
   <div id="list"></div>
   <p id="small"></p>
+</div></section>
+
+<style>
+.cha{background:var(--ink);color:#fff}
+.cha .lead{margin-top:12px}
+#chl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;margin-top:26px}
+#chl article{background:#fff;color:var(--ink);border-radius:10px;padding:20px}
+#chl .top{margin-top:0}
+.vn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;margin-top:28px;align-items:end}
+.vn label{display:grid;gap:8px;font-weight:600;max-width:360px}
+.vn input{min-height:48px;padding:8px 12px;border:0;border-radius:8px;background:#fff;color:var(--ink);font:17px Barlow,system-ui,sans-serif}
+</style>
+<section class="band cha" id="chalet"><div class="in">
+  <h2>Ou le chalet à Thônes, logement gratuit</h2>
+  <p class="lead">On monte skier en voiture, à une dizaine de kilomètres. Il n'y a plus de forfait commun aux deux stations cette saison : pour faire les deux, on achète trois jours dans chacune. L'essence et le parking ne sont pas comptés.</p>
+  <div id="chl"></div>
+  <div class="vn">
+    <p><b>Skis chez Versant Nord, à Thônes.</b> 48 avenue d'Annecy, <a href="tel:+33450321002">04 50 32 10 02</a>, tous les jours en hiver. Leurs prix ne sont pas publiés : tant qu'on ne les a pas, la page reprend 82 ou 140 € comme estimation.</p>
+    <label for="vn">Prix Versant Nord pour 6 jours, par personne (€)<input id="vn" type="number" inputmode="decimal" min="0" max="999" step="any" placeholder="À demander"></label>
+  </div>
 </div></section>
 
 <style>
@@ -177,7 +200,7 @@ form input{width:100%;min-height:46px;padding:8px 12px;border:2px solid #7d93a8;
 .cost .big{display:block;color:var(--red)}
 </style>
 <section class="band ice"><div class="in">
-  <h2>Le forfait passe de 333 à 190 € avec la carte étudiante</h2>
+  <h2>Aux 2 Alpes, le forfait passe de 333 à 190 € avec la carte étudiante</h2>
   <div class="cost">
     <p><b class="big">25 €</b>La carte U-Glisse, ouverte à tous les étudiants de France. Ce tarif vaut jusqu'à 25 ans inclus.</p>
     <p><b class="big">32,50 €</b>La journée de ski le dimanche 31 janvier.</p>
@@ -193,7 +216,7 @@ ol b{font:700 25px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 @media(max-width:600px){ol li{grid-template-columns:1fr}}
 </style>
 <section class="band"><div class="in">
-  <h2>Ce qu'il faut faire, dans l'ordre</h2>
+  <h2>Si on part aux 2 Alpes, dans l'ordre</h2>
   <ol>
     <li><b>Tout de suite</b><p>Chacun dit oui ou non, et confirme qu'il est étudiant et a 25 ans ou moins.</p></li>
     <li><b>Lundi</b><p>Appeler l'agence Immobilier des Alpes au <a href="tel:+33476803147">04 76 80 31 47</a> pour vérifier le logement, la taxe de séjour, l'acompte et l'annulation.</p></li>
@@ -204,15 +227,24 @@ ol b{font:700 25px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 </div></section>
 </main>
 
+<section class="band ice"><div class="in">
+  <h2>Si on prend le chalet</h2>
+  <ol>
+    <li><b>D'abord</b><p>Vérifier que le chalet est libre et combien de personnes peuvent y dormir.</p></li>
+    <li><b>Cette semaine</b><p>Appeler Versant Nord au <a href="tel:+33450321002">04 50 32 10 02</a> pour un prix de groupe, 6 jours, chaussures comprises.</p></li>
+    <li><b>Avant le 21 janvier</b><p>Acheter les forfaits en ligne. <a href="https://pass.legrandbornand.com/fr/tarifs">Au Grand-Bornand</a>, plus on s'y prend tôt, moins c'est cher. <a href="https://forfait.laclusaz.com/fr/tarifs-forfait-la-clusaz">À La Clusaz</a>, le tarif à 275 € demande au moins 10 jours d'avance.</p></li>
+  </ol>
+</div></section>
+
 <style>
 footer{background:var(--ink);color:#fff}
 footer p+p{margin-top:12px}
 </style>
 <footer class="band"><div class="in">
-  <p><b>Non compris :</b> taxe de séjour, route, courses, casque et assurance.</p>
+  <p><b>Non compris :</b> taxe de séjour, route, essence, parking, courses, casque et assurance.</p>
   <p>Prix et disponibilités relevés le 27 décembre 2026, à revérifier avant de payer. Les photos viennent directement des annonces de l'agence Immobilier des Alpes et de PAP Vacances : il faut internet pour les voir.</p>
 </div></footer>
-<div id="bar" hidden><span id="barT"></span><a href="#comparer">Voir la comparaison</a></div>
+<div id="bar" hidden><span id="barT"></span><a href="#comparer">Comparer</a></div>
 
 <script>
 {
@@ -225,11 +257,18 @@ const D=[
 {id:'alpages-5',l:'Au calme, à 200 m du télécabine du Diable',mn:'Compris (90 €)',pk:'Stationnement libre',t:'Duplex Alpages B',max:5,m:40,tot:908,ok:1,u:A+'location-les2alpes-38',i:['Au calme, à 200 m du télécabine du Diable','Ménage compris (90 €)','Stationnement libre'],p:ag(38,['005','006','007','008','009','010'])},
 {id:'diamant',l:'Centre station, face au Jandri',mn:'Compris (80 €)',pk:'',t:'Appart Le Diamant',max:6,m:36,tot:898,u:A+'location-les2alpes-460-0',i:['Centre station, face au Jandri','Ménage compris (80 €)','Pas réservable en ligne, il faut appeler'],p:ag(460,['001','002','003','004','005','006'])},
 {id:'alpages-6',l:'À 200 m du télémix du Diable',mn:'Compris (90 €)',pk:'Stationnement libre',t:'Grand duplex Alpages B',max:6,m:35,tot:1348,ok:1,u:A+'location-les2alpes-486-0',i:['Rénové en 2025, à 200 m du télémix du Diable','Ménage compris (90 €)','Stationnement libre'],p:ag(486,['001','002','003','004','005','006'])}];
+const C=[
+{id:'chalet-gb',t:'Full Grand-Bornand',f:221,fx:'221 €, 6 jours au Grand-Bornand, tarif 12-25 ans',u:'https://pass.legrandbornand.com/fr/tarifs',i:['221 € au guichet, tarif 12-25 ans','Moins cher en ligne si on achète tôt','90 km de pistes']},
+{id:'chalet-lc',t:'Full La Clusaz',f:275,fx:'275 €, 6 jours à La Clusaz, réservé 10 jours avant',u:'https://forfait.laclusaz.com/fr/tarifs-forfait-la-clusaz',i:['275 € en ligne 10 jours avant, sinon 285 €','Pas de tarif jeune sur 6 jours','125 km de pistes avec Manigod']},
+{id:'chalet-33',t:'3 jours + 3 jours',f:283.5,fx:'157,50 € (3 jours à La Clusaz) + 126 € (3 jours au Grand-Bornand)',u:'',i:['La Clusaz, 3 jours : 157,50 €','Grand-Bornand, 3 jours : 126 €, tarif 12-25 ans','Les deux domaines dans la semaine']}
+].map(d=>({...d,ch:1,tot:0,max:99,p:[],l:'Thônes, une dizaine de km des pistes, en voiture',mn:'À faire nous-mêmes',pk:'Au chalet'}));
 const $=s=>document.querySelector(s),val=n=>+$(`input[name=${n}]:checked`).value,eur=x=>x.toLocaleString('fr-FR')+' €';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const url=u=>/^https?:\/\//i.test(u||'')?u:'';
 let mine=[],sel=[],vu=false;
-const all=()=>[...D,...mine],price=(d,n)=>Math.round(d.tot/n+190+val('s'));
+const all=()=>[...D,...mine,...C],flats=()=>all().filter(d=>!d.ch);
+const vn=()=>{const v=$('#vn').value;return v!==''&&+v>=0?+v:null},skis=d=>val('s')?(d.ch?vn()??val('s'):val('s')):0;
+const price=(d,n)=>Math.round(d.tot/n+(d.f??190)+skis(d));
 function clean(o){ // appart ajouté à la main : on ne garde que des valeurs sûres
   const tot=+o.tot,max=Math.round(+o.max);
   if(!o.t||!(tot>0)||!(max>0))return null;
@@ -238,12 +277,13 @@ function clean(o){ // appart ajouté à la main : on ne garde que des valeurs s�
 function load(o){
   for(const x of o.mine||[]){const c=clean({...x,id:String(x.id).replace(/^x/,'')});if(c&&!mine.some(m=>m.id===c.id))mine.push(c)}
   if(o.sel)sel=o.sel.filter(id=>all().some(d=>d.id===id));
+  if(+o.vn>=0&&o.vn!==null&&o.vn!==undefined)$('#vn').value=+o.vn;
   for(const k of ['n','s']){const e=[...document.querySelectorAll(`input[name=${k}]`)].find(e=>e.value===String(o[k]));if(e)e.checked=true}
 }
-const state=()=>({sel,mine,n:val('n'),s:val('s')});
+const state=()=>({sel,mine,n:val('n'),s:val('s'),vn:vn()});
 function save(){try{localStorage.setItem('ski2a',JSON.stringify(state()))}catch{}}
 function draw(){
-  const n=val('n'),s=val('s'),fit=all().filter(d=>d.max>=n).sort((a,b)=>price(a,n)-price(b,n)),no=all().filter(d=>d.max<n);
+  const n=val('n'),s=val('s'),fit=flats().filter(d=>d.max>=n).sort((a,b)=>price(a,n)-price(b,n)),no=flats().filter(d=>d.max<n);
   $('#sum').textContent=`Prix par personne à ${n}, logement et forfait 6 jours${s?' et skis':''} compris, pour des étudiants de 25 ans ou moins. Du moins cher au plus cher.`;
   $('#list').innerHTML=fit.map(d=>`<article>${d.me?'':`<div class="pic"><div class="reel" tabindex="0" aria-label="Photos : ${d.t}">${d.p.map((u,i)=>`<img src="${u}" alt="${d.t}, photo ${i+1}" referrerpolicy="no-referrer">`).join('')}</div><button class="p" aria-label="Photo précédente">‹</button><button class="n" aria-label="Photo suivante">›</button><div class="none">Photos à voir sur l'annonce</div></div>`}
   <div class="top"><h3>${esc(d.t)}</h3><div><span class="big">${eur(price(d,n))}</span><small>par personne</small></div></div>
@@ -257,26 +297,30 @@ function draw(){
     b.querySelector('.p').onclick=()=>go(-1);b.querySelector('.n').onclick=()=>go(1);
     r.querySelectorAll('img').forEach(i=>i.onerror=()=>{i.remove();if(!r.children.length)b.classList.add('off')});
   });
+  $('#chl').innerHTML=C.map(d=>`<article><div class="top"><h3>${d.t}</h3><div><span class="big">${eur(price(d,n))}</span><small>par personne</small></div></div>
+  <p class="sub">${s?(vn()===null?`Avec skis à ${eur(s)}, prix estimé`:`Avec skis Versant Nord à ${eur(vn())}`):'Sans les skis'}. Même prix à 4, 5 ou 6.</p>
+  <ul>${d.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="go2"><button class="btn" data-c="${d.id}"></button>${d.u?`<a class="go" href="${d.u}" target="_blank" rel="noopener">Voir le forfait</a>`:''}</div></article>`).join('');
   compare();
 }
 function compare(){
   const n=val('n'),S=sel.map(id=>all().find(d=>d.id===id)).filter(Boolean),k=S.length;
   document.querySelectorAll('[data-c]').forEach(b=>{const on=sel.includes(b.dataset.c);b.setAttribute('aria-pressed',on);b.textContent=on?'Enlever':'Comparer'});
   $('#bar').hidden=!k||vu;document.body.classList.toggle('sel',!!k);
-  $('#barT').textContent=k>1?`${k} logements choisis`:'1 logement choisi';
+  $('#barT').textContent=k>1?`${k} options choisies`:"1 option choisie";
   $('#tw').hidden=!k;$('#act').style.display=k?'':'none';
   $('#hint').textContent=!k?'Appuie sur « Comparer » sous les logements qui te plaisent, ils arrivent ici.':k===1?'Ajoute au moins un autre logement pour comparer.':'Prix par personne, forfait compris'+(val('s')?' et skis compris':', sans les skis')+'. Le nombre de personnes choisi plus haut est mis en avant.';
   if(k){
     const row=(h,f,c='')=>`<tr class="${c}"><th scope="row">${h}</th>${S.map(d=>`<td>${f(d)}</td>`).join('')}</tr>`,na='Non indiqué';
     const low=q=>Math.min(...S.filter(d=>d.max>=q).map(d=>price(d,q))),wide=Math.max(...S.map(d=>d.m||0));
-    $('#cmp').innerHTML=`<thead><tr><td></td>${S.map(d=>`<th scope="col">${d.p[0]?`<img src="${d.p[0]}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(d.t)}</th>`).join('')}</tr></thead><tbody>`+
+    $('#cmp').innerHTML=`<thead><tr><td></td>${S.map(d=>`<th scope="col">${d.p[0]?`<img src="${d.p[0]}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${d.ch?'Chalet, ':''}${esc(d.ch?d.t.toLowerCase().replace('grand-bornand','Grand-Bornand').replace('la clusaz','La Clusaz'):d.t)}</th>`).join('')}</tr></thead><tbody>`+
     [4,5,6].map(q=>row(`À ${q}`,d=>d.max<q?'<span style="font-size:17px;font-family:Barlow,sans-serif;font-weight:400">Trop petit</span>':eur(price(d,q))+(k>1&&price(d,q)===low(q)?'<em>Le moins cher</em>':''),q===n?'cur':'')).join('')+
-    row('Total semaine',d=>eur(d.tot))+row('Couchages',d=>d.max)+
+    row('Logement, total',d=>d.ch?'Gratuit':eur(d.tot))+row('Forfait',d=>d.fx||'190 €, 6 jours aux 2 Alpes, carte étudiante comprise')+
+    row('Skis',d=>d.ch?'Versant Nord à Thônes, '+(vn()===null?'prix à demander':eur(vn())):'En station, 82 ou 140 €')+row('Couchages',d=>d.ch?'À confirmer':d.max)+
     row('Surface',d=>d.m?`${d.m} m²${d.max>=n?`, soit ${(d.m/n).toLocaleString('fr-FR',{maximumFractionDigits:1})} m² chacun`:''}${k>1&&d.m===wide?'<em>Le plus grand</em>':''}`:na)+
     row('Situation',d=>esc(d.l)||na)+row('Dates',d=>d.me?'À vérifier':d.da||'Du sam. 30 janvier au sam. 6 février')+
     row('Ménage',d=>d.me?'À vérifier':d.mn)+row('Parking',d=>d.pk||na)+
     row('Disponibilité',d=>d.me?'À vérifier':d.ok?'Affiché libre en ligne':'À confirmer')+
-    row('Annonce',d=>d.u?`<a href="${esc(d.u)}" target="_blank" rel="noopener">Ouvrir</a>`:na)+
+    row('Lien',d=>d.u?`<a href="${esc(d.u)}" target="_blank" rel="noopener">Ouvrir</a>`:na)+
     row('',d=>`<button class="btn" data-r="${d.id}" aria-label="Enlever ${esc(d.t)}">Enlever</button>`)+'</tbody>';
   }
   save();
@@ -301,6 +345,7 @@ $('#add').onsubmit=e=>{
   mine.push(c);sel.push(c.id);e.target.reset();$('#addbox').open=false;draw();$('#msg').textContent=`${c.t} est ajouté à la comparaison.`;$('#comparer').scrollIntoView();
 };
 document.querySelectorAll('.ctl input').forEach(i=>i.onchange=draw);
+$('#vn').onchange=draw;
 function boot(){
   try{const o=JSON.parse(localStorage.getItem('ski2a'));if(o)load(o)}catch{}
   if(location.hash.startsWith('#c='))try{load(JSON.parse(decodeURIComponent(location.hash.slice(3))));history.replaceState(null,'','#comparer');draw();$('#comparer').scrollIntoView();return}catch{}
