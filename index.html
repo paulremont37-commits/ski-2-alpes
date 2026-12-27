@@ -109,10 +109,11 @@ body.sel footer{padding-bottom:110px}
     </div></fieldset>
     <fieldset><legend>Location des skis, 6 jours</legend><div class="seg">
       <label><input type="radio" name="s" id="s0" value="0" checked><span>Sans skis</span></label>
-      <label><input type="radio" name="s" id="s1" value="82"><span>Premier prix, 82 €</span></label>
-      <label><input type="radio" name="s" id="s2" value="140"><span>Bons skis, 140 €</span></label>
+      <label><input type="radio" name="s" id="s1" value="82"><span>Premier prix</span></label>
+      <label><input type="radio" name="s" id="s2" value="140"><span>Bons skis</span></label>
     </div></fieldset>
   </div>
+  <p style="color:var(--soft);margin-bottom:10px">Aux 2 Alpes : 82 € en premier prix, 140 € les bons skis. Au chalet, chez Versant Nord : 130 € ou 159 €.</p>
   <p id="sum" aria-live="polite"></p>
   <h2 class="sec">Les logements aux 2 Alpes</h2>
   <div id="list"></div>
@@ -127,15 +128,20 @@ body.sel footer{padding-bottom:110px}
 #chl .top{margin-top:0}
 .vn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;margin-top:28px;align-items:end}
 .vn label{display:grid;gap:8px;font-weight:600;max-width:360px}
-.vn input{min-height:48px;padding:8px 12px;border:0;border-radius:8px;background:#fff;color:var(--ink);font:17px Barlow,system-ui,sans-serif}
+.vn select{width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:8px;background:#fff;color:var(--ink);font:17px Barlow,system-ui,sans-serif}
 </style>
 <section class="band cha" id="chalet"><div class="in">
   <h2>Ou le chalet à Thônes, logement gratuit</h2>
   <p class="lead">On peut y dormir jusqu'à 16, donc tout le monde peut venir. On monte skier en voiture, à une dizaine de kilomètres. Il n'y a plus de forfait commun aux deux stations cette saison : pour faire les deux, on achète trois jours dans chacune. L'essence et le parking ne sont pas comptés.</p>
   <div id="chl"></div>
   <div class="vn">
-    <p><b>Skis chez Versant Nord, à Thônes.</b> 48 avenue d'Annecy, <a href="tel:+33450321002">04 50 32 10 02</a>, tous les jours en hiver. Leurs prix ne sont pas publiés : tant qu'on ne les a pas, la page reprend 82 ou 140 € comme estimation.</p>
-    <label for="vn">Prix Versant Nord pour 6 jours, par personne (€)<input id="vn" type="number" inputmode="decimal" min="0" max="999" step="any" placeholder="À demander"></label>
+    <p><b>Skis chez Versant Nord, à Thônes.</b> 48 avenue d'Annecy, <a href="tel:+33450321002">04 50 32 10 02</a>, tous les jours en hiver. Prix du magasin pour 6 jours, chaussures comprises : 130 € le pack Bleu, 159 € le Rouge, 183 € le Noir. À plusieurs, demander un prix de groupe.</p>
+    <label for="vn">Matériel au chalet, 6 jours<select id="vn">
+      <option value="">Selon mon choix du haut</option>
+      <option value="130">Pack ski Bleu, 130 €</option><option value="159">Pack ski Rouge, 159 €</option><option value="183">Pack ski Noir, 183 €</option>
+      <option value="157">Pack snowboard Rouge, 157 €</option><option value="175">Pack snowboard Noir, 175 €</option>
+      <option value="106">Skis Bleu sans chaussures, 106 €</option><option value="129">Skis Rouge sans chaussures, 129 €</option><option value="143">Skis Noir sans chaussures, 143 €</option>
+    </select></label>
   </div>
 </div></section>
 
@@ -231,7 +237,7 @@ ol b{font:700 25px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
   <h2>Si on prend le chalet</h2>
   <ol>
     <li><b>D'abord</b><p>Vérifier que le chalet est libre du 30 janvier au 6 février, compter qui vient et le nombre de voitures.</p></li>
-    <li><b>Cette semaine</b><p>Appeler Versant Nord au <a href="tel:+33450321002">04 50 32 10 02</a> pour un prix de groupe, 6 jours, chaussures comprises.</p></li>
+    <li><b>Cette semaine</b><p>Appeler Versant Nord au <a href="tel:+33450321002">04 50 32 10 02</a> pour réserver et demander un prix de groupe, 6 jours, chaussures comprises.</p></li>
     <li><b>Avant le 21 janvier</b><p>Acheter les forfaits en ligne. <a href="https://pass.legrandbornand.com/fr/tarifs">Au Grand-Bornand</a>, plus on s'y prend tôt, moins c'est cher. <a href="https://forfait.laclusaz.com/fr/tarifs-forfait-la-clusaz">À La Clusaz</a>, le tarif à 275 € demande au moins 10 jours d'avance.</p></li>
   </ol>
 </div></section>
@@ -267,7 +273,8 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const url=u=>/^https?:\/\//i.test(u||'')?u:'';
 let mine=[],sel=[],vu=false;
 const all=()=>[...D,...mine,...C],flats=()=>all().filter(d=>!d.ch);
-const vn=()=>{const v=$('#vn').value;return v!==''&&+v>=0?+v:null},skis=d=>val('s')?(d.ch?vn()??val('s'):val('s')):0;
+const vn=()=>+$('#vn').value||null,vs=()=>vn()??(val('s')===82?130:159),skis=d=>val('s')?(d.ch?vs():val('s')):0;
+const kit=()=>[...$('#vn').options].find(e=>e.value===String(vs())).textContent;
 const price=(d,n)=>Math.round(d.tot/n+(d.f??190)+skis(d));
 function clean(o){ // appart ajouté à la main : on ne garde que des valeurs sûres
   const tot=+o.tot,max=Math.round(+o.max);
@@ -277,7 +284,7 @@ function clean(o){ // appart ajouté à la main : on ne garde que des valeurs s�
 function load(o){
   for(const x of o.mine||[]){const c=clean({...x,id:String(x.id).replace(/^x/,'')});if(c&&!mine.some(m=>m.id===c.id))mine.push(c)}
   if(o.sel)sel=o.sel.filter(id=>all().some(d=>d.id===id));
-  if(+o.vn>=0&&o.vn!==null&&o.vn!==undefined)$('#vn').value=+o.vn;
+  if(o.vn&&[...$('#vn').options].some(e=>e.value===String(o.vn)))$('#vn').value=String(o.vn);
   for(const k of ['n','s']){const e=[...document.querySelectorAll(`input[name=${k}]`)].find(e=>e.value===String(o[k]));if(e)e.checked=true}
 }
 const state=()=>({sel,mine,n:val('n'),s:val('s'),vn:vn()});
@@ -298,7 +305,7 @@ function draw(){
     r.querySelectorAll('img').forEach(i=>i.onerror=()=>{i.remove();if(!r.children.length)b.classList.add('off')});
   });
   $('#chl').innerHTML=C.map(d=>`<article><div class="top"><h3>${d.t}</h3><div><span class="big">${eur(price(d,n))}</span><small>par personne</small></div></div>
-  <p class="sub">${s?(vn()===null?`Avec skis à ${eur(s)}, prix estimé`:`Avec skis Versant Nord à ${eur(vn())}`):'Sans les skis'}. Même prix par personne, de 4 à 16.</p>
+  <p class="sub">${s?`Avec Versant Nord : ${kit()}`:'Sans les skis'}. Même prix par personne, de 4 à 16.</p>
   <ul>${d.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="go2"><button class="btn" data-c="${d.id}"></button>${d.u?`<a class="go" href="${d.u}" target="_blank" rel="noopener">Voir le forfait</a>`:''}</div></article>`).join('');
   compare();
 }
@@ -315,7 +322,7 @@ function compare(){
     $('#cmp').innerHTML=`<thead><tr><td></td>${S.map(d=>`<th scope="col">${d.p[0]?`<img src="${d.p[0]}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${d.ch?'Chalet, ':''}${esc(d.ch?d.t.toLowerCase().replace('grand-bornand','Grand-Bornand').replace('la clusaz','La Clusaz'):d.t)}</th>`).join('')}</tr></thead><tbody>`+
     [4,5,6].map(q=>row(`À ${q}`,d=>d.max<q?'<span style="font-size:17px;font-family:Barlow,sans-serif;font-weight:400">Trop petit</span>':eur(price(d,q))+(k>1&&price(d,q)===low(q)?'<em>Le moins cher</em>':''),q===n?'cur':'')).join('')+
     row('Logement, total',d=>d.ch?'Gratuit':eur(d.tot))+row('Forfait',d=>d.fx||'190 €, 6 jours aux 2 Alpes, carte étudiante comprise')+
-    row('Skis',d=>d.ch?'Versant Nord à Thônes, '+(vn()===null?'prix à demander':eur(vn())):'En station, 82 ou 140 €')+row('Couchages',d=>d.ch?"Jusqu'à 16":d.max)+
+    row('Skis',d=>d.ch?'Versant Nord à Thônes, '+(val('s')||vn()?kit():'130 à 183 €'):'En station, 82 ou 140 €')+row('Couchages',d=>d.ch?"Jusqu'à 16":d.max)+
     row('Surface',d=>d.m?`${d.m} m²${d.max>=n?`, soit ${(d.m/n).toLocaleString('fr-FR',{maximumFractionDigits:1})} m² chacun`:''}${k>1&&d.m===wide?'<em>Le plus grand</em>':''}`:na)+
     row('Situation',d=>esc(d.l)||na)+row('Dates',d=>d.me?'À vérifier':d.da||'Du sam. 30 janvier au sam. 6 février')+
     row('Ménage',d=>d.me?'À vérifier':d.mn)+row('Parking',d=>d.pk||na)+
@@ -345,7 +352,7 @@ $('#add').onsubmit=e=>{
   mine.push(c);sel.push(c.id);e.target.reset();$('#addbox').open=false;draw();$('#msg').textContent=`${c.t} est ajouté à la comparaison.`;$('#comparer').scrollIntoView();
 };
 document.querySelectorAll('.ctl input').forEach(i=>i.onchange=draw);
-$('#vn').onchange=draw;
+$('#vn').onchange=()=>{if(vn()&&!val('s'))$('#s'+([130,106].includes(vn())?1:2)).checked=true;draw()};
 function boot(){
   try{const o=JSON.parse(localStorage.getItem('ski2a'));if(o)load(o)}catch{}
   if(location.hash.startsWith('#c='))try{load(JSON.parse(decodeURIComponent(location.hash.slice(3))));history.replaceState(null,'','#comparer');draw();$('#comparer').scrollIntoView();return}catch{}
