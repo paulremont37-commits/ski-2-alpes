@@ -40,7 +40,7 @@ nav button:focus-visible{outline-offset:-5px}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v1.21</span>
+  <span class="ver">v1.22</span>
   <div class="in"><h1>Le chalet ou les 2 Alpes&nbsp;?</h1>
   <p>Une semaine de ski, fin janvier et début février 2027. Choisis tes options, ton prix suit.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -127,8 +127,8 @@ article ul{margin:8px 0 14px;padding-left:20px;font-size:16px}
 </style>
 <section class="band" id="alpes" role="tabpanel" aria-labelledby="t-alpes" hidden><div class="in">
   <h2>Un appart dans la station des 2 Alpes</h2>
-  <p style="margin-top:12px">Tout est dans la station, à pied des remontées : ni navette, ni voiture. Prix du dimanche 31 janvier au dimanche 7 février. Tous étaient affichés libres quand on a vérifié, le 28 décembre.</p>
-  <fieldset><legend>Ton logement</legend><p class="note" id="fnote"></p><div class="seg" style="margin-bottom:18px"><label><input type="radio" name="z" id="z0" value="0" checked><span>Tous les logements</span></label><label><input type="radio" name="z" id="z1" value="1"><span>Deux et deux, séparés</span></label></div><div id="flats"></div></fieldset>
+  <p style="margin-top:12px">Tout est dans la station, à pied des remontées : ni navette, ni voiture. Prix pour cinq, du dimanche 31 janvier au dimanche 7 février, relevés le 28 décembre. Tous étaient affichés libres quand on a vérifié, le 28 décembre.</p>
+  <fieldset><legend>Ton logement</legend><p class="note" id="fnote"></p><div class="seg" style="margin-bottom:18px"><label><input type="radio" name="z" id="z0" value="0" checked><span>Tous les logements</span></label><label><input type="radio" name="z" id="z1" value="1"><span>Couchages séparés</span></label></div><div id="flats"></div></fieldset>
   <fieldset><legend>Ton forfait, 6 jours</legend><p id="apass"></p></fieldset>
   <fieldset><legend>Ton matériel en station, 6 jours</legend><div class="opt" id="gear"></div></fieldset>
 </div></section>
@@ -219,7 +219,9 @@ ol b{font:700 25px/1.1 var(--c)}
 const ag=(id,l)=>l.map(x=>`https://immobilier-des-alpes.com/1120X700/location_${id}_${x}.jpg`),pap=l=>l.map(x=>'https://cdn.pap.fr/photos/papvacances/'+x+'-p1.jpg');
 const PA='https://www.papvacances.fr/annonce/location-appartement-les-deux-alpes-38860-r',IA='https://immobilier-des-alpes.com/location-les2alpes-';
 const D=[
-{id:'abritel-soldanelle',s:1,t:'La Soldanelle, sur Abritel',max:5,m:27,tot:718,u:'https://www.abritel.fr/location-vacances/p1800578?chkin=2027-01-31&chkout=2027-02-07&adults=4&startDate=2027-01-31&endDate=2027-02-07',i:['Au pied des pistes, à côté du Belle Étoile','Trois lits superposés derrière une porte, un canapé-lit au salon','Parking privé gratuit, draps annoncés mais à faire confirmer','Ménage à faire soi-même, ou 75 €','Remboursable avant le 26 janvier, noté 8,8/10 par 30 voyageurs','Avis : super bien placé, mais canapé-lit peu confortable'],p:[]},
+{id:'jardin-airbnb',s:1,t:'Résidence du Jardin Alpin, sur Airbnb',max:5,m:29,tot:946,u:'https://www.airbnb.fr/rooms/1764505656814403143?check_in=2027-01-31&check_out=2027-02-07&adults=5',i:['À l\'entrée de la station, à 100 m de la piste','Une chambre avec un lit double, un clic-clac au salon, un couchage dans l\'entrée','Garage privé et jardin','Pas encore d\'avis'],p:[]},
+{id:'cote-brune-3',s:1,t:'Côte Brune 3',max:6,m:30,tot:956,u:PA+'209508191',i:['Au pied des pistes, à 100 m du Jandri','Deux lits doubles dans un coin nuit, un canapé-lit neuf au salon','Parking sécurisé, balcon plein sud','Ménage à demander'],p:pap(['34/a8/34a82e2232f64bef0aecec646ec40a65/3','29/00/290013bd0ee43b463a3372a04668b439/2','84/d3/84d3070f40de0112c4168d7b55bc489b/8','bf/e5/bfe5f205ed400adc7e1c59dc29ec1496/b','66/91/669116203f72bb70fc61d13e8799eb0d/6','38/04/3804a090a43fceae82a8461a06341690/3'])},
+{id:'abritel-soldanelle',s:1,t:'La Soldanelle, sur Abritel',max:5,m:27,tot:718,u:'https://www.abritel.fr/location-vacances/p1800578?chkin=2027-01-31&chkout=2027-02-07&adults=5&startDate=2027-01-31&endDate=2027-02-07',i:['Au pied des pistes, à côté du Belle Étoile','Trois lits superposés derrière une porte, un canapé-lit au salon','Parking privé gratuit, draps annoncés mais à faire confirmer','Ménage à faire soi-même, ou 75 €','Remboursable avant le 26 janvier, noté 8,8/10 par 30 voyageurs','Avis : super bien placé, mais canapé-lit peu confortable'],p:[]},
 {id:'duplex-pistes',s:1,t:'Duplex à 10 m des pistes',max:4,m:37,tot:817,u:PA+'209313533',i:['À l\'entrée de la station, 200 m du télésiège, 900 m du centre','Deux chambres, lits à faire préciser','Garage ou parking','Ménage compris (65 €)'],p:pap(['a3/fc/a3fcbfac4362fac3ed211294c0ba1179/a','26/86/2686b81c2d0c89871cc89cf6003632e4/2','f2/69/f269adfe45616adb7ce9c4187e17989c/f','e3/ab/e3ab2ae386f6025fd096aa99b77e9ecd/e','a7/3d/a73d58d8848ba97f1328adfe51c06b0d/a','77/ce/77ce4ae0b5cca9c6434e491b1598992e/7'])},
 {id:'airbnb-centre',s:1,t:'Appart au calme, sur Airbnb',max:4,m:30,tot:838,u:'https://www.airbnb.fr/rooms/32383297?check_in=2027-01-31&check_out=2027-02-07&adults=4',i:['À 2 minutes à pied du Super Venosc, 5 du Diable','Une chambre fermée avec deux lits superposés, un canapé-lit au salon','Stationnement payant devant la résidence','Noté 4,57/5 par 44 voyageurs'],p:[]},
 {id:'pluton-studio',t:'Studio au Pluton',max:4,m:20,tot:700,u:PA+'207800783',i:['À 150 m d\'une télécabine, terrasse plein sud','Deux lits superposés et un canapé-lit','Une place de parking couverte','Ménage compris (50 €)'],p:pap(['b4/4c/b44c567fda2d31fba99af6fffe8bdc56/b','e1/6e/e16e3a571c9ece44b35b86f7fa6063c0/e','5a/c4/5ac45309a6773b63c7ff5c24829fd23e/5','82/16/82161cd35ae175c580e8f13892b04ccd/8','4f/05/4f05e70ca87800cb203d9897aa087448/4','b9/48/b948136b37ea3d04ff7d299fbb095d57/b'])},
@@ -231,7 +233,7 @@ const D=[
 {id:'olympe',s:1,t:"T2 L'Olympe",max:6,m:38,tot:700,u:PA+'205012244',i:['À 350 m du télésiège Belle Étoile, commerces en bas','Une chambre avec un lit double, trois lits dans un coin à part, un canapé-lit','Pas de parking privé : compter 40 € la semaine au parking des Glaciers','Ménage à demander'],p:pap(['2d/ca/2dcad57416fab2748cc532e56653a1fb/2','18/2b/182b0cd7c74c6317d260f95cb69e57ea/1','30/62/306233f0f4e858ca8c4ac29e69ab5a74/3','be/3d/be3df88d34dd2a2141073cbf0e4989ae/b','97/94/97943e34e3448b7e8b1e44f092d55264/9','06/f6/06f6514ca571eeecac30412b81c28823/0'])},
 {id:'andromede',x:1,t:"Studio à l'Andromède",max:5,m:20,tot:480,u:PA+'207200847',i:['À moins de 100 m du Diable et du Super Venosc','Trois lits superposés dans un coin, un canapé-lit','Une place de parking souterrain','Noté 5/5 par 9 vacanciers','Ménage à demander'],p:pap(['10/04/1004d0ad46cb448b6a35dfcdf1279c95/1','19/32/19323b1e0ceed0bc3bfa98fb9e12d235/1','aa/65/aa650457f81c9802021c4cd7a0a36ea7/a','1d/c6/1dc6492e642094625ebbdc2db72a932a/1','4d/f6/4df6d76b60e2b984b9073a5f7dde9bf1/4','5d/61/5d61ccfc9a67f10f4e0da83abb4b3d60/5'])},
 {id:'sappey',s:1,t:'T2 Le Sappey',max:5,m:38,tot:950,u:PA+'207404472',i:['Au pied des pistes, à côté du Belle Étoile','Une chambre avec un lit double, un canapé-lit au salon','Parking','Ménage compris (70 €)'],p:pap(['e3/91/e3918b3c7777f6622ddea390939bf5df/e','94/d2/94d2125c30568827465836c774e8d678/9','d7/3a/d73ade71b245f5ba6585ffc17ad905ae/d','fb/56/fb560439756d7634d19eef25ba7b5bd0/f','ab/05/ab05fb6fdec00a4841d09c781d58d39a/a','4e/d6/4ed6d53ba400c14ba9d45c88ac093e54/4'])},
-{id:'soldanelle',s:1,t:'La Soldanelle, sur Airbnb',max:5,m:27,tot:963,u:'https://www.airbnb.fr/rooms/21049231?check_in=2027-01-31&check_out=2027-02-07&adults=4',i:['À 30 m du Belle Étoile, retour skis aux pieds','Trois lits superposés dans un coin fermé par une porte, un canapé-lit au salon','Prix total affiché par Airbnb','Noté 4,83/5 par 18 voyageurs'],p:[]},
+{id:'soldanelle',s:1,t:'La Soldanelle, sur Airbnb',max:5,m:27,tot:976,u:'https://www.airbnb.fr/rooms/21049231?check_in=2027-01-31&check_out=2027-02-07&adults=5',i:['À 30 m du Belle Étoile, retour skis aux pieds','Trois lits superposés dans un coin fermé par une porte, un canapé-lit au salon','Prix total affiché par Airbnb','Noté 4,83/5 par 18 voyageurs'],p:[]},
 {id:'duo-plein-sud',x:1,s:1,t:'Deux studios au Plein Sud',max:4,tot:1086,u:PA+'205612612',u2:IA+'15',i:['Même résidence, au pied du Jandri et des pistes','Studio de 17 m² rénové : 380 €, un canapé-lit','Studio de 27 m² : 706 € avec le ménage, un canapé-lit et deux petits lits superposés','Deux loueurs à contacter, ménage du premier à demander'],p:pap(['97/e8/97e82d6882c1ac422dfa353363765114/9','1e/7c/1e7c6a7b5f0bf4610b937df145783a2a/1','20/82/2082e52bd5ff9462d0e747c47892e250/2']).concat(ag(15,['009','010','011']))},
 {id:'duo-meijotel',x:1,s:1,t:'Deux apparts au Meijotel',max:8,m:64,tot:1120,u:PA+'202001149',i:['Même résidence et même propriétaire, qui en loue trois','Deux fois 32 m², 560 € chacun : demander un prix pour les deux','Au pied des pistes, à côté du Jandri','Balcon plein sud, garage','Ménage à demander'],p:pap(['ac/c0/acc04819fe04ac2968138e40c6032834/a','a4/a4/a4a4d4d4bb965ba330fe3280589574fa/a','e5/25/e525303e92b8ab42cb22e2cda14f9e8c/e','78/e4/78e41a0b14802f8ce8700fd234285857/7','64/66/646619c21c243b03bfb69a0ac2b69b71/6','97/66/9766cbad78f379823f93dea2d9089ccf/9'])},
 {id:'duo-cote-brune',x:1,s:1,t:'Deux studios à Côte Brune 2',max:6,tot:1150,u:PA+'208608837',u2:PA+'208608836',i:['Même résidence, même étage, au pied des pistes','Petit studio pour deux : 400 €, un canapé-lit','Studio de 32 m² : 750 €, parking couvert compris','Ménage à demander'],p:pap(['b5/bd/b5bd354d1757a22e5221933c3cf432fa/b','d2/00/d200d36c0f70c0c8b0acfc3be5c60db5/d','03/cd/03cdb847985482b962148fe2e6dce6e0/0','5d/47/5d476ff2e38fc440c3601121d78bb155/5','ec/bf/ecbfd5024ac293822a21cae68ec1624f/e','9f/c0/9fc016fa051105dd9c1cb03c7bf4cfac/9'])},
@@ -260,7 +262,7 @@ const X=[['x1','Casque',18,'En location, 3 € par jour. Prix à demander.'],['x
 const DEF={c:7,l:1.9,tc:62,ta:56},TABS=['chalet','alpes','comparer'];
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],val=n=>$(`input[name=${n}]:checked`).value,get=(l,id)=>l.find(z=>z[0]===id);
 const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
-let n=4,pc=4,tab='chalet',home='abritel-soldanelle',last='chalet',off=new Set();
+let n=5,pc=4,tab='chalet',home='abritel-soldanelle',last='chalet',off=new Set();
 const cards=(box,g,list,def)=>{$(box).innerHTML=list.map(k=>`<label><input type="${g==='x'?'checkbox':'radio'}" name="${g}" id="${g}-${k[0]}" value="${k[0]}"${k[0]===def?' checked':''}><b>${k[1]}</b><b data-e="${g}-${k[0]}"></b><span>${k[2]?`<strong data-v="${g}-${k[0]}">${eur(k[2])}${g==='f'?' par jour':''}.</strong> `:''}${k[3]}</span></label>`).join('')};
 cards('#pass','p',P,'gb');cards('#kit','k',K,'rouge');cards('#gear','g',G,'g140');cards('#road','r',R,'oui');cards('#food','f',F,'f12');cards('#lunch','l',L,'l0');cards('#extra','x',X,'');
 $('#flats').innerHTML=D.map(d=>`<article data-id="${d.id}"><div class="pic"><div class="reel" tabindex="0" aria-label="Photos : ${d.t}">${d.p.map((u,i)=>`<img src="${u}" alt="${d.t}, photo ${i+1}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div><button class="pv" aria-label="Photo précédente">‹</button><button class="nx" aria-label="Photo suivante">›</button><div class="none">Photos à voir sur l'annonce</div></div>
@@ -269,7 +271,7 @@ all('.pic').forEach(b=>{const r=b.querySelector('.reel');if(!r.children.length)b
 for(const f in DEF)$('#f-'+f).value=DEF[f];
 try{const o=JSON.parse(localStorage.getItem('ski-onglets'));if(o){
   for(const id of o.on||[]){const e=document.getElementById(id);if(e&&/radio|checkbox/.test(e.type))e.checked=true}
-  if(Array.isArray(o.off))off=new Set(o.off.filter(x=>typeof x==='string'));if(o.n>=1&&o.n<=16)n=Math.round(o.n);if(o.pc>=2&&o.pc<=5)pc=Math.round(o.pc);if(D.some(d=>d.id===o.home&&!d.x))home=o.home;
+  if(Array.isArray(o.off))off=new Set(o.off.filter(x=>typeof x==='string'));if(o.v===5&&o.n>=1&&o.n<=16)n=Math.round(o.n);if(o.pc>=2&&o.pc<=5)pc=Math.round(o.pc);if(D.some(d=>d.id===o.home&&!d.x))home=o.home;
   for(const f in DEF)if(o.f&&+o.f[f]>=0&&o.f[f]!=='')$('#f-'+f).value=+o.f[f];
 }}catch{}
 const num=f=>{const e=$('#f-'+f),v=parseFloat(e.value);return v>=+e.min&&v<=+e.max?v:DEF[f]};
@@ -314,7 +316,7 @@ function draw(){
   const cs=[...new Set([...parts(st,'chalet'),...(A?parts(st,'alpes'):[])].filter(z=>z[1]>0&&off.has(z[0])).map(z=>z[0].split(',')[0].toLowerCase()))];
   $('#coff').hidden=!cs.length;$('#coff').innerHTML=cs.length?`Prix sans ${cs.join(', ')}. <button type="button" class="all" data-all>Tout remettre</button>`:'';
   compare(st,A,c,a);
-  try{localStorage.setItem('ski-onglets',JSON.stringify({n,pc,home,off:[...off],f:Object.fromEntries(Object.keys(DEF).map(f=>[f,$('#f-'+f).value])),on:all('input:checked').map(e=>e.id)}))}catch{}
+  try{localStorage.setItem('ski-onglets',JSON.stringify({v:5,n,pc,home,off:[...off],f:Object.fromEntries(Object.keys(DEF).map(f=>[f,$('#f-'+f).value])),on:all('input:checked').map(e=>e.id)}))}catch{}
 }
 function compare(st,A,c,a){
   const h=D.find(d=>d.id===home),d=a-c;
