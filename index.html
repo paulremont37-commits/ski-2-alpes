@@ -40,7 +40,7 @@ nav button:focus-visible{outline-offset:-5px}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v1.20</span>
+  <span class="ver">v1.21</span>
   <div class="in"><h1>Le chalet ou les 2 Alpes&nbsp;?</h1>
   <p>Une semaine de ski, fin janvier et début février 2027. Choisis tes options, ton prix suit.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -148,6 +148,7 @@ article ul{margin:8px 0 14px;padding-left:20px;font-size:16px}
 <section class="band" id="comparer" role="tabpanel" aria-labelledby="t-comparer" hidden><div class="in">
   <h2 id="verdict"></h2>
   <p style="margin-top:12px">Avec tes choix dans les deux autres onglets. Route, courses et extras sont les mêmes des deux côtés.</p>
+  <p class="off" id="coff"></p>
   <table class="vs" id="vs"></table>
   <h2 style="margin-top:48px;font-size:clamp(28px,4vw,36px)">Tous les logements, du moins cher au plus cher</h2>
   <p style="margin-top:8px">Prix total par personne pour la semaine. Appuie sur un logement pour le comparer au chalet.</p>
@@ -174,9 +175,15 @@ article ul{margin:8px 0 14px;padding-left:20px;font-size:16px}
 .res{background:var(--red);color:#fff}
 .res .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 60px;align-items:center}
 .res .big{display:block;white-space:nowrap;font-size:clamp(72px,12vw,120px);font-weight:700}
-.res dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px}
-.res dt,.res dd{margin:0;padding:8px 0;border-bottom:1px solid #ffffff66}
-.res dd{font-weight:600;text-align:right;white-space:nowrap}
+.res .big{font-variant-numeric:tabular-nums}
+.res fieldset{margin:0}.res legend{margin-bottom:4px}
+.res label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid #ffffff66;cursor:pointer}
+.res input{width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}
+.res label b{font-weight:600;white-space:nowrap}
+.res .no span,.res .no b{text-decoration:line-through;text-decoration-thickness:2px}
+.res :focus-visible,.off :focus-visible{outline-color:var(--ink)}
+.all{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 17px/1.3 Barlow,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.off{margin-top:14px;font-weight:600}
 ol{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:20px}
 ol li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 24px;border-top:2px solid var(--ink);padding-top:14px}
 ol b{font:700 25px/1.1 var(--c)}
@@ -184,7 +191,7 @@ ol b{font:700 25px/1.1 var(--c)}
 </style>
 <section class="band res" id="total"><div class="in">
   <div aria-live="polite"><span class="big" id="pp"></span><p id="ppl"></p><p id="totl" style="margin-top:12px"></p></div>
-  <dl id="lines"></dl>
+  <div><fieldset><legend>Ce que tu comptes</legend><p>Décoche une ligne pour voir le prix sans.</p><div id="lines"></div></fieldset><button type="button" class="all" data-all>Tout remettre</button></div>
 </div></section>
 
 <section class="band" id="do-chalet"><div class="in"><h2>Si on prend le chalet, dans l'ordre</h2><ol>
@@ -253,7 +260,7 @@ const X=[['x1','Casque',18,'En location, 3 € par jour. Prix à demander.'],['x
 const DEF={c:7,l:1.9,tc:62,ta:56},TABS=['chalet','alpes','comparer'];
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],val=n=>$(`input[name=${n}]:checked`).value,get=(l,id)=>l.find(z=>z[0]===id);
 const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
-let n=4,pc=4,tab='chalet',home='abritel-soldanelle',last='chalet';
+let n=4,pc=4,tab='chalet',home='abritel-soldanelle',last='chalet',off=new Set();
 const cards=(box,g,list,def)=>{$(box).innerHTML=list.map(k=>`<label><input type="${g==='x'?'checkbox':'radio'}" name="${g}" id="${g}-${k[0]}" value="${k[0]}"${k[0]===def?' checked':''}><b>${k[1]}</b><b data-e="${g}-${k[0]}"></b><span>${k[2]?`<strong data-v="${g}-${k[0]}">${eur(k[2])}${g==='f'?' par jour':''}.</strong> `:''}${k[3]}</span></label>`).join('')};
 cards('#pass','p',P,'gb');cards('#kit','k',K,'rouge');cards('#gear','g',G,'g140');cards('#road','r',R,'oui');cards('#food','f',F,'f12');cards('#lunch','l',L,'l0');cards('#extra','x',X,'');
 $('#flats').innerHTML=D.map(d=>`<article data-id="${d.id}"><div class="pic"><div class="reel" tabindex="0" aria-label="Photos : ${d.t}">${d.p.map((u,i)=>`<img src="${u}" alt="${d.t}, photo ${i+1}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div><button class="pv" aria-label="Photo précédente">‹</button><button class="nx" aria-label="Photo suivante">›</button><div class="none">Photos à voir sur l'annonce</div></div>
@@ -262,7 +269,7 @@ all('.pic').forEach(b=>{const r=b.querySelector('.reel');if(!r.children.length)b
 for(const f in DEF)$('#f-'+f).value=DEF[f];
 try{const o=JSON.parse(localStorage.getItem('ski-onglets'));if(o){
   for(const id of o.on||[]){const e=document.getElementById(id);if(e&&/radio|checkbox/.test(e.type))e.checked=true}
-  if(o.n>=1&&o.n<=16)n=Math.round(o.n);if(o.pc>=2&&o.pc<=5)pc=Math.round(o.pc);if(D.some(d=>d.id===o.home&&!d.x))home=o.home;
+  if(Array.isArray(o.off))off=new Set(o.off.filter(x=>typeof x==='string'));if(o.n>=1&&o.n<=16)n=Math.round(o.n);if(o.pc>=2&&o.pc<=5)pc=Math.round(o.pc);if(D.some(d=>d.id===o.home&&!d.x))home=o.home;
   for(const f in DEF)if(o.f&&+o.f[f]>=0&&o.f[f]!=='')$('#f-'+f).value=+o.f[f];
 }}catch{}
 const num=f=>{const e=$('#f-'+f),v=parseFloat(e.value);return v>=+e.min&&v<=+e.max?v:DEF[f]};
@@ -275,7 +282,7 @@ function parts(st,where){
     ['Route depuis Tours',st.r==='oui'?cars*2*go/n:0],['Montée aux pistes',c?cars*(180*km+pk)/n:0],['Courses, 7 jours',get(F,st.f)[2]*7],['Midis au resto',get(L,st.l)[2]],
     ...X.filter(z=>st.x.includes(z[0])).map(z=>[z[1],z[2]])];
 }
-const sum=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+z[1],0));
+const raw=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+z[1],0)),sum=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+(off.has(z[0])?0:z[1]),0));
 const sg=d=>d?(d>0?'+ ':'− ')+eur(Math.abs(d)):'Même prix';
 function draw(){
   const ok=fits();if(ok.length&&!ok.some(d=>d.id===home))home=ok.reduce((a,b)=>a.tot<=b.tot?a:b).id;
@@ -288,9 +295,9 @@ function draw(){
   P.forEach(p=>$(`[data-v="p-${p[0]}"]`).textContent=eur(st.a==='1'?p[2]:p[4])+'.');
   const side=w==='alpes'&&A?'alpes':'chalet',now=side==='alpes'?a:c;
   all('[data-e]').forEach(b=>{const i=document.getElementById(b.dataset.e),g=i.name,s=g==='g'?(A?'alpes':null):/^[pk]$/.test(g)?'chalet':side;
-    b.textContent=g==='x'?(i.checked?'Ajouté':'+ '+eur(get(X,i.value)[2])):i.checked?'Choisi':s?sg(sum({...st,[g]:i.value},s)-sum(st,s)):''});
+    b.textContent=g==='x'?(i.checked?'Ajouté':'+ '+eur(get(X,i.value)[2])):i.checked?'Choisi':s?sg(raw({...st,[g]:i.value},s)-raw(st,s)):''});
   all('article').forEach(e=>{const d=D.find(z=>z.id===e.dataset.id),on=d.id===home;e.hidden=!okd(d);e.classList.toggle('on',on);
-    if(d.max>=n){e.querySelector('[data-gap]').textContent=on?'Choisi':sg(sum({...st,h:d.id},'alpes')-a);e.querySelector('[data-pp]').textContent=eur(Math.round(d.tot/n))}
+    if(d.max>=n){e.querySelector('[data-gap]').textContent=on?'Choisi':sg(raw({...st,h:d.id},'alpes')-raw(st,'alpes'));e.querySelector('[data-pp]').textContent=eur(Math.round(d.tot/n))}
     const b=e.querySelector('[data-h]');b.textContent=on?'Choisi':'Choisir';b.setAttribute('aria-pressed',on)});
   const no=D.filter(d=>!d.x&&d.max<n),pris=D.filter(d=>d.x).map(d=>d.t).join(', ');
   $('#fnote').textContent=!A?`Aucun appart trouvé pour ${n} : ils s'arrêtent à 6 couchages. Prenez le chalet, ou deux apparts.`:no.length?`Prix de la semaine pour le logement. ${no.length} logement${no.length>1?'s':''} trop petit${no.length>1?'s':''} pour ${n} ne s'affiche${no.length>1?'nt':''} pas.`:'Prix de la semaine pour le logement, partagé entre tout le monde.';
@@ -299,9 +306,15 @@ function draw(){
   $('#rnote').textContent=(side==='alpes'?'Environ 642 km et 7 h de route.':'Environ 605 km et 6 h de route.')+" L'essence et le péage de toutes les voitures sont partagés entre tout le monde.";
   $('#pp').textContent=eur(now);$('#ppl').textContent='par personne pour toute la semaine, environ. '+(side==='alpes'?`Logement : ${D.find(d=>d.id===home).t}.`:'Le chalet est gratuit.');
   $('#totl').textContent=n>1?`Soit ${eur(now*n)} pour ${n}, dans ${cars>1?cars+' voitures':'une voiture'}, si tout le monde choisit pareil.`:'';
-  $('#lines').innerHTML=parts(st,side).filter(z=>z[1]>0).map(z=>`<dt>${z[0]}</dt><dd>${eur(Math.round(z[1]))}</dd>`).join('');
+  const L1=parts(st,side).filter(z=>z[1]>0),sans=L1.filter(z=>off.has(z[0])).map(z=>z[0].split(',')[0].toLowerCase()),foc=document.activeElement?.dataset?.o;
+  if(sans.length)$('#ppl').textContent=`par personne, sans ${sans.join(', ')}.`+(side==='alpes'?` Logement : ${D.find(d=>d.id===home).t}.`:'');
+  $('#lines').innerHTML=L1.map(z=>`<label class="${off.has(z[0])?'no':''}"><input type="checkbox" data-o="${z[0]}"${off.has(z[0])?'':' checked'}><span>${z[0]}</span><b>${eur(Math.round(z[1]))}</b></label>`).join('');
+  if(foc)all('[data-o]').find(e=>e.dataset.o===foc)?.focus({preventScroll:true});
+  $('.res .all').hidden=!sans.length;
+  const cs=[...new Set([...parts(st,'chalet'),...(A?parts(st,'alpes'):[])].filter(z=>z[1]>0&&off.has(z[0])).map(z=>z[0].split(',')[0].toLowerCase()))];
+  $('#coff').hidden=!cs.length;$('#coff').innerHTML=cs.length?`Prix sans ${cs.join(', ')}. <button type="button" class="all" data-all>Tout remettre</button>`:'';
   compare(st,A,c,a);
-  try{localStorage.setItem('ski-onglets',JSON.stringify({n,pc,home,f:Object.fromEntries(Object.keys(DEF).map(f=>[f,$('#f-'+f).value])),on:all('input:checked').map(e=>e.id)}))}catch{}
+  try{localStorage.setItem('ski-onglets',JSON.stringify({n,pc,home,off:[...off],f:Object.fromEntries(Object.keys(DEF).map(f=>[f,$('#f-'+f).value])),on:all('input:checked').map(e=>e.id)}))}catch{}
 }
 function compare(st,A,c,a){
   const h=D.find(d=>d.id===home),d=a-c;
@@ -309,7 +322,7 @@ function compare(st,A,c,a){
   $('#vs').hidden=!A;
   if(A){const x=parts(st,'chalet'),y=parts(st,'alpes'),row=(t,u,v)=>`<tr><th scope="row">${t}</th><td>${u}</td><td>${v}</td></tr>`;
     $('#vs').innerHTML=`<thead><tr><td></td><th scope="col">Chalet, ${get(P,st.p)[1]}</th><th scope="col">2 Alpes, ${h.t}</th></tr></thead><tbody><tr class="sum"><th scope="row">Par personne</th><td class="${c<=a?'min':''}">${eur(c)}</td><td class="${a<=c?'min':''}">${eur(a)}</td></tr>`+
-    x.map((z,i)=>z[1]||y[i][1]?row(z[0],z[1]?eur(Math.round(z[1])):i?'0 €':'Gratuit',eur(Math.round(y[i][1]))):'').join('')+
+    x.map((z,i)=>(z[1]||y[i][1])&&!off.has(z[0])?row(z[0],z[1]?eur(Math.round(z[1])):i?'0 €':'Gratuit',eur(Math.round(y[i][1]))):'').join('')+
     row('Aller skier','15 à 20 min de voiture, matin et soir','À pied')+row('Neige','Entre 1 000 et 2 100 m, plus risqué',"Jusqu'à 3 600 m, plus sûr")+row('Le soir','Entre nous au chalet','Bars et station à pied')+row('Places','16',h.max)+row('Réservation','Rien à avancer pour le logement','Acompte, et cartes étudiantes à recevoir par courrier')+'</tbody>'}
   const B=[{ch:1,t:'Le chalet, '+get(P,st.p)[1],v:c},...fits().map(z=>({id:z.id,t:z.t+(z.m?`, ${z.m} m²`:''),v:sum({...st,h:z.id},'alpes')}))].sort((p,q)=>p.v-q.v),mx=Math.max(...B.map(b=>b.v));
   $('#bars').innerHTML=B.map(b=>`<button type="button" class="${b.ch?'ch':b.id===home?'on':''}"${b.id?` data-h="${b.id}"`:' data-t="chalet"'}><span>${b.t}</span><b>${eur(b.v)}</b><i style="width:${b.v/mx*100}%"></i></button>`).join('');
@@ -317,7 +330,8 @@ function compare(st,A,c,a){
 function open(t,push){if(!TABS.includes(t))return;if(tab!=='comparer')last=tab;tab=t;if(t!=='comparer')last=t;draw();if(push){try{history.replaceState(null,'','#'+t)}catch{}const y=$('nav').offsetTop;const top=$('main').offsetTop-$('nav').offsetHeight;if(scrollY>top)scrollTo(0,top)}}
 TABS.forEach((t,i)=>{const b=$('#t-'+t);b.onclick=()=>open(t,1);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){const m=TABS[(i+k+3)%3];open(m,1);$('#t-'+m).focus()}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-t]');if(!b)return;if(b.dataset.t)return open(b.dataset.t,1);home=b.dataset.h;draw();if(b.closest('#bars'))$('#comparer').scrollIntoView()});
-document.addEventListener('change',draw);all('.fld input').forEach(i=>i.oninput=draw);
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.o)off[t.checked?'delete':'add'](t.dataset.o);else if(t.name==='x')off.delete(get(X,t.value)[1]);draw()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-all]')){off.clear();draw()}});all('.fld input').forEach(i=>i.oninput=draw);
 const step=(id,f)=>$(id).onclick=()=>{f();draw()};
 step('#less',()=>n=Math.max(1,n-1));step('#more',()=>n=Math.min(16,n+1));step('#pless',()=>pc=Math.max(2,pc-1));step('#pmore',()=>pc=Math.min(5,pc+1));
 addEventListener('hashchange',()=>open(location.hash.slice(1)));
