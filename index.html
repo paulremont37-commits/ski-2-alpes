@@ -40,7 +40,7 @@ nav button:focus-visible{outline-offset:-5px}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v1.18</span>
+  <span class="ver">v1.19</span>
   <div class="in"><h1>Le chalet ou les 2 Alpes&nbsp;?</h1>
   <p>Une semaine de ski, fin janvier et début février 2027. Choisis tes options, ton prix suit.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -127,7 +127,7 @@ article ul{margin:8px 0 14px;padding-left:20px;font-size:16px}
 </style>
 <section class="band" id="alpes" role="tabpanel" aria-labelledby="t-alpes" hidden><div class="in">
   <h2>Un appart dans la station des 2 Alpes</h2>
-  <p style="margin-top:12px">Tout est dans la station, à pied des remontées : ni navette, ni voiture. Prix du dimanche 31 janvier au dimanche 7 février. Tous étaient affichés libres quand on a vérifié, le 27 décembre.</p>
+  <p style="margin-top:12px">Tout est dans la station, à pied des remontées : ni navette, ni voiture. Prix du dimanche 31 janvier au dimanche 7 février. Tous étaient affichés libres quand on a vérifié, le 28 décembre.</p>
   <fieldset><legend>Ton logement</legend><p class="note" id="fnote"></p><div class="seg" style="margin-bottom:18px"><label><input type="radio" name="z" id="z0" value="0" checked><span>Tous les logements</span></label><label><input type="radio" name="z" id="z1" value="1"><span>Deux et deux, séparés</span></label></div><div id="flats"></div></fieldset>
   <fieldset><legend>Ton forfait, 6 jours</legend><p id="apass"></p></fieldset>
   <fieldset><legend>Ton matériel en station, 6 jours</legend><div class="opt" id="gear"></div></fieldset>
@@ -204,7 +204,7 @@ ol b{font:700 25px/1.1 var(--c)}
 <footer class="band"><div class="in">
   <p><b>D'où viennent les chiffres.</b> Logements, forfaits, matériel, parking et essence (1,90 € le litre de SP95-E10) : prix relevés le 27 décembre 2026. Route : environ 605 km et 62 € de péage vers Thônes, 642 km et 56 € vers les 2 Alpes, 7 L aux 100.</p>
   <p><b>À prendre comme des estimations :</b> péages, courses, restos, casque, assurance et apéros. La taxe de séjour n'est pas comptée aux 2 Alpes : prévoir 8 à 13 € par personne. Parking à La Clusaz : 5 € par jour et par voiture en réservant en ligne ; rien de compté au Grand-Bornand ni aux 2 Alpes, à vérifier.</p>
-  <p>Les photos viennent directement des annonces de PAP Vacances et de l'agence Immobilier des Alpes. Celles d'Airbnb sont à voir sur le site.</p>
+  <p>Les photos viennent directement des annonces de PAP Vacances et de l'agence Immobilier des Alpes. Celles d'Airbnb et d'Abritel sont à voir sur leur site.</p>
 </div></footer>
 
 <script>
@@ -212,6 +212,9 @@ ol b{font:700 25px/1.1 var(--c)}
 const ag=(id,l)=>l.map(x=>`https://immobilier-des-alpes.com/1120X700/location_${id}_${x}.jpg`),pap=l=>l.map(x=>'https://cdn.pap.fr/photos/papvacances/'+x+'-p1.jpg');
 const PA='https://www.papvacances.fr/annonce/location-appartement-les-deux-alpes-38860-r',IA='https://immobilier-des-alpes.com/location-les2alpes-';
 const D=[
+{id:'abritel-soldanelle',s:1,t:'La Soldanelle, sur Abritel',max:5,m:27,tot:718,u:'https://www.abritel.fr/location-vacances/p1800578?chkin=2027-01-31&chkout=2027-02-07&adults=4&startDate=2027-01-31&endDate=2027-02-07',i:['Au pied des pistes, à côté du Belle Étoile','Trois lits superposés derrière une porte, un canapé-lit au salon','Parking privé gratuit, draps et serviettes fournis','Ménage à faire soi-même, ou 75 €','Remboursable avant le 26 janvier, noté 8,8/10 par 30 voyageurs'],p:[]},
+{id:'duplex-pistes',s:1,t:'Duplex à 10 m des pistes',max:4,m:37,tot:817,u:PA+'209313533',i:['À l\'entrée de la station, 200 m du télésiège, 900 m du centre','Deux chambres, lits à faire préciser','Garage ou parking','Ménage compris (65 €)'],p:pap(['a3/fc/a3fcbfac4362fac3ed211294c0ba1179/a','26/86/2686b81c2d0c89871cc89cf6003632e4/2','f2/69/f269adfe45616adb7ce9c4187e17989c/f','e3/ab/e3ab2ae386f6025fd096aa99b77e9ecd/e','a7/3d/a73d58d8848ba97f1328adfe51c06b0d/a','77/ce/77ce4ae0b5cca9c6434e491b1598992e/7'])},
+{id:'airbnb-centre',s:1,t:'Appart au calme, sur Airbnb',max:4,m:30,tot:838,u:'https://www.airbnb.fr/rooms/32383297?check_in=2027-01-31&check_out=2027-02-07&adults=4',i:['À 2 minutes à pied du Super Venosc, 5 du Diable','Une chambre fermée avec deux lits superposés, un canapé-lit au salon','Stationnement payant devant la résidence','Noté 4,57/5 par 44 voyageurs'],p:[]},
 {id:'pluton-studio',t:'Studio au Pluton',max:4,m:20,tot:700,u:PA+'207800783',i:['À 150 m d\'une télécabine, terrasse plein sud','Deux lits superposés et un canapé-lit','Une place de parking couverte','Ménage compris (50 €)'],p:pap(['b4/4c/b44c567fda2d31fba99af6fffe8bdc56/b','e1/6e/e16e3a571c9ece44b35b86f7fa6063c0/e','5a/c4/5ac45309a6773b63c7ff5c24829fd23e/5','82/16/82161cd35ae175c580e8f13892b04ccd/8','4f/05/4f05e70ca87800cb203d9897aa087448/4','b9/48/b948136b37ea3d04ff7d299fbb095d57/b'])},
 {id:'seracs',s:1,t:'Studio cabine Les Séracs',max:4,m:27,tot:638,u:PA+'209206935',i:['Au cœur de la station, supermarché et pistes à côté','Deux lits superposés dans un coin fermé par une porte, un canapé-lit au salon','Ménage et parking à demander'],p:pap(['16/8c/168c3b58ba745572ff6db30c24e26adc/1','54/41/544136198abc98851bf298e66d75ca26/5','34/cd/34cd3fa515b4a0204270f036968f4504/3','a9/93/a993d148797ca5d72d5b63731d27c1f1/a','ae/7e/ae7edf6529882ebc2079826831d231eb/a','d5/e9/d5e9fd6918da2b052783f4e0c42f1e55/d'])},
 {id:'croisette',x:1,t:'Grand studio La Croisette',max:5,m:35,tot:476,u:PA+'20520498',i:['Au pied des pistes, centre de la station','Deux canapés-lits et deux lits simples, dans une pièce','Balcon et parking','Ménage à demander'],p:pap(['7b/91/7b9104108db13256d77d00d958d6cec6/7','48/35/4835df9e47ecbacafc328406534b12ec/4','9a/fd/9afd5d7acca5a3d4684e825891bf69d3/9','a1/fd/a1fd6b0323bf129e5b490fce71de205e/a','af/51/af51e12d5982fe8ff14859673f0a5731/a','97/ac/97acc6f79612a205174905b9dfcc14bd/9'])},
@@ -250,7 +253,7 @@ const X=[['x1','Casque',18,'En location, 3 € par jour. Prix à demander.'],['x
 const DEF={c:7,l:1.9,tc:62,ta:56},TABS=['chalet','alpes','comparer'];
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],val=n=>$(`input[name=${n}]:checked`).value,get=(l,id)=>l.find(z=>z[0]===id);
 const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
-let n=4,pc=4,tab='chalet',home='chalets-dor',last='chalet';
+let n=4,pc=4,tab='chalet',home='abritel-soldanelle',last='chalet';
 const cards=(box,g,list,def)=>{$(box).innerHTML=list.map(k=>`<label><input type="${g==='x'?'checkbox':'radio'}" name="${g}" id="${g}-${k[0]}" value="${k[0]}"${k[0]===def?' checked':''}><b>${k[1]}</b><b data-e="${g}-${k[0]}"></b><span>${k[2]?`<strong data-v="${g}-${k[0]}">${eur(k[2])}${g==='f'?' par jour':''}.</strong> `:''}${k[3]}</span></label>`).join('')};
 cards('#pass','p',P,'gb');cards('#kit','k',K,'rouge');cards('#gear','g',G,'g140');cards('#road','r',R,'oui');cards('#food','f',F,'f12');cards('#lunch','l',L,'l0');cards('#extra','x',X,'');
 $('#flats').innerHTML=D.map(d=>`<article data-id="${d.id}"><div class="pic"><div class="reel" tabindex="0" aria-label="Photos : ${d.t}">${d.p.map((u,i)=>`<img src="${u}" alt="${d.t}, photo ${i+1}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div><button class="pv" aria-label="Photo précédente">‹</button><button class="nx" aria-label="Photo suivante">›</button><div class="none">Photos à voir sur l'annonce</div></div>
