@@ -34,13 +34,16 @@ nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
 nav div{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
 nav button{min-height:64px;padding:8px 6px;border:0;border-bottom:5px solid transparent;background:none;color:#fff;font:600 17px/1.15 Barlow,system-ui,sans-serif;cursor:pointer}
 nav button b{display:block;font:700 25px/1.1 var(--c)}
+nav strong{display:block;font-weight:700;margin-bottom:6px}nav i{font-style:normal}
+.duo{display:flex;justify-content:center;gap:4px 32px;font-size:14px;font-weight:500}
+@media(max-width:760px){.duo{flex-direction:column}}
 nav button[aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--red)}
 nav button:focus-visible{outline-offset:-5px}
-@media(max-width:480px){nav button{font-size:15px}nav button b{font-size:22px}}
+@media(max-width:480px){nav button{font-size:15px;padding:8px 2px}nav button b{font-size:21px}.duo{font-size:13px}}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v1.27</span>
+  <span class="ver">v1.28</span>
   <div class="in"><h1>Le chalet ou les 2 Alpes&nbsp;?</h1>
   <p>Une semaine de ski, fin janvier et début février 2027. Choisis tes options, ton prix suit.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -59,9 +62,9 @@ nav button:focus-visible{outline-offset:-5px}
   </svg>
 </header>
 <nav><div role="tablist" aria-label="Propositions">
-  <button role="tab" id="t-chalet" aria-controls="chalet">Le chalet<b id="tc"></b></button>
-  <button role="tab" id="t-alpes" aria-controls="alpes">Les 2 Alpes<b id="ta"></b></button>
-  <button role="tab" id="t-comparer" aria-controls="comparer">Comparer<b id="td"></b></button>
+  <button role="tab" id="t-chalet" aria-controls="chalet"><strong>Le chalet</strong><span class="duo"><span>Ski + logement<b id="bc"></b></span><span><i class="tc">Tout compris</i><b id="tc"></b></span></span></button>
+  <button role="tab" id="t-alpes" aria-controls="alpes"><strong>Les 2 Alpes</strong><span class="duo"><span>Ski + logement<b id="ba"></b></span><span><i class="tc">Tout compris</i><b id="ta"></b></span></span></button>
+  <button role="tab" id="t-comparer" aria-controls="comparer"><strong>Comparer, écart</strong><span class="duo"><span>Ski + logement<b id="bd"></b></span><span><i class="tc">Tout compris</i><b id="td"></b></span></span></button>
 </div></nav>
 
 <style>
@@ -295,11 +298,13 @@ function parts(st,where){
     ...X.filter(z=>st.x.includes(z[0])).map(z=>[z[1],z[2]])];
 }
 const raw=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+z[1],0)),sum=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+(off.has(z[0])?0:z[1]),0));
+const base=(st,w)=>Math.round(parts(st,w).slice(0,3).reduce((t,z)=>t+z[1],0));
 const sg=d=>d?(d>0?'+ ':'− ')+eur(Math.abs(d)):'Même prix';
 function draw(){
   const ok=fits();if(ok.length&&!ok.some(d=>d.id===home))home=ok.reduce((a,b)=>cost(a)<=cost(b)?a:b).id;
   const st=state(),A=ok.length>0,c=sum(st,'chalet'),a=A?sum(st,'alpes'):null,cars=Math.ceil(n/pc),w=tab==='comparer'?last:tab;
-  $('#tc').textContent=eur(c);$('#ta').textContent=A?eur(a):'Complet';$('#td').textContent=A?`Écart ${eur(Math.abs(a-c))}`:'Chalet';
+  $('#tc').textContent=eur(c);$('#ta').textContent=A?eur(a):'Complet';$('#td').textContent=A?eur(Math.abs(a-c)):'—';
+  const bc=base(st,'chalet'),ba=A?base(st,'alpes'):0;$('#bc').textContent=eur(bc);$('#ba').textContent=A?eur(ba):'Complet';$('#bd').textContent=A?eur(Math.abs(ba-bc)):'—';all('.tc').forEach(e=>e.textContent=off.size?'Avec tes choix':'Tout compris');
   TABS.forEach(t=>{const on=t===tab;$('#'+t).hidden=!on;$('#t-'+t).setAttribute('aria-selected',on);$('#t-'+t).tabIndex=on?0:-1});
   $('#common').hidden=tab==='comparer';$('#total').hidden=tab==='comparer'||(tab==='alpes'&&!A);$('#do-chalet').hidden=tab!=='chalet';$('#do-alpes').hidden=tab!=='alpes';
   $('#n').textContent=n;$('#less').disabled=n<=1;$('#more').disabled=n>=16;
