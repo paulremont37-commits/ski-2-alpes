@@ -43,7 +43,7 @@ nav button:focus-visible{outline-offset:-5px}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v1.28</span>
+  <span class="ver">v1.29</span>
   <div class="in"><h1>Le chalet ou les 2 Alpes&nbsp;?</h1>
   <p>Une semaine de ski, fin janvier et début février 2027. Choisis tes options, ton prix suit.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -155,7 +155,7 @@ article ul{margin:8px 0 14px;padding-left:20px;font-size:16px}
 </style>
 <section class="band" id="comparer" role="tabpanel" aria-labelledby="t-comparer" hidden><div class="in">
   <h2 id="verdict"></h2>
-  <p style="margin-top:12px">Avec tes choix dans les deux autres onglets. Route, courses et extras sont les mêmes des deux côtés.</p>
+  <p style="margin-top:12px">Avec tes choix dans les deux autres onglets. Les courses sont comptées 20 % plus cher aux 2 Alpes, parce que les magasins de station coûtent plus.</p>
   <p class="off" id="coff"></p>
   <table class="vs" id="vs"></table>
   <h2 style="margin-top:48px;font-size:clamp(28px,4vw,36px)">Tous les logements, du moins cher au plus cher</h2>
@@ -218,7 +218,7 @@ ol b{font:700 25px/1.1 var(--c)}
 <style>footer{background:var(--ink);color:#fff}footer p+p{margin-top:12px}</style>
 <footer class="band"><div class="in">
   <p><b>D'où viennent les chiffres.</b> Logements revérifiés du 28 au 30 décembre. Forfaits, matériel, parking et essence (1,90 € le litre de SP95-E10) : prix relevés le 27 décembre 2026. Route : environ 605 km et 62 € de péage vers Thônes, 642 km et 56 € vers les 2 Alpes, 7 L aux 100.</p>
-  <p><b>À prendre comme des estimations :</b> péages, courses, restos, casque, assurance et apéros. La taxe de séjour n'est pas comptée aux 2 Alpes : prévoir 8 à 13 € par personne. Parking à La Clusaz : 5 € par jour et par voiture en réservant en ligne ; rien de compté au Grand-Bornand ni aux 2 Alpes, à vérifier.</p>
+  <p><b>À prendre comme des estimations :</b> péages, courses, restos, casque, assurance et apéros. Les courses aux 2 Alpes sont comptées 20 % plus cher qu'à Thônes : en faisant le plein avant de monter, on paie moins. La taxe de séjour n'est pas comptée aux 2 Alpes : prévoir 8 à 13 € par personne. Parking à La Clusaz : 5 € par jour et par voiture en réservant en ligne ; rien de compté au Grand-Bornand ni aux 2 Alpes, à vérifier.</p>
   <p>Les photos viennent directement des annonces de PAP Vacances et de l'agence Immobilier des Alpes. Celles d'Airbnb et d'Abritel sont à voir sur leur site.</p>
 </div></footer>
 
@@ -271,7 +271,7 @@ const R=[['oui','Je pars avec le groupe','','Essence et péage, aller et retour.
 const F=[['f8','Petit budget',8,'Pâtes, riz, on cuisine tout.'],['f12','Normal',12,'Petit-déj, pique-nique et dîner.'],['f18','On se fait plaisir',18,'Avec raclette et fondue.']];
 const L=[['l0','Pique-nique',0,'Déjà compté dans les courses.'],['l2','Deux restos',40,'Deux midis à 20 €, pique-nique le reste.'],['l6','Resto tous les midis',120,'Six midis à 20 €.']];
 const X=[['x1','Casque',18,'En location, 3 € par jour. Prix à demander.'],['x2','Assurance ski',21,'Secours sur piste et soins, 3,50 € par jour.'],['x3','Apéros et sorties',40,'Budget pour la semaine.']];
-const DEF={c:7,l:1.9,tc:62,ta:56},TABS=['chalet','alpes','comparer'];
+const STA=1.2,DEF={c:7,l:1.9,tc:62,ta:56},TABS=['chalet','alpes','comparer'];
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],val=n=>$(`input[name=${n}]:checked`).value,get=(l,id)=>l.find(z=>z[0]===id);
 const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
 let n=4,pc=5,tab='chalet',home='abritel-soldanelle',last='chalet',off=new Set();
@@ -294,7 +294,7 @@ const alpPass=st=>st.a==='1'?190:n>=3?318:333;
 function parts(st,where){
   const cars=Math.ceil(n/pc),km=num('c')/100*num('l'),c=where==='chalet',pk={gb:0,lc:30,'33':15}[st.p],go=c?605*km+num('tc'):642*km+num('ta'),pa=get(P,st.p);
   return [['Logement',c?0:cost(D.find(d=>d.id===st.h))/n],['Forfait 6 jours',c?(st.a==='1'?pa[2]:pa[4]):alpPass(st)],['Matériel',c?get(K,st.k)[2]:get(G,st.g)[2]],
-    ['Route depuis Tours',st.r==='oui'?cars*2*go/n:0],['Montée aux pistes',c?cars*(180*km+pk)/n:0],['Courses',get(F,st.f)[2]*(val('d')-1)],['Midis au resto',get(L,st.l)[2]],
+    ['Route depuis Tours',st.r==='oui'?cars*2*go/n:0],['Montée aux pistes',c?cars*(180*km+pk)/n:0],['Courses',get(F,st.f)[2]*(val('d')-1)*(c?1:STA)],['Midis au resto',get(L,st.l)[2]],
     ...X.filter(z=>st.x.includes(z[0])).map(z=>[z[1],z[2]])];
 }
 const raw=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+z[1],0)),sum=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+(off.has(z[0])?0:z[1]),0));
@@ -309,9 +309,10 @@ function draw(){
   $('#common').hidden=tab==='comparer';$('#total').hidden=tab==='comparer'||(tab==='alpes'&&!A);$('#do-chalet').hidden=tab!=='chalet';$('#do-alpes').hidden=tab!=='alpes';
   $('#n').textContent=n;$('#less').disabled=n<=1;$('#more').disabled=n>=16;
   $('#pc').textContent=pc;$('#pless').disabled=pc<=2;$('#pmore').disabled=pc>=5;$('#cars').textContent=cars>1?`${cars} voitures`:'1 voiture';
-  const jr=val('d');$('#plan').textContent=DAY[jr][0]+'. '+DAY[jr][1];all('[data-dates]').forEach(e=>e.textContent=DAY[jr][0]);$('#flg').textContent=`Les courses, ${jr-1} jours`;
+  const jr=val('d');$('#plan').textContent=DAY[jr][0]+'. '+DAY[jr][1];all('[data-dates]').forEach(e=>e.textContent=DAY[jr][0]);
   P.forEach(p=>$(`[data-v="p-${p[0]}"]`).textContent=eur(st.a==='1'?p[2]:p[4])+'.');
   const side=w==='alpes'&&A?'alpes':'chalet',now=side==='alpes'?a:c;
+  $('#flg').textContent=`Les courses, ${jr-1} jours${side==='alpes'?', 20 % de plus en station':''}`;
   all('[data-e]').forEach(b=>{const i=document.getElementById(b.dataset.e),g=i.name,s=g==='g'?(A?'alpes':null):/^[pk]$/.test(g)?'chalet':side;
     b.textContent=g==='x'?(i.checked?'Ajouté':'+ '+eur(get(X,i.value)[2])):i.checked?'Choisi':s?sg(raw({...st,[g]:i.value},s)-raw(st,s)):''});
   const tri=[...D].sort((p,q)=>(cost(p)??1e9)-(cost(q)??1e9)).map(d=>d.id),box=$('#flats');if(tri.join()!==box.dataset.tri){box.dataset.tri=tri.join();tri.forEach(id=>box.append(box.querySelector(`article[data-id="${id}"]`)))}
