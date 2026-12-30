@@ -40,7 +40,7 @@ nav button:focus-visible{outline-offset:-5px}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v1.26</span>
+  <span class="ver">v1.27</span>
   <div class="in"><h1>Le chalet ou les 2 Alpes&nbsp;?</h1>
   <p>Une semaine de ski, fin janvier et début février 2027. Choisis tes options, ton prix suit.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -309,6 +309,7 @@ function draw(){
   const side=w==='alpes'&&A?'alpes':'chalet',now=side==='alpes'?a:c;
   all('[data-e]').forEach(b=>{const i=document.getElementById(b.dataset.e),g=i.name,s=g==='g'?(A?'alpes':null):/^[pk]$/.test(g)?'chalet':side;
     b.textContent=g==='x'?(i.checked?'Ajouté':'+ '+eur(get(X,i.value)[2])):i.checked?'Choisi':s?sg(raw({...st,[g]:i.value},s)-raw(st,s)):''});
+  const tri=[...D].sort((p,q)=>(cost(p)??1e9)-(cost(q)??1e9)).map(d=>d.id),box=$('#flats');if(tri.join()!==box.dataset.tri){box.dataset.tri=tri.join();tri.forEach(id=>box.append(box.querySelector(`article[data-id="${id}"]`)))}
   all('article').forEach(e=>{const d=D.find(z=>z.id===e.dataset.id),on=d.id===home;e.hidden=!okd(d);e.classList.toggle('on',on);
     if(okd(d)){e.querySelector('[data-tot]').textContent=eur(cost(d));e.querySelector('[data-u]').href=link(d);e.querySelector('[data-gap]').textContent=on?'Choisi':sg(raw({...st,h:d.id},'alpes')-raw(st,'alpes'));e.querySelector('[data-pp]').textContent=eur(Math.round(cost(d)/n))}
     const b=e.querySelector('[data-h]');b.textContent=on?'Choisi':'Choisir';b.setAttribute('aria-pressed',on)});
