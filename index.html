@@ -39,7 +39,7 @@ nav a:hover{background:#ffffff1f}nav a:focus-visible{outline-offset:-5px}nav a[a
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v3.1</span>
+  <span class="ver">v3.2</span>
   <div class="in"><h1>On part aux 2 Alpes</h1>
   <p>Du samedi 30 janvier au dimanche 7 février 2027, à quatre. L'appart et les skis sont réservés.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -93,6 +93,7 @@ body:not([data-v=budget]) footer{display:none}body{display:flex;flex-direction:c
 .bt{min-height:48px;padding:6px 20px;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;font:600 17px Barlow,system-ui,sans-serif;cursor:pointer}
 .lnk{padding:10px 4px;border:0;background:none;color:inherit;font:600 17px Barlow,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sync{font-weight:600}
+.code{max-width:360px}.code label{display:block;font-weight:600}.code input{display:block;width:160px;height:56px;margin:8px 0 12px;padding:0 14px;border:2px solid #0c2238;border-radius:8px;background:#fff;color:#0c2238;font:600 28px/1 Barlow,sans-serif;letter-spacing:.3em}.code p{margin:10px 0 0}
 .nb{display:flex;align-items:center;gap:8px;margin-top:6px}.nb button{width:44px;height:44px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font:600 24px/1 Barlow,sans-serif;cursor:pointer}.nb button:disabled{opacity:.45;cursor:default}.nb output{min-width:78px;text-align:center;font-weight:600}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;align-items:start;margin-top:24px}.pile{display:grid;gap:24px}#perso{display:block;columns:400px 2;column-gap:24px}#perso .bloc{break-inside:avoid;margin-bottom:24px}
 @media(max-width:900px){.deux{display:flex;flex-direction:column;align-items:stretch}.deux .pile{display:contents}.bloc:has([data-l=mercredi]){order:1}.bloc:has([data-l=samedi]){order:2}}
@@ -179,6 +180,7 @@ const KEY='sb_publishable_5fDGf7AX-x-cb87HpV1X3Q_DLj0AC2o',API='https://jsiabvaq
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 let moi=get('ski-qui',null),vue,net='',busy=false;if(!NOM.includes(moi))moi=null;
+let cle=moi?get('ski-cle-'+moi,null):null,choix=cle?null:moi,pris=null,msg='';if(!cle)moi=null;
 const vide={items:[],ticks:[]};let base=moi?get('ski-etat-'+moi,vide):vide,ops=moi?get('ski-ops-'+moi,[]):[];
 const SHARED=['commun','maison','avant','dimanche','mercredi','samedi'];
 // état affiché = dernier état reçu + ce qui n'est pas encore envoyé
@@ -188,9 +190,27 @@ const etat=()=>ops.reduce((e,[f,a])=>{
   return{...e,items:e.items.filter(x=>x.id!==a.p_id)}},base);
 const ligne=(it,e,perso,own)=>{const t=e.ticks.find(x=>x.scope===(perso?moi:'tous')&&x.item===it[0]);
   return`<li><label><input type="checkbox" data-k="${it[0]}" data-p="${perso?1:''}"${t?' checked':''}><span><i>${esc(it[1])}</i>${it[2]?`<small>${esc(it[2])}</small>`:''}${t&&!perso?`<small class="by">Pris par ${t.by}</small>`:''}</span><b>${it[3]?it[3].toLocaleString('fr-FR',{minimumFractionDigits:2})+' €':''}</b></label>${own?`<button type="button" class="del" data-d="${it[0]}" aria-label="Supprimer ${esc(it[1])}">×</button>`:''}</li>`};
+// une page de code par personne : le site ne garde qu'une clé, jamais le code
+function qui(){
+  const h=moi?`<p>Tu es <b>${moi}</b>. <button type="button" class="lnk" data-q="">Changer</button></p>${net?`<p class="sync">${net}</p>`:''}`
+   :!choix?`<p>C'est le téléphone de qui ? On te le demande une seule fois.</p><div>${NOM.map(n=>`<button type="button" class="bt" data-q="${n}">${n}</button>`).join('')}</div>`
+   :!pris?`<p>${msg||'Un instant…'}</p><p><button type="button" class="lnk" data-q="">Retour</button></p>`
+   :`<form class="code" data-new="${pris.includes(choix)?'':1}"><label>${pris.includes(choix)?`${choix}, entre ton code à 4 chiffres`:`${choix}, choisis ton code à 4 chiffres`}<input type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label><button class="bt">Valider</button><p>${pris.includes(choix)?choix==='Paul'?'Au bout de 5 erreurs, il faut attendre 15 minutes.':'Code oublié ? Demande à Paul.':'Sans ce code, personne ne peut ouvrir ta liste ni cocher à ta place. Garde-le pour toi.'}</p><p class="sync" role="alert">${msg}</p><p><button type="button" class="lnk" data-q="">Retour</button></p></form>`;
+  document.querySelectorAll('.who').forEach(x=>{if(x.dataset.h!==h){x.innerHTML=h;x.dataset.h=h}});
+}
+const RES='Pas de réseau, réessaie dans un instant.';
+async function choisir(n){choix=n;pris=null;msg='';qui();try{const l=await rpc('ski_noms',{});if(choix===n)pris=l}catch(x){msg=RES}qui();document.querySelector(`#${vue} .code input`)?.focus()}
+async function ouvrir(f){
+  const n=choix,i=f.querySelector('input'),b=f.querySelector('.bt'),c=i.value;if(!/^\d{4}$/.test(c)){msg='Il faut 4 chiffres.';return qui()}
+  b.disabled=true;let q;try{q=await rpc('ski_ouvrir',{p_who:n,p_code:c,p_new:!!f.dataset.new})}catch(x){q={err:'net'}}
+  b.disabled=false;if(choix!==n)return;
+  if(q.key){cle=q.key;moi=n;choix=null;msg=net='';set('ski-qui',n);set('ski-cle-'+n,cle);base=get('ski-etat-'+n,vide);ops=get('ski-ops-'+n,[]);listes();return sync()}
+  if(q.err==='pris'||q.err==='libre'){await choisir(n);msg=q.err==='pris'?`${n} a déjà un code.`:'';return qui()}
+  i.value='';msg=q.err==='bloque'?`Trop d'essais. Réessaie dans ${q.min} min.`:q.err==='net'?RES:"Ce n'est pas le bon code.";qui();document.querySelector(`#${vue} .code input`)?.focus();
+}
 function listes(){
   document.querySelectorAll('.moi').forEach(x=>x.hidden=!moi);
-  document.querySelectorAll('.who').forEach(x=>x.innerHTML=moi?`<p>Tu es <b>${moi}</b>. <button type="button" class="lnk" data-q="">Changer</button></p>${net?`<p class="sync">${net}</p>`:''}`:`<p>C'est le téléphone de qui ? On te le demande une seule fois.</p><div>${NOM.map(n=>`<button type="button" class="bt" data-q="${n}">${n}</button>`).join('')}</div>`);
+  qui();
   $('#ctitre').textContent=moi?'La check-list '+(/^[AH]/.test(moi)?"d'":'de ')+moi:'La check-list';
   if(!moi)return;
   const e=etat(),foc=document.activeElement?.dataset?.k,mes=l=>e.items.filter(x=>x.list===l).map(x=>[x.id,x.label,l==='perso'?'':'Ajouté par '+x.owner]);
@@ -206,18 +226,18 @@ const rpc=async(f,a)=>{const q=await fetch(API+f,{method:'POST',headers:{apikey:
 async function sync(){
   if(!moi||busy)return;busy=true;const q=moi;let n='';
   try{let e;
-    while(ops.length&&q===moi){const o=ops[0];try{e=await rpc(...o)}catch(x){if(x.s!==400)throw x}if(q!==moi)break;ops.shift();if(e)base=e;set('ski-ops-'+q,ops)}
-    if(!e&&q===moi){e=await rpc('ski_state',{p_who:q});if(q===moi)base=e}
+    while(ops.length&&q===moi){const o=ops[0];try{e=await rpc(o[0],{...o[1],p_who:q,p_key:cle})}catch(x){if(x.s!==400)throw x}if(q!==moi)break;ops.shift();if(e)base=e;set('ski-ops-'+q,ops)}
+    if(!e&&q===moi){e=await rpc('ski_state',{p_who:q,p_key:cle});if(q===moi)base=e}
     if(q===moi)set('ski-etat-'+q,base);
-  }catch(x){n=x.s===404?"Le partage entre vos téléphones n'est pas encore branché. Ce que tu coches est gardé sur celui-ci en attendant.":'Pas de réseau : tes changements partiront dès que ça revient.'}
+  }catch(x){if(x.s===401&&q===moi){busy=false;set('ski-cle-'+q,null);cle=moi=null;listes();return choisir(q)}n='Pas de réseau : tes changements partiront dès que ça revient.'}
   busy=false;const was=JSON.stringify([listes.v,net]);net=n;const v=JSON.stringify(etat());listes.v=v;if(was!==JSON.stringify([v,net]))listes();if(ops.length&&!n)sync();
 }
 const faire=(f,a)=>{ops.push([f,{p_who:moi,...a}]);set('ski-ops-'+moi,ops);listes();sync()};
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.k)faire('ski_tick',{p_item:d.k,p_perso:!!d.p,p_on:e.target.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q],[data-d]');if(!b)return;
   if(b.dataset.d){if(confirm('Supprimer cet ajout ?'))faire('ski_del',{p_id:b.dataset.d});return}
-  moi=b.dataset.q||null;set('ski-qui',moi);base=moi?get('ski-etat-'+moi,vide):vide;ops=moi?get('ski-ops-'+moi,[]):[];net='';listes();sync()});
-document.addEventListener('submit',e=>{const f=e.target;if(!f.matches('.add'))return;e.preventDefault();const i=f.querySelector('input'),t=i.value.trim().replace(/\s+/g,' ');if(!t)return i.focus();
+  if(b.dataset.q)return choisir(b.dataset.q);if(moi)set('ski-cle-'+moi,null);set('ski-qui',null);moi=cle=choix=pris=null;msg=net='';base=vide;ops=[];listes()});
+document.addEventListener('submit',e=>{const f=e.target;if(f.matches('.code')){e.preventDefault();return ouvrir(f)}if(!f.matches('.add'))return;e.preventDefault();const i=f.querySelector('input'),t=i.value.trim().replace(/\s+/g,' ');if(!t)return i.focus();
   i.value='';faire('ski_add',{p_list:f.dataset.l,p_label:t,p_id:([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16))})});
 const enliste=()=>!document.hidden&&(vue==='checklist'||vue==='courses');
 setInterval(()=>enliste()&&sync(),6000);addEventListener('online',sync);document.addEventListener('visibilitychange',()=>enliste()&&sync());
@@ -227,7 +247,7 @@ function page(){
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(ch||location.hash)scrollTo(0,0);if(h==='appart')carte();if(enliste()){listes();sync()}
 }
-addEventListener('hashchange',page);page();
+addEventListener('hashchange',page);page();if(choix)choisir(choix);
 const LIFT=[['Jandri 3S',1,45.0098,6.12666,44.99769,6.17187],['Jandri 3S',0,44.99761,6.1724,44.99661,6.2043],['Diable',1,45.00431,6.12496,44.99807,6.14796],['Super Diable',0,44.99685,6.14734,44.99149,6.15785],['Belle Étoile',1,45.01505,6.12685,45.0094,6.14377],['Village',1,45.01829,6.13049,45.00966,6.14381],['Super Venosc',1,45.00634,6.11942,45.00832,6.10554],['Venosc',1,45.00266,6.11955,44.98782,6.11612],['Vallée Blanche',1,45.01808,6.12396,45.00939,6.10603],['La Côte',0,45.02329,6.12315,45.01663,6.11892],['Petite Aiguille',0,45.02348,6.12302,45.02386,6.13318],['Mont-de-Lans',0,45.03306,6.12702,45.02357,6.12446],["L'Alpette",0,45.01218,6.1269,45.01196,6.13183],['Les Crêtes',0,45.01026,6.14088,44.99862,6.14833],['Téléski des Lutins',0,45.01072,6.12638,45.01058,6.13139],['Téléski du Viking',0,45.00578,6.12599,45.00556,6.12913],['Téléski de Côte Brune',0,45.00662,6.12727,45.00635,6.13323],["Téléski de l'Orée des Pistes",0,45.00862,6.12585,45.00848,6.13275],['Téléski des Gentianes',0,45.00503,6.12519,45.00504,6.12852],['La Voûte',0,45.0112,6.15164,45.00902,6.14575],['Bellecombes',0,45.00225,6.15846,44.99233,6.16187],['La Fée',0,45.01875,6.1625,45.00438,6.16755],['Le Sautet',0,45.00023,6.1674,45.0042,6.16676],['La Toura',0,44.99376,6.17339,44.98597,6.17856],['Pierre Grosse',0,45.01413,6.17461,45.00085,6.19998]];
 let map;
 carte=()=>{
