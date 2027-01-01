@@ -13,14 +13,14 @@
 <style>
 :root{color-scheme:light;--sky:#1f74d1;--ink:#0c2238;--ice:#e4f1fc;--red:#d92b2b;--soft:#48607a;--c:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:56px;scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big,legend{font-family:var(--c);line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,5vw,44px)}p{margin:0;max-width:66ch}
 a{color:inherit}a[href^="tel"]{white-space:nowrap}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}.ice{background:var(--ice)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -33,12 +33,12 @@ header p{font-size:clamp(18px,2.4vw,22px);margin-top:12px}
 header svg{display:block;width:100%;height:clamp(170px,28vw,320px);margin-top:14px}
 nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
 nav div{max-width:1180px;margin:auto;display:flex;overflow-x:auto;scrollbar-width:none}nav div::-webkit-scrollbar{display:none}
-nav a{flex:1 0 auto;display:grid;place-items:center;min-height:56px;padding:0 16px;font-weight:600;text-decoration:none;white-space:nowrap}
-nav a:hover{background:#ffffff1f}nav a:focus-visible{outline-offset:-5px}
+nav a{flex:1 0 auto;display:grid;place-items:center;min-height:56px;padding:5px 16px 0;border-bottom:5px solid transparent;font-weight:600;text-decoration:none;white-space:nowrap}
+nav a:hover{background:#ffffff1f}nav a[aria-current]{background:#fff;color:var(--ink);border-color:var(--red)}nav a:focus-visible{outline-offset:-5px}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v2.0</span>
+  <span class="ver">v2.1</span>
   <div class="in"><h1>On part aux 2 Alpes</h1>
   <p>Du samedi 30 janvier au dimanche 7 février 2027, à quatre. L'appart et les skis sont réservés.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -137,6 +137,14 @@ function draw(){
   try{localStorage.setItem('ski-2alpes',JSON.stringify({on:[...on],k:$('[name=k]:checked').value,c:num('c',7),l:num('l',1.9),t:num('t',56)}))}catch{}
 }
 document.addEventListener('input',draw);draw();
+const tabs=[...document.querySelectorAll('nav a')],bar=$('nav div');let cur;
+const spot=()=>{
+  const y=$('nav').offsetHeight+innerHeight*.25,end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  let a=tabs[0];tabs.forEach(t=>{if($(t.hash).getBoundingClientRect().top<=y)a=t});if(end)a=tabs.at(-1);
+  if(a===cur)return;cur=a;tabs.forEach(t=>t===a?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current'));
+  bar.scrollTo({left:a.offsetLeft-bar.offsetLeft-(bar.clientWidth-a.offsetWidth)/2,behavior:'smooth'});
+};
+addEventListener('scroll',spot,{passive:true});addEventListener('resize',spot);spot();
 const LIFT=[['Jandri 3S',1,45.0098,6.12666,44.99769,6.17187],['Jandri 3S',0,44.99761,6.1724,44.99661,6.2043],['Diable',1,45.00431,6.12496,44.99807,6.14796],['Super Diable',0,44.99685,6.14734,44.99149,6.15785],['Belle Étoile',1,45.01505,6.12685,45.0094,6.14377],['Village',1,45.01829,6.13049,45.00966,6.14381],['Super Venosc',1,45.00634,6.11942,45.00832,6.10554],['Venosc',1,45.00266,6.11955,44.98782,6.11612],['Vallée Blanche',1,45.01808,6.12396,45.00939,6.10603],['La Côte',0,45.02329,6.12315,45.01663,6.11892],['Petite Aiguille',0,45.02348,6.12302,45.02386,6.13318],['Mont-de-Lans',0,45.03306,6.12702,45.02357,6.12446],["L'Alpette",0,45.01218,6.1269,45.01196,6.13183],['Les Crêtes',0,45.01026,6.14088,44.99862,6.14833],['Téléski des Lutins',0,45.01072,6.12638,45.01058,6.13139],['Téléski du Viking',0,45.00578,6.12599,45.00556,6.12913],['Téléski de Côte Brune',0,45.00662,6.12727,45.00635,6.13323],["Téléski de l'Orée des Pistes",0,45.00862,6.12585,45.00848,6.13275],['Téléski des Gentianes',0,45.00503,6.12519,45.00504,6.12852],['La Voûte',0,45.0112,6.15164,45.00902,6.14575],['Bellecombes',0,45.00225,6.15846,44.99233,6.16187],['La Fée',0,45.01875,6.1625,45.00438,6.16755],['Le Sautet',0,45.00023,6.1674,45.0042,6.16676],['La Toura',0,44.99376,6.17339,44.98597,6.17856],['Pierre Grosse',0,45.01413,6.17461,45.00085,6.19998]];
 addEventListener('load',()=>{
   const m=window.L;if(!m)return;
