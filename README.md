@@ -1,3 +1,3 @@
-# Ski : chalet ou 2 Alpes
+# Notre semaine aux 2 Alpes
 
-Calcul et comparaison du prix d'une semaine de ski, fin janvier 2027. Tout est dans `index.html`, sans installation.
+Budget, programme, menus et préparatifs de la semaine de ski du 30 janvier au 7 février 2027. Tout est dans `index.html`, sans installation.

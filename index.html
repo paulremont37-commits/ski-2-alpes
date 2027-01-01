@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="referrer" content="no-referrer">
-<title>Ski, chalet ou 2 Alpes</title>
-<meta name="claude:search" content="Calculateur et comparateur pour une semaine de ski entre potes. Trois onglets : le chalet à Thônes, les appartements aux 2 Alpes, et la comparaison des deux. On choisit logement, forfait, matériel, route et courses, et le prix par personne suit.">
-<meta property="og:title" content="Ski : chalet ou 2 Alpes ?">
-<meta property="og:description" content="Du 31 janvier au 7 février. Choisis tes options, le prix par personne se calcule tout seul.">
+<title>Notre semaine aux 2 Alpes</title>
+<meta name="claude:search" content="Semaine de ski à quatre aux 2 Alpes, du 30 janvier au 7 février 2027 : budget par personne, appart réservé, programme et menus jour par jour, carte et choses à faire avant de partir.">
+<meta property="og:title" content="Notre semaine aux 2 Alpes">
+<meta property="og:description" content="Du 30 janvier au 7 février : le budget, le programme, les menus et ce qu'il reste à faire.">
 <link rel="stylesheet" href="leaflet.css"><script src="leaflet.js" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -32,21 +32,15 @@ h1{font-size:clamp(42px,min(9vw,16vh),88px);font-weight:700}
 header p{font-size:clamp(18px,2.4vw,22px);margin-top:12px}
 header svg{display:block;width:100%;height:clamp(170px,28vw,320px);margin-top:14px}
 nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
-nav div{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
-nav button{min-height:64px;padding:8px 6px;border:0;border-bottom:5px solid transparent;background:none;color:#fff;font:600 17px/1.15 Barlow,system-ui,sans-serif;cursor:pointer}
-nav button b{display:block;font:700 25px/1.1 var(--c)}
-nav strong{display:block;font-weight:700;margin-bottom:6px}nav i{font-style:normal}
-.duo{display:flex;justify-content:center;gap:4px 32px;font-size:14px;font-weight:500}
-@media(max-width:760px){.duo{flex-direction:column}}
-nav button[aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--red)}
-nav button:focus-visible{outline-offset:-5px}
-@media(max-width:480px){nav button{font-size:15px;padding:8px 2px}nav button b{font-size:21px}.duo{font-size:13px}}
+nav div{max-width:1180px;margin:auto;display:flex;overflow-x:auto;scrollbar-width:none}nav div::-webkit-scrollbar{display:none}
+nav a{flex:1 0 auto;display:grid;place-items:center;min-height:56px;padding:0 16px;font-weight:600;text-decoration:none;white-space:nowrap}
+nav a:hover{background:#ffffff1f}nav a:focus-visible{outline-offset:-5px}
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v1.33</span>
-  <div class="in"><h1>Le chalet ou les 2 Alpes&nbsp;?</h1>
-  <p>Une semaine de ski, fin janvier et début février 2027. Choisis tes options, ton prix suit.</p></div>
+  <span class="ver">v2.0</span>
+  <div class="in"><h1>On part aux 2 Alpes</h1>
+  <p>Du samedi 30 janvier au dimanche 7 février 2027, à quatre. L'appart et les skis sont réservés.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
     <circle cx="930" cy="95" r="46" fill="#fff3c4"/>
     <path d="M0 270 L150 170 L270 235 L420 130 L560 230 L720 150 L880 235 L1040 150 L1200 240 V380 H0Z" fill="#5fa3e6"/>
@@ -62,82 +56,35 @@ nav button:focus-visible{outline-offset:-5px}
     <g fill="#14507f"><path d="M60 350l22-66 22 66z"/><path d="M108 354l17-50 17 50z"/><path d="M1080 346l22-66 22 66z"/><path d="M1034 350l16-46 16 46z"/></g>
   </svg>
 </header>
-<nav><div role="tablist" aria-label="Propositions">
-  <button role="tab" id="t-chalet" aria-controls="chalet"><strong>Le chalet</strong><span class="duo"><span>Ski + logement<b id="bc"></b></span><span><i class="tc">Tout compris</i><b id="tc"></b></span></span></button>
-  <button role="tab" id="t-alpes" aria-controls="alpes"><strong>Les 2 Alpes</strong><span class="duo"><span>Ski + logement<b id="ba"></b></span><span><i class="tc">Tout compris</i><b id="ta"></b></span></span></button>
-  <button role="tab" id="t-comparer" aria-controls="comparer"><strong>Comparer, écart</strong><span class="duo"><span>Ski + logement<b id="bd"></b></span><span><i class="tc">Tout compris</i><b id="td"></b></span></span></button>
-</div></nav>
-
+<nav aria-label="Sections"><div><a href="#budget">Budget</a><a href="#semaine">La semaine</a><a href="#appart">L'appart</a><a href="#plan">La carte</a><a href="#afaire">À faire</a></div></nav>
 <style>
-fieldset{border:0;padding:0;margin:28px 0 0}
-legend{padding:0;margin-bottom:12px;font-size:27px;font-weight:700}
-.note{margin:0 0 14px}
-.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
-.opt label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-content:start;padding:18px;border:2px solid #9fb6cc;border-radius:10px;cursor:pointer}
-.opt label:has(:checked){border-color:var(--ink);background:var(--ink);color:#fff}
-.opt label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
-.opt input,.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.opt b{font:700 27px/1.1 var(--c)}.opt b+b{white-space:nowrap}
-.opt span{grid-column:1/-1;font-size:16px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:46px;padding:0 18px;border:2px solid var(--ink);border-radius:8px;font-weight:600}
-.seg input:checked+span{background:var(--ink);color:#fff}
-.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.num{display:flex;gap:10px;align-items:center}
-.num button{flex:none;width:48px;height:48px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 26px/1 Barlow,sans-serif;cursor:pointer}
-.num button:disabled{opacity:.35;cursor:default}
-.num output{min-width:58px;text-align:center;font:700 38px/1 var(--c)}
-.two{display:flex;flex-wrap:wrap;gap:0 56px}.two fieldset{margin-top:0;margin-bottom:8px}
-details{margin-top:12px}
-summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.fld{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:end}
-.fld label{display:grid;gap:6px;font-weight:600}
-.fld input{width:100%;min-height:46px;padding:8px 12px;border:2px solid #7d93a8;border-radius:8px;background:#fff;color:var(--ink);font:17px Barlow,system-ui,sans-serif}
-</style>
-<main>
-<section class="band ice" style="padding-bottom:20px"><div class="in two">
-  <fieldset><legend>Ton âge</legend><div class="seg">
-    <label><input type="radio" name="a" id="a1" value="1" checked><span>25 ans ou moins, étudiant</span></label>
-    <label><input type="radio" name="a" id="a0" value="0"><span>Autre</span></label></div></fieldset>
-  <fieldset><legend>Combien on est</legend><div class="num"><button type="button" id="less" aria-label="Une personne de moins">−</button><output id="n"></output><button type="button" id="more" aria-label="Une personne de plus">+</button></div></fieldset>
-  <fieldset><legend>Combien de jours on part</legend><div class="seg">
-    <label><input type="radio" name="d" id="d7" value="7"><span>7 jours</span></label>
-    <label><input type="radio" name="d" id="d8" value="8"><span>8 jours</span></label>
-    <label><input type="radio" name="d" id="d9" value="9" checked><span>9 jours, avec rando</span></label></div>
-    <p id="plan" aria-live="polite" style="margin-top:12px;max-width:60ch"></p></fieldset>
-</div></section>
-
-<section class="band" id="chalet" role="tabpanel" aria-labelledby="t-chalet"><div class="in">
-  <h2>Le chalet à Thônes, logement gratuit</h2>
-  <p style="margin-top:12px"><span data-dates></span>, de la place pour 16. On monte skier en voiture, 15 à 20 minutes à l'aller comme au retour.</p>
-  <fieldset><legend>Ton forfait, 6 jours</legend><div class="opt" id="pass"></div></fieldset>
-  <fieldset><legend>Ton matériel chez Versant Nord, 6 jours</legend><p class="note">La couleur, c'est ton niveau, comme les pistes : <b>bleu</b> si tu débutes, <b>rouge</b> si tu te débrouilles, <b>noir</b> si tu skies bien partout.</p><div class="opt" id="kit"></div></fieldset>
-</div></section>
-
-<style>
-#flats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 24px}
-article{display:flex;flex-direction:column;border:2px solid #9fb6cc;border-radius:12px;overflow:hidden}
-article.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
-article>div:last-child{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
-.pic{position:relative;background:#bcdcf7;aspect-ratio:8/5}
-.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}
-.reel img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
-.none{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:20px;font-weight:600}
-.pic.off .none{display:grid}.pic.off .reel,.pic.off button{display:none}
-.pic button{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.pic .pv{left:10px}.pic .nx{right:10px}
-.top{display:flex;justify-content:space-between;gap:14px}
-h3{font-size:27px}.top b{flex:none;font:700 27px/1.05 var(--c)}
-article ul{margin:8px 0 14px;padding-left:20px;font-size:16px}
-.sub{color:var(--soft);font-size:16px;margin-top:4px}
-.go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-.btn{display:grid;place-items:center;min-height:48px;padding:6px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 17px/1.2 Barlow,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
-.on .btn[data-h]{background:var(--ink);color:#fff}
-</style>
-<section class="band" id="alpes" role="tabpanel" aria-labelledby="t-alpes" hidden><div class="in">
-  <h2>Un appart dans la station des 2 Alpes</h2>
-  <p style="margin-top:12px">Tout est dans la station, à pied des remontées : ni navette, ni voiture. <span data-dates></span>. Prix relevés du 28 au 30 décembre. Tous étaient affichés libres à ce moment-là.</p>
-  <style>
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-size:27px;font-weight:700}
+.res{background:var(--red);color:#fff}
+.res .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 60px;align-items:start}
+.big{display:block;white-space:nowrap;font-size:clamp(72px,12vw,120px);font-weight:700;font-variant-numeric:tabular-nums}
+.res label.li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:50px;padding:7px 0;border-bottom:1px solid #ffffff66;cursor:pointer}
+.li input{width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}.li b{font-weight:600;white-space:nowrap}.li small{display:block;font-size:15px}
+.res fieldset+fieldset{margin-top:28px}.res :focus-visible{outline-color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:grid;place-items:center;min-height:46px;padding:0 18px;border:2px solid #fff;border-radius:8px;font-weight:600}
+.seg input:checked+span{background:#fff;color:var(--ink)}.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+details{margin-top:14px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fld{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;align-items:end}.fld label{display:grid;gap:6px;font-weight:600}
+.fld input{width:100%;min-height:46px;padding:8px 12px;border:0;border-radius:8px;background:#fff;color:var(--ink);font:17px Barlow,system-ui,sans-serif}
+h3{font-size:27px}.lead{margin-top:12px}
+.days{list-style:none;margin:28px 0 0;padding:0}
+.days li{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1.25fr);gap:6px 32px;border-top:2px solid var(--ink);padding:16px 0 20px}
+dl{display:grid;gap:8px;margin:0}dl div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:baseline}
+dt{padding:2px 0;border-radius:6px;background:var(--ice);text-align:center;font-weight:600;font-size:15px}dl div+div dt{background:var(--sky);color:#fff}dd{margin:0;font-weight:500}
+.ice dt{background:#fff}
+@media(max-width:820px){.days li{grid-template-columns:1fr;gap:10px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;margin-top:26px}
+.facts ul{margin:8px 0 0;padding-left:20px}.facts li+li{margin-top:4px}
+.btn{display:inline-grid;place-items:center;min-height:48px;margin-top:24px;padding:6px 22px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;text-decoration:none}
+.todo{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:20px}
+.todo li{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:4px 24px;border-top:2px solid var(--ink);padding-top:14px}
+.todo b{font:700 25px/1.1 var(--c)}@media(max-width:600px){.todo li{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#fff}footer p+p{margin-top:12px}
 #carte{height:min(68vh,560px);border:2px solid #9fb6cc;border-radius:10px;background:var(--ice);isolation:isolate;font:inherit}
 #carte .leaflet-popup-content{font:16px/1.4 Barlow,system-ui,sans-serif;margin:14px 16px;min-width:180px}
 #carte .leaflet-popup-content b{display:block;font:700 21px/1.1 var(--c)}#carte .leaflet-popup-content p{margin:4px 0 10px}#carte .leaflet-popup-content div+div{margin-top:14px;padding-top:12px;border-top:1px solid #c6d5e3}
@@ -145,259 +92,64 @@ article ul{margin:8px 0 14px;padding-left:20px;font-size:16px}
 #carte .leaflet-popup-content button{min-height:40px;padding:6px 14px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}#carte .leaflet-popup-content button[disabled]{background:var(--red);cursor:default}
 .pin{position:absolute;left:0;top:0;transform:translate(-50%,-100%);margin-top:-7px;padding:5px 10px;border:2px solid #fff;border-radius:8px;background:var(--ink);color:#fff;font:700 18px/1 var(--c);white-space:nowrap;box-shadow:0 1px 5px #0006}
 .pin::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
-.pin.on{background:var(--red)}.pin.on::after{border-top-color:var(--red)}
+.pin.ap{transform:translate(-82%,-100%)}.pin.ap::after{left:82%}.pin.on{background:var(--red)}.pin.on::after{border-top-color:var(--red)}
 .leaflet-tooltip.rm{padding:2px 7px;border:0;background:var(--sky);color:#fff;font:600 14px/1.3 Barlow,system-ui,sans-serif;box-shadow:none}.leaflet-tooltip.rm::before{display:none}
-  </style>
-  <fieldset><legend>La carte</legend><p class="note">Touche un prix pour voir le logement. En bleu, les remontées mécaniques.</p><div id="carte" role="region" aria-label="Carte des logements et des remontées des 2 Alpes"></div><p class="note" id="cnote" style="margin-top:12px"></p></fieldset>
-  <fieldset><legend>Ton logement</legend><p class="note" id="fnote"></p><div class="seg" style="margin-bottom:18px"><label><input type="radio" name="z" id="z0" value="0" checked><span>Tous les logements</span></label><label><input type="radio" name="z" id="z1" value="1"><span>Couchages séparés</span></label></div><div id="flats"></div></fieldset>
-  <fieldset><legend>Ton forfait, 6 jours</legend><p id="apass"></p></fieldset>
-  <fieldset><legend>Ton matériel en station, 6 jours</legend><div class="opt" id="gear"></div></fieldset>
-</div></section>
-
-<style>
-.vs{width:100%;border-collapse:collapse;margin-top:24px}
-.vs th,.vs td{padding:11px 12px;border-bottom:1px solid #c3d8ea;text-align:left;vertical-align:top;font-weight:400}
-.vs thead th{font:700 25px/1.1 var(--c)}.vs tbody th{width:28%;font-weight:600;padding-left:0}
-.vs .sum td{font:700 clamp(38px,7vw,64px)/1 var(--c)}.vs .sum .min{color:var(--red)}
-@media(max-width:600px){.vs{table-layout:fixed}.vs th,.vs td{padding:10px 5px;font-size:15px;overflow-wrap:break-word}.vs .sum td{font-size:clamp(30px,10vw,42px)}.vs thead th{font-size:21px}}
-.bars{display:grid;gap:14px;margin-top:20px}
-.bars button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:6px 0;border:0;background:none;color:inherit;font:17px/1.3 Barlow,system-ui,sans-serif;text-align:left;cursor:pointer}
-.bars b{font:700 24px/1.1 var(--c)}
-.bars i{grid-column:1/-1;height:16px;border-radius:4px;background:var(--sky)}
-.bars .ch i{background:var(--red)}.bars .on span{font-weight:600}
 </style>
-<section class="band" id="comparer" role="tabpanel" aria-labelledby="t-comparer" hidden><div class="in">
-  <h2 id="verdict"></h2>
-  <p style="margin-top:12px">Avec tes choix dans les deux autres onglets. « Notre menu » coûte 55 € des deux côtés. Les autres choix de courses sont comptés 20 % plus cher aux 2 Alpes, parce que les magasins de station coûtent plus.</p>
-  <p class="off" id="coff"></p>
-  <table class="vs" id="vs"></table>
-  <h2 style="margin-top:48px;font-size:clamp(28px,4vw,36px)">Tous les logements, du moins cher au plus cher</h2>
-  <p style="margin-top:8px">Prix total par personne pour la semaine. Appuie sur un logement pour le comparer au chalet.</p>
-  <div class="bars" id="bars"></div>
+<main>
+<section class="band res" id="budget"><div class="in">
+  <div><h2>Le budget</h2><div aria-live="polite"><span class="big" id="pp" style="margin-top:14px"></span><p id="ppl"></p></div>
+    <fieldset style="margin-top:28px"><legend>Tes skis</legend><div class="seg"><label><input type="radio" name="k" value="124" checked><span>Ski Rouge</span></label><label><input type="radio" name="k" value="158"><span>Ski Freestyle</span></label></div></fieldset>
+    <details><summary>Changer l'essence ou le péage</summary><div class="fld"><label>Litres aux 100<input id="c" type="number" inputmode="decimal" min="2" max="25" step="any" value="7"></label><label>Prix du litre (€)<input id="l" type="number" inputmode="decimal" min="0.5" max="5" step="any" value="1.9"></label><label>Péage, un aller (€)<input id="t" type="number" inputmode="decimal" min="0" max="200" step="any" value="56"></label></div></details></div>
+  <div><fieldset><legend>Ce qui est prévu</legend><div id="base"></div></fieldset><fieldset><legend>En plus, à cocher</legend><div id="plus"></div></fieldset></div>
 </div></section>
-
-<section class="band ice" id="common"><div class="in">
-  <h2>Le reste de la semaine</h2>
-  <fieldset><legend>La route depuis Tours</legend>
-    <p class="note" id="rnote"></p><div class="opt" id="road"></div>
-    <div class="num" style="margin-top:16px"><button type="button" id="pless" aria-label="Une personne de moins par voiture">−</button><output id="pc"></output><button type="button" id="pmore" aria-label="Une personne de plus par voiture">+</button><span>par voiture au maximum, soit <b id="cars"></b></span></div>
-    <details><summary>Changer l'essence ou le péage</summary><div class="fld">
-      <label for="f-c">Consommation (L/100 km)<input id="f-c" type="number" inputmode="decimal" min="2" max="25" step="any"></label>
-      <label for="f-l">Prix du litre (€)<input id="f-l" type="number" inputmode="decimal" min="0.5" max="5" step="any"></label>
-      <label for="f-tc">Péage vers Thônes, un aller (€)<input id="f-tc" type="number" inputmode="decimal" min="0" max="200" step="any"></label>
-      <label for="f-ta">Péage vers les 2 Alpes, un aller (€)<input id="f-ta" type="number" inputmode="decimal" min="0" max="200" step="any"></label>
-    </div></details></fieldset>
-  <fieldset><legend id="flg"></legend><div class="opt" id="food"></div></fieldset>
-  <fieldset><legend>Le midi sur les pistes, 6 jours</legend><div class="opt" id="lunch"></div></fieldset>
-  <fieldset><legend>En plus, si tu veux</legend><div class="opt" id="extra"></div></fieldset>
-</div></section>
-
-<style>
-.res{background:var(--red);color:#fff}
-.res .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 60px;align-items:center}
-.res .big{display:block;white-space:nowrap;font-size:clamp(72px,12vw,120px);font-weight:700}
-.res .big{font-variant-numeric:tabular-nums}
-.res fieldset{margin:0}.res legend{margin-bottom:4px}
-.res label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid #ffffff66;cursor:pointer}
-.res input{width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}
-.res label b{font-weight:600;white-space:nowrap}
-.res .no span,.res .no b{text-decoration:line-through;text-decoration-thickness:2px}
-.res :focus-visible,.off :focus-visible{outline-color:var(--ink)}
-.all{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 17px/1.3 Barlow,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.off{margin-top:14px;font-weight:600}
-ol{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:20px}
-ol li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 24px;border-top:2px solid var(--ink);padding-top:14px}
-ol b{font:700 25px/1.1 var(--c)}
-@media(max-width:600px){ol li{grid-template-columns:1fr}}
-</style>
-<section class="band res" id="total"><div class="in">
-  <div aria-live="polite"><span class="big" id="pp"></span><p id="ppl"></p><p id="totl" style="margin-top:12px"></p></div>
-  <div><fieldset><legend>Ce que tu comptes</legend><p>Décoche une ligne pour voir le prix sans.</p><div id="lines"></div></fieldset><button type="button" class="all" data-all>Tout remettre</button></div>
-</div></section>
-
-<section class="band" id="do-chalet"><div class="in"><h2>Si on prend le chalet, dans l'ordre</h2><ol>
-  <li><b>Cette semaine</b><p>Appeler Versant Nord au <a href="tel:+33450321002">04 50 32 10 02</a> pour réserver le matériel et demander un prix de groupe.</p></li>
-  <li><b>Avant le 21 janvier</b><p>Acheter les forfaits en ligne. <a href="https://pass.legrandbornand.com/fr/tarifs">Au Grand-Bornand</a>, plus on s'y prend tôt, moins c'est cher. <a href="https://forfait.laclusaz.com/fr/tarifs-forfait-la-clusaz">À La Clusaz</a>, il faut au moins 10 jours d'avance pour payer 275 € au lieu de 285&nbsp;€.</p></li>
-  <li><b>Avant de partir</b><p>Pneus neige ou chaînes dans chaque voiture. Partir de Tours avant 11 h pour récupérer les skis à Thônes, 48 avenue d'Annecy, le dimanche : le magasin est ouvert jusqu'à 19 h le week-end.</p></li>
-</ol></div></section>
-<section class="band" id="do-alpes" hidden><div class="in"><h2>Si on part aux 2 Alpes, dans l'ordre</h2><ol>
-  <li><b>Tout de suite</b><p>Écrire au propriétaire pour la disponibilité, le total avec ménage et taxe de séjour, l'acompte et l'annulation. Pour les logements de l'agence Immobilier des Alpes : <a href="tel:+33476803147">04 76 80 31 47</a>.</p></li>
-  <li><b>Logement réservé</b><p>Chacun achète sa <a href="https://www.billetweb.fr/carte-u-glisse-pour-etudiants-sans-compte-suaps-uga">carte U-Glisse</a> et poste son dossier : copie de la carte étudiante ou certificat de scolarité avec pièce d'identité, e-ticket, photo d'identité, enveloppe timbrée. Il faut la carte physique. Leur courrier n'est pas relevé avant le 4 janvier.</p></li>
-  <li><b>Ensuite</b><p>Louer les skis en une seule commande : la remise de groupe commence à 4 chez <a href="https://www.location-ski-les2alpes.fr/materiel">Ski Extrême</a>.</p></li>
-  <li><b>Sur place</b><p><a href="https://u-glisse.com/skipass/">Recharger la carte</a> en ligne au jour le jour : une journée chargée n'est pas remboursée.</p></li>
+<section class="band" id="semaine"><div class="in"><h2>La semaine, jour par jour</h2><p class="lead">Six jours de ski, du lundi au samedi. Les midis sur les pistes peuvent bouger selon la météo.</p><ol class="days"><li><h3>Sam. 30 janvier</h3><p>Départ entre 14h30 et 15h, arrivée vers 22h-23h.</p><dl><div><dt>Midi</dt><dd>Chacun mange avant de partir</dd></div><div><dt>Soir</dt><dd>Fast-food sur la route</dd></div></dl></li><li><h3>Dim. 31 janvier</h3><p>Courses le matin, petite rando de 14h à 17h, puis on va chercher les skis.</p><dl><div><dt>Midi</dt><dd>Pizzas au four</dd></div><div><dt>Soir</dt><dd>Pâtes carbo</dd></div></dl></li><li><h3>Lun. 1er février</h3><p>Premier jour de ski, on démarre doucement.</p><dl><div><dt>Midi</dt><dd>Sandwichs jambon-fromage</dd></div><div><dt>Soir</dt><dd>Fajitas au poulet</dd></div></dl></li><li><h3>Mar. 2 février</h3><p>Ski.</p><dl><div><dt>Midi</dt><dd>Sandwichs dinde-fromage</dd></div><div><dt>Soir</dt><dd>Quiche lorraine et salade</dd></div></dl></li><li><h3>Mer. 3 février</h3><p>Ski, puis petites courses pour la fin de la semaine.</p><dl><div><dt>Midi</dt><dd>Sur les pistes</dd></div><div><dt>Soir</dt><dd>Gnocchis lardons</dd></div></dl></li><li><h3>Jeu. 4 février</h3><p>Ski.</p><dl><div><dt>Midi</dt><dd>Sandwichs</dd></div><div><dt>Soir</dt><dd>Tartiflette</dd></div></dl></li><li><h3>Ven. 5 février</h3><p>Ski.</p><dl><div><dt>Midi</dt><dd>Sandwichs</dd></div><div><dt>Soir</dt><dd>Resto au village : raclette, fondue, etc.</dd></div></dl></li><li><h3>Sam. 6 février</h3><p>Dernier jour de ski. On rend les skis avant 19h30 et on fait les valises.</p><dl><div><dt>Midi</dt><dd>Sur les pistes</dd></div><div><dt>Soir</dt><dd>Pizzas au four</dd></div></dl></li><li><h3>Dim. 7 février</h3><p>Ménage, clés rendues et départ avant 10h. 7h de route, plus les pauses.</p></li></ol></div></section>
+<section class="band ice" id="appart"><div class="in"><h2>L'appart, à La Soldanelle</h2><p class="lead">Au pied des pistes, à côté du télésiège Belle Étoile. Une place de parking privée est comprise.</p>
+<div class="facts"><div><h3>Sur place</h3><ul><li>Trois lits superposés dans un coin à part, et un canapé-lit pour deux au salon</li><li>Draps, couettes et oreillers</li><li>Four, plaques, micro-ondes et réfrigérateur</li><li>Lave-vaisselle et lave-linge</li></ul></div>
+<div><h3>À prévoir</h3><ul><li>Ta serviette</li><li>75 € en liquide de caution ménage, pour le groupe, rendus si l'appart est propre</li><li>Peu de place au frigo : on fait les courses en deux fois</li></ul></div>
+<div><h3>Les courses</h3><p style="margin-top:8px">Au U Express, 57 avenue de la Muzelle, ouvert tous les jours de 7h à 21h. Le drive est ouvert de 10h à 19h : préparation gratuite, 30 € d'achats minimum.</p></div></div>
+<a class="btn" href="https://www.abritel.fr/location-vacances/p1800578" target="_blank" rel="noopener">Voir l'annonce</a></div></section>
+<section class="band" id="plan"><div class="in"><h2>La carte</h2><p class="lead" style="margin-bottom:18px">En rouge, l'appart. En bleu, les remontées mécaniques.</p><div id="carte" role="region" aria-label="Carte de l'appart et des remontées des 2 Alpes"></div></div></section>
+<section class="band ice" id="afaire"><div class="in"><h2>À faire avant de partir</h2><ol class="todo">
+<li><b>Lundi 4 janvier, au plus tard</b><p>Acheter sa <a href="https://www.billetweb.fr/carte-u-glisse-pour-etudiants-sans-compte-suaps-uga">carte U-Glisse</a> et poster son dossier : billet imprimé, carte étudiante ou certificat de scolarité, pièce d'identité, photo et enveloppe timbrée à son adresse.</p></li>
+<li><b>Avant le 10 janvier</b><p>Envoyer 215 € : 203 € pour l'appart et 12 € pour l'acompte des skis. Le reste des skis se paie au magasin, chacun sa part.</p></li>
+<li><b>Le 20 janvier</b><p>Si la carte U-Glisse n'est pas arrivée, les appeler au <a href="tel:+33608301520">06 08 30 15 20</a>.</p></li>
+<li><b>Les 27 et 28 janvier</b><p>Commander les <a href="https://www.coursesu.com/f-uexpress-lesdeuxalpes-informations">courses au drive</a> pour le dimanche 31 au matin.</p></li>
+<li><b>Chaque jour de ski</b><p><a href="https://u-glisse.com/skipass/">Recharger la carte U-Glisse</a> en ligne, jour par jour : une journée chargée n'est pas remboursée.</p></li>
 </ol></div></section>
 </main>
-
-<style>footer{background:var(--ink);color:#fff}footer p+p{margin-top:12px}</style>
-<footer class="band"><div class="in">
-  <p><b>D'où viennent les chiffres.</b> Logements revérifiés du 28 au 30 décembre. Forfaits, matériel, parking et essence (1,90 € le litre de SP95-E10) : prix relevés le 27 décembre 2026. Route : environ 605 km et 62 € de péage vers Thônes, 642 km et 56 € vers les 2 Alpes, 7 L aux 100.</p>
-  <p><b>À prendre comme des estimations :</b> péages, courses, restos, casque, assurance et apéros. « Notre menu » vient des vrais prix du U Express des 2 Alpes, relevés le 1er janvier 2027. Les autres choix de courses sont comptés 20 % plus cher aux 2 Alpes qu'à Thônes : en faisant le plein avant de monter, on paie moins. La taxe de séjour n'est pas comptée aux 2 Alpes : prévoir 8 à 13 € par personne. Parking à La Clusaz : 5 € par jour et par voiture en réservant en ligne ; rien de compté au Grand-Bornand ni aux 2 Alpes, à vérifier.</p>
-  <p>Les photos viennent directement des annonces de PAP Vacances et de l'agence Immobilier des Alpes. Celles d'Airbnb et d'Abritel sont à voir sur leur site.</p>
-</div></footer>
-
+<footer class="band"><div class="in"><p><b>D'où viennent les chiffres.</b> L'appart et les skis : prix de nos réservations. Forfait : prix étudiant U-Glisse, relevé le 27 décembre 2026. Courses : prix du U Express des 2 Alpes le 1er janvier 2027, avec un peu de marge. Route : 642 km, 7 L aux 100, essence à 1,90 € le litre et 56 € de péage par trajet, partagés à quatre.</p><p>Le resto, les midis sur les pistes et les sorties sont des estimations.</p></div></footer>
 <script>
 {
-const ag=(id,l)=>l.map(x=>`https://immobilier-des-alpes.com/1120X700/location_${id}_${x}.jpg`),pap=l=>l.map(x=>'https://cdn.pap.fr/photos/papvacances/'+x+'-p1.jpg');
-const PA='https://www.papvacances.fr/annonce/location-appartement-les-deux-alpes-38860-r',IA='https://immobilier-des-alpes.com/location-les2alpes-';
-const D=[
-{id:'diamant-studio',t:'Studio au Diamant',max:4,m:33,tot:636,u:IA+'462-499',i:['Du samedi 30 janvier au samedi 6 février : une nuit de moins','Plein centre, tout près du Jandri','Canapé au salon, les autres lits sont à faire préciser','Aucun parking indiqué, la rue est payante','Draps compris, ménage à faire soi-même ou 80 €'],p:ag(462,['001','010','006','008','012'])},
-{id:'plein-sud-27',s:1,t:'Studio au Plein Sud',max:4,m:27,tot:636,u:IA+'15-499',i:['Du samedi 30 janvier au samedi 6 février : une nuit de moins','Au pied des pistes et du Jandri','Un canapé-lit, deux lits superposés de 1,80 m sur 70 cm, conseillés pour des enfants','Parking de la résidence, souvent plein','Assez basique. Draps compris, ménage à faire soi-même ou 70 €'],p:ag(15,['001','002','009','010','011'])},
-{id:'garage-pap',s:1,t:'Appart avec garage fermé',max:4,tot:910,u:PA+'207800747',i:['Au pied des pistes, retour skis aux pieds, commerces à 100 m','Deux lits simples dans un coin fermé par une porte, un canapé-lit au salon','Garage fermé en sous-sol, local à skis','Ménage compris (60 €)','Noté 5/5 par 7 vacanciers'],p:pap(['e8/fa/e8fa78fc85715b15db36983261ee1ae6/e','a9/07/a907586aa4222ed42b7090e5aea842b7/a','f1/bf/f1bf00aaadf34929e60fce46a16c88e8/f','44/cd/44cddf5b45b43e442723caa53ef7eaed/4','c0/fa/c0fa8d2ff4777f918da94eba85ec7af5/c','02/60/026082a578e5eff0acd597d2869d0752/0'])},
-{id:'centre-airbnb',s:1,t:'Centre station avec parking, sur Airbnb',max:4,tot:872,u:'https://www.airbnb.fr/rooms/1163463705136610143?check_in=2027-01-31&check_out=2027-02-07&adults=4',i:['En plein centre, à 200 m de la remontée principale et du supermarché','Une chambre avec un lit double et un lit au-dessus, un canapé-lit au salon','Parking compris','Noté 4,47/5 par 32 voyageurs, petit à quatre'],p:[]},
-{id:'jardin-airbnb',s:1,t:'Résidence du Jardin Alpin, sur Airbnb',max:5,m:29,tot:946,u:'https://www.airbnb.fr/rooms/1764505656814403143?check_in=2027-01-31&check_out=2027-02-07&adults=5',i:['À l\'entrée de la station, à 100 m de la piste','Une chambre avec un lit double, un clic-clac au salon, un couchage dans l\'entrée','Garage privé et jardin','Pas encore d\'avis'],p:[]},
-{id:'cote-brune-3',s:1,t:'Côte Brune 3',max:6,m:30,tot:956,u:PA+'209508191',i:['Au pied des pistes, à 100 m du Jandri','Deux lits doubles dans un coin nuit, un canapé-lit neuf au salon','Parking sécurisé, balcon plein sud','Ménage à demander'],p:pap(['34/a8/34a82e2232f64bef0aecec646ec40a65/3','29/00/290013bd0ee43b463a3372a04668b439/2','84/d3/84d3070f40de0112c4168d7b55bc489b/8','bf/e5/bfe5f205ed400adc7e1c59dc29ec1496/b','66/91/669116203f72bb70fc61d13e8799eb0d/6','38/04/3804a090a43fceae82a8461a06341690/3'])},
-{id:'abritel-soldanelle',s:1,t:'La Soldanelle, sur Abritel',max:5,m:27,tot:718,u:'https://www.abritel.fr/location-vacances/p1800578?chkin=2027-01-31&chkout=2027-02-07&adults=4&startDate=2027-01-31&endDate=2027-02-07',i:['Au pied des pistes, à côté du Belle Étoile','Trois lits superposés derrière une porte, un canapé-lit au salon','Parking privé gratuit, draps annoncés mais à faire confirmer','Ménage à faire soi-même, ou 75 €','Remboursable avant le 26 janvier, noté 8,8/10 par 30 voyageurs','Avis : super bien placé, mais canapé-lit peu confortable'],p:[]},
-{id:'duplex-pistes',s:1,t:'Duplex à 10 m des pistes',max:4,m:37,tot:817,u:PA+'209313533',i:['À l\'entrée de la station, 200 m du télésiège, 900 m du centre','Deux chambres, lits à faire préciser','Garage ou parking','Ménage compris (65 €)'],p:pap(['a3/fc/a3fcbfac4362fac3ed211294c0ba1179/a','26/86/2686b81c2d0c89871cc89cf6003632e4/2','f2/69/f269adfe45616adb7ce9c4187e17989c/f','e3/ab/e3ab2ae386f6025fd096aa99b77e9ecd/e','a7/3d/a73d58d8848ba97f1328adfe51c06b0d/a','77/ce/77ce4ae0b5cca9c6434e491b1598992e/7'])},
-{id:'airbnb-centre',s:1,t:'Appart au calme, sur Airbnb',max:4,m:30,tot:838,u:'https://www.airbnb.fr/rooms/32383297?check_in=2027-01-31&check_out=2027-02-07&adults=4',i:['À 2 minutes à pied du Super Venosc, 5 du Diable','Une chambre fermée avec deux lits superposés, un canapé-lit au salon','Stationnement payant devant la résidence','Noté 4,57/5 par 44 voyageurs'],p:[]},
-{id:'pluton-studio',t:'Studio au Pluton',max:4,m:20,tot:700,u:PA+'207800783',i:['À 150 m d\'une télécabine, terrasse plein sud','Deux lits superposés et un canapé-lit','Une place de parking couverte','Ménage compris (50 €)'],p:pap(['b4/4c/b44c567fda2d31fba99af6fffe8bdc56/b','e1/6e/e16e3a571c9ece44b35b86f7fa6063c0/e','5a/c4/5ac45309a6773b63c7ff5c24829fd23e/5','82/16/82161cd35ae175c580e8f13892b04ccd/8','4f/05/4f05e70ca87800cb203d9897aa087448/4','b9/48/b948136b37ea3d04ff7d299fbb095d57/b'])},
-{id:'seracs',s:1,t:'Studio cabine Les Séracs',max:4,m:27,tot:638,u:PA+'209206935',i:['Au cœur de la station, supermarché et pistes à côté','Deux lits superposés dans un coin fermé par une porte, un canapé-lit au salon','Ménage et parking à demander'],p:pap(['16/8c/168c3b58ba745572ff6db30c24e26adc/1','54/41/544136198abc98851bf298e66d75ca26/5','34/cd/34cd3fa515b4a0204270f036968f4504/3','a9/93/a993d148797ca5d72d5b63731d27c1f1/a','ae/7e/ae7edf6529882ebc2079826831d231eb/a','d5/e9/d5e9fd6918da2b052783f4e0c42f1e55/d'])},
-{id:'croisette',x:1,t:'Grand studio La Croisette',max:5,m:35,tot:476,u:PA+'20520498',i:['Au pied des pistes, centre de la station','Deux canapés-lits et deux lits simples, dans une pièce','Balcon et parking','Ménage à demander'],p:pap(['7b/91/7b9104108db13256d77d00d958d6cec6/7','48/35/4835df9e47ecbacafc328406534b12ec/4','9a/fd/9afd5d7acca5a3d4684e825891bf69d3/9','a1/fd/a1fd6b0323bf129e5b490fce71de205e/a','af/51/af51e12d5982fe8ff14859673f0a5731/a','97/ac/97acc6f79612a205174905b9dfcc14bd/9'])},
-{id:'airbnb-2ch',x:1,s:1,t:'Deux chambres, sur Airbnb',max:4,tot:880,u:'https://www.airbnb.fr/rooms/1313128969617622958?check_in=2027-01-31&check_out=2027-02-06&adults=4',i:['Du dimanche 31 janvier au samedi 6 février seulement','Deux chambres, trois lits','Prix total affiché par Airbnb','Noté 4,81/5 par 26 voyageurs'],p:[]},
-{id:'t3-garage',s:1,t:'Trois pièces avec garage',max:6,m:45,tot:1450,u:PA+'206503295',i:['Deux vraies chambres, un lit double dans chacune','À 200 m du télésiège Belle Étoile','Garage privé compris','750 € plus 700 € de ménage, peut-être une faute de frappe : à demander, ça changerait tout'],p:pap(['20/29/2029b9f398371eaf30fbf0689b255bac/2','82/bc/82bc8f2837bc231d387c6b5e67eb2d8c/8','c1/47/c14751ff55d1e4331988e0879ce17e73/c','fc/b6/fcb69160f3364f4316e799e435900723/f','8c/54/8c545a7641c1d41d5a5e5997996a851d/8','df/97/df97a94d758f9d566d7f2b4761e73481/d'])},
-{id:'olympe',s:1,t:"T2 L'Olympe",max:6,m:38,tot:700,u:PA+'205012244',i:['À 350 m du télésiège Belle Étoile, commerces en bas','Une chambre avec un lit double, trois lits dans un coin à part, un canapé-lit','Pas de parking privé : compter 40 € la semaine au parking des Glaciers','Ménage à demander'],p:pap(['2d/ca/2dcad57416fab2748cc532e56653a1fb/2','18/2b/182b0cd7c74c6317d260f95cb69e57ea/1','30/62/306233f0f4e858ca8c4ac29e69ab5a74/3','be/3d/be3df88d34dd2a2141073cbf0e4989ae/b','97/94/97943e34e3448b7e8b1e44f092d55264/9','06/f6/06f6514ca571eeecac30412b81c28823/0'])},
-{id:'andromede',x:1,t:"Studio à l'Andromède",max:5,m:20,tot:480,u:PA+'207200847',i:['À moins de 100 m du Diable et du Super Venosc','Trois lits superposés dans un coin, un canapé-lit','Une place de parking souterrain','Noté 5/5 par 9 vacanciers','Ménage à demander'],p:pap(['10/04/1004d0ad46cb448b6a35dfcdf1279c95/1','19/32/19323b1e0ceed0bc3bfa98fb9e12d235/1','aa/65/aa650457f81c9802021c4cd7a0a36ea7/a','1d/c6/1dc6492e642094625ebbdc2db72a932a/1','4d/f6/4df6d76b60e2b984b9073a5f7dde9bf1/4','5d/61/5d61ccfc9a67f10f4e0da83abb4b3d60/5'])},
-{id:'sappey',s:1,t:'T2 Le Sappey',max:5,m:38,tot:950,u:PA+'207404472',i:['Au pied des pistes, à côté du Belle Étoile','Une chambre avec un lit double, un canapé-lit au salon','Parking','Ménage compris (70 €)'],p:pap(['e3/91/e3918b3c7777f6622ddea390939bf5df/e','94/d2/94d2125c30568827465836c774e8d678/9','d7/3a/d73ade71b245f5ba6585ffc17ad905ae/d','fb/56/fb560439756d7634d19eef25ba7b5bd0/f','ab/05/ab05fb6fdec00a4841d09c781d58d39a/a','4e/d6/4ed6d53ba400c14ba9d45c88ac093e54/4'])},
-{id:'soldanelle',s:1,t:'La Soldanelle, sur Airbnb',max:5,m:27,tot:963,u:'https://www.airbnb.fr/rooms/21049231?check_in=2027-01-31&check_out=2027-02-07&adults=4',i:['À 30 m du Belle Étoile, retour skis aux pieds','Trois lits superposés dans un coin fermé par une porte, un canapé-lit au salon','Prix total affiché par Airbnb','Noté 4,83/5 par 18 voyageurs'],p:[]},
-{id:'duo-plein-sud',x:1,s:1,t:'Deux studios au Plein Sud',max:4,tot:1086,u:PA+'205612612',u2:IA+'15',i:['Même résidence, au pied du Jandri et des pistes','Studio de 17 m² rénové : 380 €, un canapé-lit','Studio de 27 m² : 706 € avec le ménage, un canapé-lit et deux petits lits superposés','Deux loueurs à contacter, ménage du premier à demander'],p:pap(['97/e8/97e82d6882c1ac422dfa353363765114/9','1e/7c/1e7c6a7b5f0bf4610b937df145783a2a/1','20/82/2082e52bd5ff9462d0e747c47892e250/2']).concat(ag(15,['009','010','011']))},
-{id:'duo-meijotel',x:1,s:1,t:'Deux apparts au Meijotel',max:8,m:64,tot:1120,u:PA+'202001149',i:['Même résidence et même propriétaire, qui en loue trois','Deux fois 32 m², 560 € chacun : demander un prix pour les deux','Au pied des pistes, à côté du Jandri','Balcon plein sud, garage','Ménage à demander'],p:pap(['ac/c0/acc04819fe04ac2968138e40c6032834/a','a4/a4/a4a4d4d4bb965ba330fe3280589574fa/a','e5/25/e525303e92b8ab42cb22e2cda14f9e8c/e','78/e4/78e41a0b14802f8ce8700fd234285857/7','64/66/646619c21c243b03bfb69a0ac2b69b71/6','97/66/9766cbad78f379823f93dea2d9089ccf/9'])},
-{id:'duo-cote-brune',x:1,s:1,t:'Deux studios à Côte Brune 2',max:6,tot:1150,u:PA+'208608837',u2:PA+'208608836',i:['Même résidence, même étage, au pied des pistes','Petit studio pour deux : 400 €, un canapé-lit','Studio de 32 m² : 750 €, parking couvert compris','Ménage à demander'],p:pap(['b5/bd/b5bd354d1757a22e5221933c3cf432fa/b','d2/00/d200d36c0f70c0c8b0acfc3be5c60db5/d','03/cd/03cdb847985482b962148fe2e6dce6e0/0','5d/47/5d476ff2e38fc440c3601121d78bb155/5','ec/bf/ecbfd5024ac293822a21cae68ec1624f/e','9f/c0/9fc016fa051105dd9c1cb03c7bf4cfac/9'])},
-{id:'pluton',x:1,s:1,t:'Le Pluton',max:6,m:40,tot:690,u:PA+'206601147',i:['Une chambre avec un lit double, une cabine fermée avec deux lits superposés','À 100 m des remontées','Une place de parking couverte','Balcons plein sud','Ménage à demander'],p:pap(['58/82/588248cc08031a62440a4ffd032a90c2/5','4c/90/4c90ff106458c341f55bbec17c1a1a67/4','6d/7d/6d7d57847fe4e2b0ae0c3e06a3c3ee62/6','97/68/9768ba663b4d1f733d9a5044fc0c2c85/9','0c/58/0c58c265eee76acec8de4b68c1b0c8df/0','7c/e5/7ce5dff2a2dc6b5e2bc48a97f533d07c/7'])},
-{id:'studios',x:1,s:1,t:'Deux studios pour deux',max:4,tot:780,u:PA+'208608837',u2:PA+'205612612',i:['Côte Brune 2 : 400 €, dernier étage, au pied des pistes','Plein Sud : 380 €, 17 m² rénovés, au pied du Jandri','Un canapé-lit dans chaque studio','Deux propriétaires à contacter, ménage à demander'],p:pap(['b5/bd/b5bd354d1757a22e5221933c3cf432fa/b','97/e8/97e82d6882c1ac422dfa353363765114/9','d2/00/d200d36c0f70c0c8b0acfc3be5c60db5/d','1e/7c/1e7c6a7b5f0bf4610b937df145783a2a/1','03/cd/03cdb847985482b962148fe2e6dce6e0/0','20/82/2082e52bd5ff9462d0e747c47892e250/2'])},
-{id:'pistes-viking',x:1,s:1,t:'Trois pièces, pistes du Viking',max:7,m:45,tot:850,u:PA+'20360922',i:['Une chambre avec un lit double, un coin nuit fermé avec trois lits superposés','À 100 m du télécabine du Diable, 200 m du Jandri','Parking et local à skis','Ménage à demander'],p:pap(['76/14/7614ebed58b0f9910edd78043d24d740/7','5c/77/5c77059ae6d45a20df3d6a9f70aef97e/5','43/c0/43c0d059d00b2994ebedc0ce38060d54/4','8f/a2/8fa2ccc5c811caa87cd370f8874b825b/8','d9/4c/d94c5576dd5fd14447109cb16376b1f9/d','c8/33/c83316ecf4f2d785997d139de023cb9e/c'])},
-{id:'vallee-blanche',x:1,t:'Vallée Blanche',max:4,m:34,tot:640,u:PA+'208003123',i:['À 50 m des remontées, 100 m du Jandri','Un canapé-lit au salon, deux lits superposés dans un coin nuit','Parking privé','Ménage compris (70 €)'],p:pap(['b0/25/b02513e14b309d19e4716a463ce0ed92/b','9f/9d/9f9dba818f439b1893256e4611f967f4/9','8d/de/8ddebc5d882ac7f6643ceb19f5af15bc/8','aa/3d/aa3d6d5e1bebb80581ace2ede4430ad9/a','9c/a2/9ca2792b71fa34e10d29df5b629f1c14/9','04/10/04101f19d07a36880d69952c9729aa61/0'])},
-{id:'jardin-alpin',x:1,t:'Jardin Alpin',max:5,m:30,tot:650,u:PA+'207200754',i:['Au pied des pistes, au calme','Une chambre avec un lit double, deux lits superposés dans l\'entrée, un canapé-lit','Balcon plein sud','Ménage et parking à demander'],p:pap(['6e/83/6e830a7e680c1036c915c16a025ab4bd/6','20/6b/206b9d6fcb0a8e23bf92e7a17cce64ae/2','9c/a9/9ca98bc22b87836455bb376c79b5d2b5/9','39/54/3954183f7692c58cb0f7ae35681702de/3','34/9d/349d9274204341a02cb3ef3db4bb4ba9/3','7c/1c/7c1c547b6caac248dc809c7179094941/7'])},
-{id:'meijotel',x:1,t:'Le Meijotel',max:4,m:32,tot:560,u:PA+'202001149',i:['Au pied des pistes, à côté du Jandri','Deux lits doubles et un lit simple','Balcon plein sud, garage compris','Ménage à demander'],p:pap(['ac/c0/acc04819fe04ac2968138e40c6032834/a','a4/a4/a4a4d4d4bb965ba330fe3280589574fa/a','e5/25/e525303e92b8ab42cb22e2cda14f9e8c/e','78/e4/78e41a0b14802f8ce8700fd234285857/7','64/66/646619c21c243b03bfb69a0ac2b69b71/6','97/66/9766cbad78f379823f93dea2d9089ccf/9'])},
-{id:'studio-sud',x:1,t:'Studio plein sud',max:5,m:30,tot:500,u:PA+'205009234',i:['Au pied des pistes, à 100 m des télécabines','Trois lits simples et un canapé-lit, dans une pièce','Balcon et ascenseur','Un avis très négatif sur l\'état du logement en janvier 2026','Ménage et parking à demander'],p:pap(['27/37/2737560fbc0c6ccf0d77290b466165e3/2','e9/98/e998a9226fa8eb401285d5a338ab8d56/e','dc/63/dc635ed729c9885f13dd413091a511e3/d','eb/a2/eba27da54f19ed041d65a0cf13c9d438/e','6b/92/6b922677ae184834360a0f88918ca60f/6','8d/98/8d98e5c02cbb054af978db7af9be6981/8'])},
-{id:'rdc',x:1,t:'Rez-de-jardin au pied des pistes',max:5,tot:698,u:PA+'209510218',i:['Centre de la station','Un lit double, un lit simple, un canapé-lit','Parking privé gratuit','Ménage compris (60 €), draps en plus'],p:pap(['0e/3d/0e3d27f05cd546cd28596e06850f3cbf/0','00/5a/005abe0df7634c051485e2f49c012acb/0','5d/b5/5db5f690e98d0766aebd9d84870b20b5/5','d7/fa/d7fae33c82289cdf75bdfe9e43f11e8f/d','60/34/603408a6762fada60f17266323c8c8b5/6','75/d4/75d439a8cd8229c4c63a86cb1efbb94a/7'])},
-{id:'viking',x:1,t:'Le Viking',max:6,tot:700,u:PA+'208500989',i:['Au bord des pistes, face au télémix du Diable','Balcon sud, parking privé avec barrière','Lits à faire préciser, l\'annonce se contredit','Ménage à demander'],p:pap(['3a/3b/3a3b19a15c343c1ead8ae3beb2697dde/3','cb/eb/cbeb2f9cdd35cf96cfbf0381e640f52e/c','27/88/2788861421bf6f4d6471abd89b68d68a/2','d6/d8/d6d89767c7ebe6d174442ac95fd80c3b/d','b9/52/b952bb0d04b25794d26fa75924ac79ad/b','ee/87/ee8700a182c702533e4a10d99e0137a6/e'])},
-{id:'lauvitel',x:1,t:'T2 Le Lauvitel',max:5,m:42,tot:735,u:PA+'208608777',i:['À 50 m du télésiège du Diable','Un lit double, un lit simple, un canapé-lit','Deux places de parking couvertes','Du dimanche 31 janvier au dimanche 7 février','Ménage compris (70 €)'],p:pap(['49/c9/49c93704e42c19e0af6e0d0e7b362bd3/4','15/50/1550086607b3c6dcff828c47bbe5fc8f/1','ba/b0/bab09b815dfeb6ee5394c5ac00088125/b','bc/f1/bcf14ee072112a3ff0b7a178dfb22412/b','b0/b7/b0b77f12b3d38b49b0ed90577fea0b1b/b','b0/89/b089e3a0c9618f6f2a95393d4f924f3b/b'])},
-{id:'tyrol',x:1,t:'F2 Le Tyrol',max:5,tot:770,u:PA+'208608211',i:['À moins de 100 m du Jandri, commerces à 50 m','Balcon sud','Lits et ménage à demander'],p:pap(['f3/22/f322d33a089ebacaf1307fec09bf4ae3/f','31/cb/31cb834f01099dc92441d15e8b2710a6/3','47/01/4701802a914218aa6b0c8233906b06bd/4','2a/79/2a79e8aaa8b61f56fac68b08f47f99a2/2','24/db/24dbbc26545e4b304412d34b0d79d623/2','66/77/667784757249cfb92de900869268a493/6'])},
-{id:'diamant',x:1,t:'Grand appart au Diamant',max:6,m:36,tot:898,u:IA+'460-0',i:['Centre de la station, face au Jandri','Ménage compris (80 €)','Pas réservable en ligne, il faut appeler'],p:ag(460,['001','002','003','004','005','006'])},
-{id:'alpages-5',s:1,t:'Duplex Alpages B',max:5,m:40,tot:818,u:IA+'38-499',i:['Du samedi 30 janvier au samedi 6 février : une nuit de moins','Au calme, à 200 m du télécabine du Diable','Un grand lit en mezzanine, deux lits superposés, un lit gigogne au salon','Stationnement libre, pas de place réservée','Assez ancien. Draps compris, ménage à faire soi-même ou 90 €'],p:ag(38,['005','006','007','008','009','010'])},
-{id:'centre',s:1,t:'Trois pièces au centre',max:6,tot:959,u:PA+'208005077',i:['Au 4e étage avec ascenseur, deux grands balcons','Un lit double, un lit superposé, un canapé-lit','Ménage compris (75 €)','Parking à demander'],p:pap(['9b/31/9b31a07daf0b00c21e526845ecbabee7/9','24/d0/24d09b05769841032f74fc20c5288b3d/2','cf/4a/cf4a510b9796269f901f4479865f2fa2/c','d4/92/d49265ebc39c722d6b3f0ddac5452389/d','70/13/7013bdd18c85adf646976cc6c0ffb278/7','5f/ea/5fea08df84d6a01e29f6f4701ff2bb74/5'])},
-{id:'alpages-6',x:1,t:'Grand duplex Alpages B',max:6,m:35,tot:1348,u:IA+'486-0',i:['Rénové en 2025, à 200 m du télémix du Diable','Stationnement libre','Ménage compris (90 €)'],p:ag(486,['001','002','003','004','005','006'])}].sort((a,b)=>a.tot-b.tot);
-// Prix du 31 janv. au 6 févr. (6 nuits) et du 30 janv. au 7 févr. (8 nuits). null = 7 nuits minimum, ou pas libre.
-const T={'garage-pap':[null,1031],'centre-airbnb':[null,988],'jardin-airbnb':[777,null],'cote-brune-3':[null,1077],'abritel-soldanelle':[null,813],'duplex-pistes':[null,915],'airbnb-centre':[null,952],'pluton-studio':[null,786],seracs:[690,800],'t3-garage':[1348,1557],olympe:[null,800],sappey:[null,1073],soldanelle:[null,1094],centre:[825,1084]};
-const LOC={'abritel-soldanelle':[45.014575,6.125593],soldanelle:[45.014575,6.125593],'plein-sud-27':[45.009009,6.124891],'pluton-studio':[45.006444,6.120685],olympe:[45.016854,6.125195],'diamant-studio':[45.011215,6.123466],'cote-brune-3':[45.007624,6.124769],sappey:[45.016028,6.12545],seracs:[45.00715,6.12236],'alpages-5':[45.002758,6.123374]};
-const LIFT=[['Jandri 3S',1,45.0098,6.12666,44.99769,6.17187],['Jandri 3S',0,44.99761,6.1724,44.99661,6.2043],['Diable',1,45.00431,6.12496,44.99807,6.14796],['Super Diable',0,44.99685,6.14734,44.99149,6.15785],['Belle Étoile',1,45.01505,6.12685,45.0094,6.14377],['Village',1,45.01829,6.13049,45.00966,6.14381],['Super Venosc',1,45.00634,6.11942,45.00832,6.10554],['Venosc',1,45.00266,6.11955,44.98782,6.11612],['Vallée Blanche',1,45.01808,6.12396,45.00939,6.10603],['La Côte',0,45.02329,6.12315,45.01663,6.11892],['Petite Aiguille',0,45.02348,6.12302,45.02386,6.13318],['Mont-de-Lans',0,45.03306,6.12702,45.02357,6.12446],["L'Alpette",0,45.01218,6.1269,45.01196,6.13183],['Les Crêtes',0,45.01026,6.14088,44.99862,6.14833],['Téléski des Lutins',0,45.01072,6.12638,45.01058,6.13139],['Téléski du Viking',0,45.00578,6.12599,45.00556,6.12913],['Téléski de Côte Brune',0,45.00662,6.12727,45.00635,6.13323],["Téléski de l'Orée des Pistes",0,45.00862,6.12585,45.00848,6.13275],['Téléski des Gentianes',0,45.00503,6.12519,45.00504,6.12852],['La Voûte',0,45.0112,6.15164,45.00902,6.14575],['Bellecombes',0,45.00225,6.15846,44.99233,6.16187],['La Fée',0,45.01875,6.1625,45.00438,6.16755],['Le Sautet',0,45.00023,6.1674,45.0042,6.16676],['La Toura',0,44.99376,6.17339,44.98597,6.17856],['Pierre Grosse',0,45.01413,6.17461,45.00085,6.19998]];
-let map,pins;
-function carte(){
-  const m=window.L;if(tab!=='alpes'||!m)return;
-  if(!map){
-    map=m.map('carte',{center:[45.0105,6.1245],zoom:15,minZoom:12,maxZoom:18,scrollWheelZoom:false});
-    const w=(l,f)=>m.tileLayer(`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/${f}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`,{maxZoom:18,attribution:'© <a href="https://www.ign.fr/">IGN</a>'});
-    const plan=w('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','png').addTo(map);
-    m.control.layers({Plan:plan,'Vue du ciel':w('ORTHOIMAGERY.ORTHOPHOTOS','jpeg')},null,{collapsed:false}).addTo(map);m.control.scale({imperial:false}).addTo(map);
-    LIFT.forEach(([t,big,a,b,c,d])=>{m.polyline([[a,b],[c,d]],{color:'#fff',weight:big?8:5,opacity:.8,interactive:false}).addTo(map);
-      m.polyline([[a,b],[c,d]],{color:'#1f74d1',weight:big?4:2.5}).bindTooltip(t,{sticky:true,className:'rm'}).addTo(map);
-      if(big)m.circleMarker([a,b],{radius:7,color:'#fff',weight:2,fillColor:'#1f74d1',fillOpacity:1}).bindTooltip(t,{permanent:true,direction:d<b?'left':'right',offset:[d<b?-6:6,0],className:'rm'}).addTo(map)});
-    map.on('click',()=>map.scrollWheelZoom.enable()).on('mouseout',()=>map.scrollWheelZoom.disable());
-    pins=m.layerGroup().addTo(map);
-    m.DomEvent.on(map.getContainer(),'click',e=>{const b=e.target.closest('[data-h]');if(b)map.closePopup()});
-  }
-  map.invalidateSize();pins.clearLayers();
-  const g={};fits().filter(d=>LOC[d.id]).forEach(d=>(g[LOC[d.id]]??=[]).push(d));
-  Object.values(g).forEach(l=>{l.sort((a,b)=>cost(a)-cost(b));const on=l.some(d=>d.id===home);
-    m.marker(LOC[l[0].id],{title:l.map(d=>d.t).join(', '),alt:l[0].t,zIndexOffset:on?1000:0,icon:m.divIcon({className:'',iconSize:[0,0],html:`<span class="pin${on?' on':''}">${eur(Math.round(cost(on?l.find(d=>d.id===home):l[0])/n))}</span>`})})
-    .bindPopup(l.map(d=>`<div><b>${d.t}</b><p>${eur(Math.round(cost(d)/n))} par personne, ${eur(cost(d))} en tout</p><button type="button" data-h="${d.id}"${d.id===home?' disabled':''}>${d.id===home?'Choisi':'Choisir'}</button><a href="${link(d)}" target="_blank" rel="noopener">Annonce</a></div>`).join(''),{offset:[0,-28],maxWidth:270}).addTo(pins)});
-  const no=fits().filter(d=>!LOC[d.id]).map(d=>d.t);
-  $('#cnote').textContent=no.length?`Pas sur la carte, car l'annonce ne donne pas l'adresse : ${no.join(' ; ')}.`:'';
-}
-addEventListener('load',()=>carte());
-const DAY={7:['Du dimanche 31 janvier au samedi 6 février',"6 jours de ski, du lundi au samedi. On rentre le samedi soir, après les pistes. Aux 2 Alpes, beaucoup de logements se louent 7 nuits minimum : la dernière nuit est payée quand même."],8:['Du dimanche 31 janvier au dimanche 7 février',"6 jours de ski, du lundi au samedi. Les deux dimanches, c'est la route."],9:['Du samedi 30 janvier au dimanche 7 février','6 jours de ski, du lundi au samedi, et le dimanche 31 libre pour une rando à pied. La rando ne coûte rien, il y a juste une nuit et un jour de courses en plus.']};
-const P=[['gb','Full Grand-Bornand',221,"90 km de pistes. Prix au guichet, moins cher en ligne si on achète tôt.",260],['lc','Full La Clusaz',275,'125 km de pistes avec Manigod. Prix en ligne, 10 jours avant.',275],['33','3 jours + 3 jours',283.5,'Trois jours dans chaque station, avec deux forfaits séparés.',305.7]];
-const K=[['bleu','Ski Bleu',130,'Niveau débutant. Skis et chaussures.'],['rouge','Ski Rouge',159,'Niveau intermédiaire. Skis et chaussures.'],['noir','Ski Noir',183,'Bon niveau. Skis et chaussures.'],['srouge','Snowboard Rouge',157,'Niveau débutant à intermédiaire. Pack complet.'],['snoir','Snowboard Noir',175,'Bon niveau. Pack complet.'],['non',"J'ai mon matériel",0,'Rien à louer.']];
-const G=[['g82','Premier prix',82,'Skiset, réservé en ligne. Vérifier que les chaussures sont comprises.'],['g140','Bons skis',140,'Ski Extrême, dès 4 personnes. Skis récents et chaussures.'],['g0',"J'ai mon matériel",0,'Rien à louer.']];
-const R=[['oui','Je pars avec le groupe','','Essence et péage, aller et retour.'],['seul','Je viens par mes moyens',0,'La route depuis Tours n\'est pas comptée.']];
-const F=[['fm','Notre menu',55,'Petit-déj, pique-niques, dîners et boissons, aux prix du U Express. Resto et midis sur les pistes en plus.',1],['f8','Petit budget',8,'Pâtes, riz, on cuisine tout.'],['f12','Normal',12,'Petit-déj, pique-nique et dîner.'],['f18','On se fait plaisir',18,'Avec raclette et fondue.']];
-const L=[['l0','Pique-nique',0,'Déjà compté dans les courses.'],['l2','Deux restos',40,'Deux midis à 20 €, pique-nique le reste.'],['l6','Resto tous les midis',120,'Six midis à 20 €.']];
-const X=[['x1','Casque',18,'En location, 3 € par jour. Prix à demander.'],['x2','Assurance ski',21,'Secours sur piste et soins, 3,50 € par jour.'],['x3','Apéros et sorties',40,'Budget pour la semaine.']];
-const STA=1.2,DEF={c:7,l:1.9,tc:62,ta:56},TABS=['chalet','alpes','comparer'];
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],val=n=>$(`input[name=${n}]:checked`).value,get=(l,id)=>l.find(z=>z[0]===id);
-const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
-let n=4,pc=5,tab='chalet',home='abritel-soldanelle',last='chalet',off=new Set();
-const cards=(box,g,list,def)=>{$(box).innerHTML=list.map(k=>`<label><input type="${g==='x'?'checkbox':'radio'}" name="${g}" id="${g}-${k[0]}" value="${k[0]}"${k[0]===def?' checked':''}><b>${k[1]}</b><b data-e="${g}-${k[0]}"></b><span>${k[2]?`<strong data-v="${g}-${k[0]}">${eur(k[2])}${g==='f'?k[4]?' la semaine':' par jour':''}.</strong> `:''}${k[3]}</span></label>`).join('')};
-cards('#pass','p',P,'gb');cards('#kit','k',K,'rouge');cards('#gear','g',G,'g140');cards('#road','r',R,'oui');cards('#food','f',F,'fm');cards('#lunch','l',L,'l0');cards('#extra','x',X,'');
-$('#flats').innerHTML=D.map(d=>`<article data-id="${d.id}"><div class="pic"><div class="reel" tabindex="0" aria-label="Photos : ${d.t}">${d.p.map((u,i)=>`<img src="${u}" alt="${d.t}, photo ${i+1}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div><button class="pv" aria-label="Photo précédente">‹</button><button class="nx" aria-label="Photo suivante">›</button><div class="none">Photos à voir sur l'annonce</div></div>
-<div><div class="top"><h3>${d.t}</h3><b data-gap></b></div><p class="sub"><strong data-pp></strong> par personne, <span data-tot></span> en tout. ${d.max} couchages${d.m?', '+d.m+' m²':''}.</p><ul>${d.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="go"><button type="button" class="btn" data-h="${d.id}"></button><a class="btn" data-u href="${d.u}" target="_blank" rel="noopener">${d.u2?'Voir le premier':"Voir l'annonce"}</a>${d.u2?`<a class="btn" style="grid-column:1/-1" href="${d.u2}" target="_blank" rel="noopener">Voir le deuxième</a>`:''}</div></div></article>`).join('');
-all('.pic').forEach(b=>{const r=b.querySelector('.reel');if(!r.children.length)b.classList.add('off');const go=k=>r.scrollBy({left:k*r.clientWidth,behavior:'smooth'});b.querySelector('.pv').onclick=()=>go(-1);b.querySelector('.nx').onclick=()=>go(1);r.querySelectorAll('img').forEach(i=>i.onerror=()=>{i.remove();if(!r.children.length)b.classList.add('off')})});
-for(const f in DEF)$('#f-'+f).value=DEF[f];
-try{const o=JSON.parse(localStorage.getItem('ski-onglets'));if(o){
-  for(const id of o.on||[]){const e=document.getElementById(id);if(e&&/radio|checkbox/.test(e.type))e.checked=true}
-  if(Array.isArray(o.off))off=new Set(o.off.filter(x=>typeof x==='string').map(x=>x==='Courses, 7 jours'?'Courses':x));if(!(o.v>=7))$('#d9').checked=true;if(!(o.v>=8)&&$('#f-f12').checked)$('#f-fm').checked=true;if(o.v>=7&&o.n>=1&&o.n<=16)n=Math.round(o.n);if(o.v>=6&&o.pc>=2&&o.pc<=5)pc=Math.round(o.pc);if(D.some(d=>d.id===o.home&&!d.x))home=o.home;
-  for(const f in DEF)if(o.f&&+o.f[f]>=0&&o.f[f]!=='')$('#f-'+f).value=+o.f[f];
-}}catch{}
-const num=f=>{const e=$('#f-'+f),v=parseFloat(e.value);return v>=+e.min&&v<=+e.max?v:DEF[f]};
-const cost=d=>{const j=val('d'),t=T[d.id];return j==='8'||!t?d.tot:j==='7'?t[0]??d.tot:t[1]},link=d=>{const j=val('d');return j==='9'?d.u.replaceAll('2027-01-31','2027-01-30'):j==='7'&&T[d.id]?.[0]?d.u.replaceAll('2027-02-07','2027-02-06'):d.u};
-const okd=d=>!d.x&&d.max>=n&&cost(d)!==null&&(val('z')==='0'||d.s),fits=()=>D.filter(okd);
-const state=()=>({a:val('a'),p:val('p'),k:val('k'),g:val('g'),r:val('r'),f:val('f'),l:val('l'),h:home,x:all('input[name=x]:checked').map(e=>e.value)});
-const alpPass=st=>st.a==='1'?190:n>=3?318:333;
-function parts(st,where){
-  const cars=Math.ceil(n/pc),km=num('c')/100*num('l'),c=where==='chalet',pk={gb:0,lc:30,'33':15}[st.p],go=c?605*km+num('tc'):642*km+num('ta'),pa=get(P,st.p);
-  return [['Logement',c?0:cost(D.find(d=>d.id===st.h))/n],['Forfait 6 jours',c?(st.a==='1'?pa[2]:pa[4]):alpPass(st)],['Matériel',c?get(K,st.k)[2]:get(G,st.g)[2]],
-    ['Route depuis Tours',st.r==='oui'?cars*2*go/n:0],['Montée aux pistes',c?cars*(180*km+pk)/n:0],['Courses',get(F,st.f)[4]?get(F,st.f)[2]:get(F,st.f)[2]*(val('d')-1)*(c?1:STA)],['Midis au resto',get(L,st.l)[2]],
-    ...X.filter(z=>st.x.includes(z[0])).map(z=>[z[1],z[2]])];
-}
-const raw=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+z[1],0)),sum=(st,w)=>Math.round(parts(st,w).reduce((t,z)=>t+(off.has(z[0])?0:z[1]),0));
-const base=(st,w)=>Math.round(parts(st,w).slice(0,3).reduce((t,z)=>t+z[1],0));
-const sg=d=>d?(d>0?'+ ':'− ')+eur(Math.abs(d)):'Même prix';
+const $=q=>document.querySelector(q),eur=x=>Math.round(x).toLocaleString('fr-FR')+' €';
+const num=(i,d)=>{const e=$('#'+i),v=parseFloat(e.value);return v>=+e.min&&v<=+e.max?v:d};
+const B=[['appart','Appart, 8 nuits','',()=>203],['forfait','Forfait 6 jours','Carte U-Glisse comprise. Il faut être étudiant et avoir 25 ans ou moins.',()=>190],['skis','Skis et chaussures, 6 jours','Acompte compris',()=>+$('[name=k]:checked').value],['route','Route depuis Tours','Essence et péage, aller-retour',()=>2*(642*num('c',7)/100*num('l',1.9)+num('t',56))/4],['courses','Courses de la semaine','Petits déj, pique-niques, dîners et boissons',()=>55]];
+const X=[['resto','Resto du vendredi','',()=>30],['midis','Deux midis sur les pistes','20 € par repas',()=>40],['sorties','Apéros et sorties','',()=>40]];
+let on=new Set(B.map(b=>b[0]));
+try{const o=JSON.parse(localStorage.getItem('ski-2alpes'));if(o){on=new Set(o.on);const k=$(`[name=k][value="${+o.k}"]`);if(k)k.checked=true;for(const i of'clt')if(o[i]>0)$('#'+i).value=o[i]}}catch{}
+const put=(q,l)=>$(q).innerHTML=l.map(z=>`<label class="li"><input type="checkbox" value="${z[0]}"${on.has(z[0])?' checked':''}><span>${z[1]}${z[2]?`<small>${z[2]}</small>`:''}</span><b data-p="${z[0]}"></b></label>`).join('');
+put('#base',B);put('#plus',X);
 function draw(){
-  const ok=fits();if(ok.length&&!ok.some(d=>d.id===home))home=ok.reduce((a,b)=>cost(a)<=cost(b)?a:b).id;
-  const st=state(),A=ok.length>0,c=sum(st,'chalet'),a=A?sum(st,'alpes'):null,cars=Math.ceil(n/pc),w=tab==='comparer'?last:tab;
-  $('#tc').textContent=eur(c);$('#ta').textContent=A?eur(a):'Complet';$('#td').textContent=A?eur(Math.abs(a-c)):'—';
-  const bc=base(st,'chalet'),ba=A?base(st,'alpes'):0;$('#bc').textContent=eur(bc);$('#ba').textContent=A?eur(ba):'Complet';$('#bd').textContent=A?eur(Math.abs(ba-bc)):'—';all('.tc').forEach(e=>e.textContent=off.size?'Avec tes choix':'Tout compris');
-  TABS.forEach(t=>{const on=t===tab;$('#'+t).hidden=!on;$('#t-'+t).setAttribute('aria-selected',on);$('#t-'+t).tabIndex=on?0:-1});
-  $('#common').hidden=tab==='comparer';$('#total').hidden=tab==='comparer'||(tab==='alpes'&&!A);$('#do-chalet').hidden=tab!=='chalet';$('#do-alpes').hidden=tab!=='alpes';
-  $('#n').textContent=n;$('#less').disabled=n<=1;$('#more').disabled=n>=16;
-  $('#pc').textContent=pc;$('#pless').disabled=pc<=2;$('#pmore').disabled=pc>=5;$('#cars').textContent=cars>1?`${cars} voitures`:'1 voiture';
-  const jr=val('d');$('#plan').textContent=DAY[jr][0]+'. '+DAY[jr][1];all('[data-dates]').forEach(e=>e.textContent=DAY[jr][0]);
-  P.forEach(p=>$(`[data-v="p-${p[0]}"]`).textContent=eur(st.a==='1'?p[2]:p[4])+'.');
-  const side=w==='alpes'&&A?'alpes':'chalet',now=side==='alpes'?a:c;
-  $('#flg').textContent=get(F,st.f)[4]?'Les courses, pour la semaine':`Les courses, ${jr-1} jours${side==='alpes'?', 20 % de plus en station':''}`;
-  all('[data-e]').forEach(b=>{const i=document.getElementById(b.dataset.e),g=i.name,s=g==='g'?(A?'alpes':null):/^[pk]$/.test(g)?'chalet':side;
-    b.textContent=g==='x'?(i.checked?'Ajouté':'+ '+eur(get(X,i.value)[2])):i.checked?'Choisi':s?sg(raw({...st,[g]:i.value},s)-raw(st,s)):''});
-  const tri=[...D].sort((p,q)=>(cost(p)??1e9)-(cost(q)??1e9)).map(d=>d.id),box=$('#flats');if(tri.join()!==box.dataset.tri){box.dataset.tri=tri.join();tri.forEach(id=>box.append(box.querySelector(`article[data-id="${id}"]`)))}
-  all('article').forEach(e=>{const d=D.find(z=>z.id===e.dataset.id),on=d.id===home;e.hidden=!okd(d);e.classList.toggle('on',on);
-    if(okd(d)){e.querySelector('[data-tot]').textContent=eur(cost(d));e.querySelector('[data-u]').href=link(d);e.querySelector('[data-gap]').textContent=on?'Choisi':sg(raw({...st,h:d.id},'alpes')-raw(st,'alpes'));e.querySelector('[data-pp]').textContent=eur(Math.round(cost(d)/n))}
-    const b=e.querySelector('[data-h]');b.textContent=on?'Choisi':'Choisir';b.setAttribute('aria-pressed',on)});
-  const no=D.filter(d=>!d.x&&d.max<n),pris=D.filter(d=>d.x).map(d=>d.t).join(', ');
-  $('#fnote').textContent=!A?`Aucun appart trouvé pour ${n} : ils s'arrêtent à 6 couchages. Prenez le chalet, ou deux apparts.`:no.length?`Prix de la semaine pour le logement. ${no.length} logement${no.length>1?'s':''} trop petit${no.length>1?'s':''} pour ${n} ne s'affiche${no.length>1?'nt':''} pas.`:'Prix de la semaine pour le logement, partagé entre tout le monde.';
-  const nuit=D.filter(d=>!d.x&&d.max>=n&&cost(d)===null).map(d=>d.t).join(' ; ');if(A&&nuit)$('#fnote').textContent+=` Pas libre dès le samedi 30 : ${nuit}.`;
-  if(A&&pris)$('#fnote').textContent+=` Pas libres à ces dates : ${pris}.`;
-  $('#apass').textContent=st.a==='1'?'190 € avec la carte étudiante U-Glisse : 25 € la carte, cinq jours à 26,50 € et 32,50 € le samedi. Il faut être étudiant et avoir 25 ans ou moins.':n>=3?'318 €, le tarif de groupe de la station, dès trois adultes. Le tarif étudiant à 190 € s\'arrête à 25 ans.':'333 €, le tarif normal de la station. À trois adultes ou plus, il passe à 318 €.';
-  $('#rnote').textContent=(side==='alpes'?'Environ 642 km et 7 h de route.':'Environ 605 km et 6 h de route.')+" L'essence et le péage de toutes les voitures sont partagés entre tout le monde.";
-  $('#pp').textContent=eur(now);$('#ppl').textContent='par personne pour toute la semaine, environ. '+(side==='alpes'?`Logement : ${D.find(d=>d.id===home).t}.`:'Le chalet est gratuit.');
-  $('#totl').textContent=n>1?`Soit ${eur(now*n)} pour ${n}, dans ${cars>1?cars+' voitures':'une voiture'}, si tout le monde choisit pareil.`:'';
-  const L1=parts(st,side).filter(z=>z[1]>0),sans=L1.filter(z=>off.has(z[0])).map(z=>z[0].split(',')[0].toLowerCase()),foc=document.activeElement?.dataset?.o;
-  if(sans.length)$('#ppl').textContent=`par personne, sans ${sans.join(', ')}.`+(side==='alpes'?` Logement : ${D.find(d=>d.id===home).t}.`:'');
-  $('#lines').innerHTML=L1.map(z=>`<label class="${off.has(z[0])?'no':''}"><input type="checkbox" data-o="${z[0]}"${off.has(z[0])?'':' checked'}><span>${z[0]}</span><b>${eur(Math.round(z[1]))}</b></label>`).join('');
-  if(foc)all('[data-o]').find(e=>e.dataset.o===foc)?.focus({preventScroll:true});
-  $('.res .all').hidden=!sans.length;
-  const cs=[...new Set([...parts(st,'chalet'),...(A?parts(st,'alpes'):[])].filter(z=>z[1]>0&&off.has(z[0])).map(z=>z[0].split(',')[0].toLowerCase()))];
-  $('#coff').hidden=!cs.length;$('#coff').innerHTML=cs.length?`Prix sans ${cs.join(', ')}. <button type="button" class="all" data-all>Tout remettre</button>`:'';
-  compare(st,A,c,a);carte();
-  try{localStorage.setItem('ski-onglets',JSON.stringify({v:8,n,pc,home,off:[...off],f:Object.fromEntries(Object.keys(DEF).map(f=>[f,$('#f-'+f).value])),on:all('input:checked').map(e=>e.id)}))}catch{}
+  const all=[...B,...X];on=new Set([...document.querySelectorAll('.li input:checked')].map(e=>e.value));
+  all.forEach(z=>$(`[data-p="${z[0]}"]`).textContent=eur(z[3]()));
+  const sans=B.filter(z=>!on.has(z[0])).map(z=>({appart:"l'appart",forfait:'le forfait',skis:'les skis',route:'la route',courses:'les courses'})[z[0]]);
+  $('#pp').textContent=eur(all.reduce((t,z)=>t+(on.has(z[0])?Math.round(z[3]()):0),0));
+  $('#ppl').textContent='par personne pour toute la semaine, environ'+(sans.length?', sans '+sans.join(', '):'')+'.';
+  try{localStorage.setItem('ski-2alpes',JSON.stringify({on:[...on],k:$('[name=k]:checked').value,c:num('c',7),l:num('l',1.9),t:num('t',56)}))}catch{}
 }
-function compare(st,A,c,a){
-  const h=D.find(d=>d.id===home),d=a-c;
-  $('#verdict').textContent=!A?`À ${n}, il n'y a que le chalet`:d>0?`Le chalet coûte ${eur(d)} de moins par personne`:d<0?`Les 2 Alpes coûtent ${eur(-d)} de moins par personne`:'Les deux coûtent le même prix';
-  $('#vs').hidden=!A;
-  if(A){const x=parts(st,'chalet'),y=parts(st,'alpes'),row=(t,u,v)=>`<tr><th scope="row">${t}</th><td>${u}</td><td>${v}</td></tr>`;
-    $('#vs').innerHTML=`<thead><tr><td></td><th scope="col">Chalet, ${get(P,st.p)[1]}</th><th scope="col">2 Alpes, ${h.t}</th></tr></thead><tbody><tr class="sum"><th scope="row">Par personne</th><td class="${c<=a?'min':''}">${eur(c)}</td><td class="${a<=c?'min':''}">${eur(a)}</td></tr>`+
-    x.map((z,i)=>(z[1]||y[i][1])&&!off.has(z[0])?row(z[0],z[1]?eur(Math.round(z[1])):i?'0 €':'Gratuit',eur(Math.round(y[i][1]))):'').join('')+
-    row('Aller skier','15 à 20 min de voiture, matin et soir','À pied')+row('Neige','Entre 1 000 et 2 100 m, plus risqué',"Jusqu'à 3 600 m, plus sûr")+row('Le soir','Entre nous au chalet','Bars et station à pied')+row('Places','16',h.max)+row('Réservation','Rien à avancer pour le logement','Acompte, et cartes étudiantes à recevoir par courrier')+'</tbody>'}
-  const B=[{ch:1,t:'Le chalet, '+get(P,st.p)[1],v:c},...fits().map(z=>({id:z.id,t:z.t+(z.m?`, ${z.m} m²`:''),v:sum({...st,h:z.id},'alpes')}))].sort((p,q)=>p.v-q.v),mx=Math.max(...B.map(b=>b.v));
-  $('#bars').innerHTML=B.map(b=>`<button type="button" class="${b.ch?'ch':b.id===home?'on':''}"${b.id?` data-h="${b.id}"`:' data-t="chalet"'}><span>${b.t}</span><b>${eur(b.v)}</b><i style="width:${b.v/mx*100}%"></i></button>`).join('');
-}
-function open(t,push){if(!TABS.includes(t))return;if(tab!=='comparer')last=tab;tab=t;if(t!=='comparer')last=t;draw();if(push){try{history.replaceState(null,'','#'+t)}catch{}const y=$('nav').offsetTop;const top=$('main').offsetTop-$('nav').offsetHeight;if(scrollY>top)scrollTo(0,top)}}
-TABS.forEach((t,i)=>{const b=$('#t-'+t);b.onclick=()=>open(t,1);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){const m=TABS[(i+k+3)%3];open(m,1);$('#t-'+m).focus()}}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-t]');if(!b)return;if(b.dataset.t)return open(b.dataset.t,1);home=b.dataset.h;draw();if(b.closest('#bars'))$('#comparer').scrollIntoView()});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.o)off[t.checked?'delete':'add'](t.dataset.o);else if(t.name==='x')off.delete(get(X,t.value)[1]);draw()});
-document.addEventListener('click',e=>{if(e.target.closest('[data-all]')){off.clear();draw()}});all('.fld input').forEach(i=>i.oninput=draw);
-const step=(id,f)=>$(id).onclick=()=>{f();draw()};
-step('#less',()=>n=Math.max(1,n-1));step('#more',()=>n=Math.min(16,n+1));step('#pless',()=>pc=Math.max(2,pc-1));step('#pmore',()=>pc=Math.min(5,pc+1));
-addEventListener('hashchange',()=>open(location.hash.slice(1)));
-if(TABS.includes(location.hash.slice(1)))open(location.hash.slice(1));else draw();
+document.addEventListener('input',draw);draw();
+const LIFT=[['Jandri 3S',1,45.0098,6.12666,44.99769,6.17187],['Jandri 3S',0,44.99761,6.1724,44.99661,6.2043],['Diable',1,45.00431,6.12496,44.99807,6.14796],['Super Diable',0,44.99685,6.14734,44.99149,6.15785],['Belle Étoile',1,45.01505,6.12685,45.0094,6.14377],['Village',1,45.01829,6.13049,45.00966,6.14381],['Super Venosc',1,45.00634,6.11942,45.00832,6.10554],['Venosc',1,45.00266,6.11955,44.98782,6.11612],['Vallée Blanche',1,45.01808,6.12396,45.00939,6.10603],['La Côte',0,45.02329,6.12315,45.01663,6.11892],['Petite Aiguille',0,45.02348,6.12302,45.02386,6.13318],['Mont-de-Lans',0,45.03306,6.12702,45.02357,6.12446],["L'Alpette",0,45.01218,6.1269,45.01196,6.13183],['Les Crêtes',0,45.01026,6.14088,44.99862,6.14833],['Téléski des Lutins',0,45.01072,6.12638,45.01058,6.13139],['Téléski du Viking',0,45.00578,6.12599,45.00556,6.12913],['Téléski de Côte Brune',0,45.00662,6.12727,45.00635,6.13323],["Téléski de l'Orée des Pistes",0,45.00862,6.12585,45.00848,6.13275],['Téléski des Gentianes',0,45.00503,6.12519,45.00504,6.12852],['La Voûte',0,45.0112,6.15164,45.00902,6.14575],['Bellecombes',0,45.00225,6.15846,44.99233,6.16187],['La Fée',0,45.01875,6.1625,45.00438,6.16755],['Le Sautet',0,45.00023,6.1674,45.0042,6.16676],['La Toura',0,44.99376,6.17339,44.98597,6.17856],['Pierre Grosse',0,45.01413,6.17461,45.00085,6.19998]];
+addEventListener('load',()=>{
+  const m=window.L;if(!m)return;
+  const map=m.map('carte',{center:[45.0105,6.1265],zoom:15,minZoom:12,maxZoom:18,scrollWheelZoom:false});
+  const w=(l,f)=>m.tileLayer(`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/${f}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`,{maxZoom:18,attribution:'© <a href="https://www.ign.fr/">IGN</a>'});
+  const plan=w('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','png').addTo(map);
+  m.control.layers({Plan:plan,'Vue du ciel':w('ORTHOIMAGERY.ORTHOPHOTOS','jpeg')},null,{collapsed:false}).addTo(map);m.control.scale({imperial:false}).addTo(map);
+  LIFT.forEach(([t,big,a,b,c,d])=>{m.polyline([[a,b],[c,d]],{color:'#fff',weight:big?8:5,opacity:.8,interactive:false}).addTo(map);
+    m.polyline([[a,b],[c,d]],{color:'#1f74d1',weight:big?4:2.5}).bindTooltip(t,{sticky:true,className:'rm'}).addTo(map);
+    if(big)m.circleMarker([a,b],{radius:7,color:'#fff',weight:2,fillColor:'#1f74d1',fillOpacity:1}).bindTooltip(t,{permanent:true,direction:d<b?'left':'right',offset:[d<b?-6:6,0],className:'rm'}).addTo(map)});
+  m.marker([45.014575,6.125593],{title:"L'appart",alt:"L'appart",zIndexOffset:1000,interactive:false,icon:m.divIcon({className:'',iconSize:[0,0],html:'<span class="pin on ap">Notre appart</span>'})}).addTo(map);
+  map.on('click',()=>map.scrollWheelZoom.enable()).on('mouseout',()=>map.scrollWheelZoom.disable());
+});
 }
 </script>
 </body>
