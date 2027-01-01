@@ -39,7 +39,7 @@ nav a:hover{background:#ffffff1f}nav a:focus-visible{outline-offset:-5px}nav a[a
 @media(max-height:480px) and (orientation:landscape){header svg{height:140px}}
 </style>
 <header>
-  <span class="ver">v3.4</span>
+  <span class="ver">v3.5</span>
   <div class="in"><h1>On part aux 2 Alpes</h1>
   <p>Du samedi 30 janvier au dimanche 7 février 2027, à quatre. L'appart et les skis sont réservés.</p></div>
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux sommets enneigés avec un télécabine et une piste rouge">
@@ -89,9 +89,8 @@ dt{padding:2px 0;border-radius:6px;background:var(--ice);text-align:center;font-
 main>section{display:none}body[data-v=budget] #budget,body[data-v=semaine] #semaine,body[data-v=appart] #appart,body[data-v=appart] #plan,body[data-v=checklist] #checklist,body[data-v=courses] #courses,body[data-v=afaire] #afaire{display:block}
 body:not([data-v=budget]) header svg,body:not([data-v=budget]) header p{display:none}body:not([data-v=budget]) header .in{padding-top:18px;padding-bottom:16px}body:not([data-v=budget]) h1{font-size:30px}
 body:not([data-v=budget]) footer{display:none}body{display:flex;flex-direction:column;min-height:100dvh}main{flex:1;display:grid}
-.who{margin-top:14px}.who p+div{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#qui{margin-top:12px}#qui p{margin:0 0 8px}#qui .dis{font-weight:600;color:#b51f1f}#qui div{display:flex;flex-wrap:wrap;gap:8px}#qui button{min-height:44px;padding:4px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}#qui button[aria-pressed=true]{background:var(--ink);color:#fff}
 .bt{min-height:48px;padding:6px 20px;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;font:600 17px Barlow,system-ui,sans-serif;cursor:pointer}
-.lnk{padding:10px 4px;border:0;background:none;color:inherit;font:600 17px Barlow,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sync{font-weight:600}
 .nb{display:flex;align-items:center;gap:8px;margin-top:6px}.nb button{width:44px;height:44px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font:600 24px/1 Barlow,sans-serif;cursor:pointer}.nb button:disabled{opacity:.45;cursor:default}.nb output{min-width:78px;text-align:center;font-weight:600}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;align-items:start;margin-top:24px}.pile{display:grid;gap:24px}#perso{display:block;columns:400px 2;column-gap:24px}#perso .bloc{break-inside:avoid;margin-bottom:24px}
@@ -131,14 +130,14 @@ footer{background:var(--ink);color:#fff}footer p+p{margin-top:12px}
 <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 20 11 6q0-3 3-2l6 16Z" fill="#d99a4a"/><path d="M30 20 34 7M34 20 41 10" stroke="#3b9a55" stroke-width="4" stroke-linecap="round"/><rect x="20" y="7" width="9" height="14" fill="#1f74d1"/><path d="M7 18H41L38 44H10Z" fill="#c98f5a"/><path d="M7 18H41l-.5 4H7.500Z" fill="#a66d3b"/></svg><h3>Les courses</h3><p style="margin-top:8px">Au U Express, 57 avenue de la Muzelle, ouvert tous les jours de 7h à 21h. Le drive est ouvert de 10h à 19h : préparation gratuite, 30 € d'achats minimum.</p></div></div>
 <a class="btn" href="https://www.abritel.fr/location-vacances/p1800578" target="_blank" rel="noopener">Voir l'annonce</a></div></section>
 <section class="band" id="plan"><div class="in"><h2>La carte</h2><p class="lead" style="margin-bottom:18px">En rouge, l'appart. En bleu, les remontées mécaniques.</p><div id="carte" role="region" aria-label="Carte de l'appart et des remontées des 2 Alpes"></div></div></section>
-<section class="band ice" id="checklist"><div class="in"><h2 id="ctitre">La check-list</h2><div class="who"></div><div class="moi" hidden>
-<p class="lead">Ta liste à toi : ce que tu coches ne change rien chez les autres. <b id="cprog"></b></p>
+<section class="band ice" id="checklist"><div class="in"><h2>La check-list</h2><div>
+<p class="lead">Ta liste à toi : elle reste sur ce téléphone, personne d'autre ne peut y toucher. <b id="cprog"></b></p>
 <div class="cols" id="perso"></div>
-<div class="cols" style="margin-top:0"><section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13V7h12v6" stroke="#0c2238" stroke-width="3.500" fill="none"/><rect x="9" y="13" width="30" height="28" rx="5" fill="#ffb02e"/><path d="M17 13V41M31 13V41" stroke="#d98d12" stroke-width="3"/><circle cx="15" cy="43" r="3" fill="#0c2238"/><circle cx="33" cy="43" r="3" fill="#0c2238"/></svg><div><h3>Mes ajouts</h3><p>Visibles seulement sur ta liste.</p></div></div><ul class="ck" data-list="perso"></ul><form class="add" data-l="perso"><input aria-label="Ajouter à ma liste" placeholder="Ajouter à ma liste" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section>
-<section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 43H44" stroke="#9fb6cc" stroke-width="3"/><path d="M8 42V24L24 11 40 24V42Z" fill="#8a5433"/><path d="M4 26 24 8 44 26" stroke="#0c2238" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="27" width="8" height="7" fill="#ffd34d"/><rect x="26" y="27" width="8" height="15" fill="#ffe9a8"/></svg><div><h3>En commun</h3><p>Une seule fois pour les quatre. Coche ce que tu prends, les autres le voient.</p></div><b class="cnt" data-c="commun"></b></div><ul class="ck" data-list="commun"></ul><form class="add" data-l="commun"><input aria-label="Ajouter un truc" placeholder="Ajouter un truc" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section></div>
+<div class="cols" style="margin-top:0"><section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13V7h12v6" stroke="#0c2238" stroke-width="3.500" fill="none"/><rect x="9" y="13" width="30" height="28" rx="5" fill="#ffb02e"/><path d="M17 13V41M31 13V41" stroke="#d98d12" stroke-width="3"/><circle cx="15" cy="43" r="3" fill="#0c2238"/><circle cx="33" cy="43" r="3" fill="#0c2238"/></svg><div><h3>Mes ajouts</h3><p>Visibles seulement sur ce téléphone.</p></div></div><ul class="ck" data-list="perso"></ul><form class="add" data-l="perso"><input aria-label="Ajouter à ma liste" placeholder="Ajouter à ma liste" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section>
+<section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 43H44" stroke="#9fb6cc" stroke-width="3"/><path d="M8 42V24L24 11 40 24V42Z" fill="#8a5433"/><path d="M4 26 24 8 44 26" stroke="#0c2238" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="27" width="8" height="7" fill="#ffd34d"/><rect x="26" y="27" width="8" height="15" fill="#ffe9a8"/></svg><div><h3>En commun</h3><p>Une seule fois pour les quatre. Coche ce que tu prends, les autres le voient.</p></div><b class="cnt" data-c="commun"></b></div><div id="qui"></div><div class="net"></div><ul class="ck" data-list="commun"></ul><form class="add" data-l="commun"><input aria-label="Ajouter un truc" placeholder="Ajouter un truc" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section></div>
 <p class="red"><b>À laisser à la maison :</b> draps, couettes, oreillers, skis, chaussures de ski et bâtons. Une valise cabine et un sac chacun, pas plus.</p></div></div></section>
 <section class="band ice" id="courses"><div class="in"><h2>Les courses</h2><div class="net"></div><div>
-<p class="lead">Cette liste est commune : quand quelqu'un coche, son prénom s'affiche pour tout le monde.</p>
+<p class="lead">La même liste pour tous les quatre : ce que tu coches ou ajoutes se voit chez les autres.</p>
 <div class="cols deux"><div class="pile"><section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 22V43H39V22L24 9Z" fill="#fff" stroke="#0c2238" stroke-width="2.5"/><path d="M4 24 24 6 44 24" fill="none" stroke="#d92b2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="29" width="9" height="14" fill="#1f74d1"/></svg><div><h3>À prendre de chez nous</h3><p>Tout ça, c'est autant de moins à payer là-haut.</p></div><b class="cnt" data-c="maison"></b></div><ul class="ck" data-list="maison"></ul><form class="add" data-l="maison"><input aria-label="Ajouter un truc" placeholder="Ajouter un truc" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section><section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 20V43H41V20Z" fill="#fff" stroke="#0c2238" stroke-width="2.5"/><path d="M4 20 9 7H39L44 20Z" fill="#1f74d1"/><path d="M12 20 15 7h6l-2 13ZM29 20 27 7h6l3 13Z" fill="#fff"/><rect x="12" y="27" width="10" height="16" fill="#1f9d8b"/><rect x="26" y="27" width="10" height="8" fill="#8cc7ee"/></svg><div><h3>À acheter avant de partir</h3><p>Pas trouvés sur le site du U Express de la station.</p></div><b class="cnt" data-c="avant"></b></div><ul class="ck" data-list="avant"></ul><form class="add" data-l="avant"><input aria-label="Ajouter un truc" placeholder="Ajouter un truc" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section><section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 20 11 6q0-3 3-2l6 16Z" fill="#d99a4a"/><path d="M30 20 34 7M34 20 41 10" stroke="#3b9a55" stroke-width="4" stroke-linecap="round"/><rect x="20" y="7" width="9" height="14" fill="#1f74d1"/><path d="M7 18H41L38 44H10Z" fill="#c98f5a"/><path d="M7 18H41l-.5 4H7.500Z" fill="#a66d3b"/></svg><div><h3>Mercredi 3, après le ski</h3><p>Environ 38 €, pour la fin de la semaine.</p></div><b class="cnt" data-c="mercredi"></b></div><ul class="ck" data-list="mercredi"></ul><form class="add" data-l="mercredi"><input aria-label="Ajouter un truc" placeholder="Ajouter un truc" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section><section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44 6 12Q24 2 42 12Z" fill="#ffd568"/><path d="M6 12Q24 2 42 12" stroke="#d99a4a" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="19" cy="18" r="4" fill="#d9392f"/><circle cx="30" cy="20" r="4" fill="#d9392f"/><circle cx="24" cy="30" r="4" fill="#d9392f"/></svg><div><h3>Samedi 6, en rentrant</h3><p>Environ 14 €.</p></div><b class="cnt" data-c="samedi"></b></div><ul class="ck" data-list="samedi"></ul><form class="add" data-l="samedi"><input aria-label="Ajouter un truc" placeholder="Ajouter un truc" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section></div>
 <div class="pile"><section class="bloc"><div class="bh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 20 11 6q0-3 3-2l6 16Z" fill="#d99a4a"/><path d="M30 20 34 7M34 20 41 10" stroke="#3b9a55" stroke-width="4" stroke-linecap="round"/><rect x="20" y="7" width="9" height="14" fill="#1f74d1"/><path d="M7 18H41L38 44H10Z" fill="#c98f5a"/><path d="M7 18H41l-.5 4H7.500Z" fill="#a66d3b"/></svg><div><h3>Dimanche 31, au drive</h3><p>Environ 123 €, sans le jus. Prix du U Express le 1er janvier.</p></div><b class="cnt" data-c="dimanche"></b></div><ul class="ck" data-list="dimanche"></ul><form class="add" data-l="dimanche"><input aria-label="Ajouter un truc" placeholder="Ajouter un truc" maxlength="80" enterkeyhint="done" autocomplete="off"><button class="bt">Ajouter</button></form></section></div></div></div></div></section>
 <section class="band" id="afaire"><div class="in"><h2>À faire avant de partir</h2><ol class="todo">
@@ -178,55 +177,55 @@ const LS={"perso": [["Papiers et argent", [["p-id", "Carte d'identité", "Demand
 const KEY='sb_publishable_5fDGf7AX-x-cb87HpV1X3Q_DLj0AC2o',API='https://jsiabvaqpcqqwkldyaxi.supabase.co/rest/v1/rpc/';
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-// lien perso : #moi=Prénom.clé → le téléphone retient qui c'est, puis la clé disparaît de l'adresse
-function lien(){const m=location.hash.match(/^#moi=([A-Za-z]+)\.([0-9a-f-]{36})$/);if(!m||!NOM.includes(m[1]))return false;set('ski-qui',m[1]);set('ski-cle-'+m[1],m[2]);history.replaceState(null,'',location.pathname+location.search+'#checklist');return true}
-lien();
-let moi=get('ski-qui',null),vue,net='',busy=false;if(!NOM.includes(moi))moi=null;
-let cle=moi?get('ski-cle-'+moi,null):null,perdu=false;
-// sans lien perso : « Invité », qui n'ouvre que les courses
-const INV='Invité',CINV='00000000-0000-4000-8000-000000000000';if(!cle){moi=INV;cle=CINV}
-const vide={items:[],ticks:[]};let base=moi?get('ski-etat-'+moi,vide):vide,ops=moi?get('ski-ops-'+moi,[]):[];
-const SHARED=['commun','maison','avant','dimanche','mercredi','samedi'];
+// anciens liens perso : on garde juste le prénom
+{const m=location.hash.match(/^#moi=([A-Za-z]+)/);if(m){if(NOM.includes(m[1]))set('ski-qui',m[1]);history.replaceState(null,'',location.pathname+location.search+'#checklist')}}
+let moi=get('ski-qui',null),vue,net='',busy=false,dis=false;if(!NOM.includes(moi))moi=null;
+const INV='Invité',vide={items:[],ticks:[]},SHARED=['commun','maison','avant','dimanche','mercredi','samedi'];
+// perso : seulement sur ce téléphone ; base + ops : listes communes, partagées
+let perso=get('ski-perso',null),base=get('ski-commun',vide),ops=get('ski-envoi',[]);
+if(!perso){const a=moi?get('ski-etat-'+moi,vide):vide;perso={ticks:a.ticks.filter(t=>t.scope===moi).map(t=>t.item),items:a.items.filter(i=>i.list==='perso').map(i=>[i.id,i.label])};set('ski-perso',perso)}
 // état affiché = dernier état reçu + ce qui n'est pas encore envoyé
 const etat=()=>ops.reduce((e,[f,a])=>{
-  if(f==='ski_tick'){const sc=a.p_perso?moi:'tous',t=e.ticks.filter(x=>x.scope!==sc||x.item!==a.p_item),old=e.ticks.find(x=>x.scope===sc&&x.item===a.p_item);return{...e,ticks:a.p_on?[...t,old||{scope:sc,item:a.p_item,by:moi}]:t}}
-  if(f==='ski_add')return e.items.some(x=>x.id===a.p_id)?e:{...e,items:[...e.items,{id:a.p_id,list:a.p_list,owner:moi,label:a.p_label}]};
+  if(f==='ski_tick'){const old=e.ticks.find(x=>x.item===a.p_item),t=e.ticks.filter(x=>x!==old);return{...e,ticks:a.p_on?[...t,old||{item:a.p_item,by:a.p_who}]:t}}
+  if(f==='ski_add')return e.items.some(x=>x.id===a.p_id)?e:{...e,items:[...e.items,{id:a.p_id,list:a.p_list,owner:a.p_who,label:a.p_label}]};
   return{...e,items:e.items.filter(x=>x.id!==a.p_id)}},base);
-const ligne=(it,e,perso,own,nom)=>{const t=e.ticks.find(x=>x.scope===(perso?moi:'tous')&&x.item===it[0]);
-  return`<li><label><input type="checkbox" data-k="${it[0]}" data-p="${perso?1:''}"${t?' checked':''}><span><i>${esc(it[1])}</i>${it[2]?`<small>${esc(it[2])}</small>`:''}${t&&(nom||/^(c|m)-/.test(it[0]))&&t.by!==INV&&!perso?`<small class="by">Pris par ${t.by}</small>`:''}</span><b>${it[3]?it[3].toLocaleString('fr-FR',{minimumFractionDigits:2})+' €':''}</b></label>${own?`<button type="button" class="del" data-d="${it[0]}" aria-label="Supprimer ${esc(it[1])}">×</button>`:''}</li>`};
-function qui(){
-  const nt=net?`<p class="sync">${net}</p>`:'',h=moi!==INV?nt:`<p><b>${perdu?"Ce lien ne marche plus.":"Ouvre ton lien perso pour voir ta liste."}</b></p><p>Chacun a le sien, c'est Paul qui l'envoie. Tu l'ouvres une fois et ce téléphone te reconnaît ensuite.</p>`;
-  const w=$('.who');if(w.dataset.h!==h){w.innerHTML=h;w.dataset.h=h}$('.net').innerHTML=nt;
-}
+const ligne=(it,on,p,own,by)=>`<li><label><input type="checkbox" data-k="${it[0]}" data-p="${p?1:''}"${on?' checked':''}><span><i>${esc(it[1])}</i>${it[2]?`<small>${esc(it[2])}</small>`:''}${by&&by!==INV?`<small class="by">Pris par ${by}</small>`:''}</span><b>${it[3]?it[3].toLocaleString('fr-FR',{minimumFractionDigits:2})+' €':''}</b></label>${own?`<button type="button" class="del" data-d="${it[0]}" data-p="${p?1:''}" aria-label="Supprimer ${esc(it[1])}">×</button>`:''}</li>`;
 function listes(){
-  document.querySelectorAll('.moi').forEach(x=>x.hidden=moi===INV);
-  qui();
-  $('#ctitre').textContent=moi!==INV?'La check-list '+(/^[AH]/.test(moi)?"d'":'de ')+moi:'La check-list';
-  const e=etat(),foc=document.activeElement?.dataset?.k,mes=l=>e.items.filter(x=>x.list===l).map(x=>[x.id,x.label,l==='commun'?'Ajouté par '+x.owner:'']);
-  const gr=[...LS.perso,...(moi==='Paul'?[["Paul, à ne pas oublier",LS.paul]]:[])];
-  const ok=(k,p)=>e.ticks.some(t=>t.scope===(p?moi:'tous')&&t.item===k);
-  $('#perso').innerHTML=gr.map(([t,l])=>`<section class="bloc"><div class="bh"><h3>${t}</h3><b class="cnt">${l.filter(i=>ok(i[0],1)).length}/${l.length}</b></div><ul class="ck">${l.map(i=>ligne(i,e,1)).join('')}</ul></section>`).join('');
-  $('[data-list=perso]').innerHTML=mes('perso').map(i=>ligne(i,e,1,1)).join('');
-  const all=[...gr.flatMap(z=>z[1]),...mes('perso')];$('#cprog').textContent=`${all.filter(i=>ok(i[0],1)).length} sur ${all.length} dans la valise.`;
-  SHARED.forEach(l=>{const m=mes(l),a=[...LS[l],...m];$(`[data-list=${l}]`).innerHTML=LS[l].map(i=>ligne(i,e)).join('')+m.map(i=>ligne(i,e,0,1,l==='commun'||l==='maison')).join('');$(`[data-c=${l}]`).textContent=`${a.filter(i=>ok(i[0])).length}/${a.length}`});
-  if(foc)$(`[data-k="${foc}"]`)?.focus({preventScroll:true});
+  const e=etat(),a=document.activeElement?.dataset,foc=a?.k?`[data-k="${a.k}"]`:a?.q?`[data-q="${a.q}"]`:'';
+  const gr=[...LS.perso,...(moi==='Paul'?[["Paul, à ne pas oublier",LS.paul]]:[])],ok=k=>perso.ticks.includes(k);
+  $('#perso').innerHTML=gr.map(([t,l])=>`<section class="bloc"><div class="bh"><h3>${t}</h3><b class="cnt">${l.filter(i=>ok(i[0])).length}/${l.length}</b></div><ul class="ck">${l.map(i=>ligne(i,ok(i[0]),1)).join('')}</ul></section>`).join('');
+  $('[data-list=perso]').innerHTML=perso.items.map(i=>ligne(i,ok(i[0]),1,1)).join('');
+  const all=[...gr.flatMap(z=>z[1]),...perso.items];$('#cprog').textContent=`${all.filter(i=>ok(i[0])).length} sur ${all.length} dans la valise.`;
+  $('#qui').innerHTML=`<p${dis?' class="dis" role="alert"':''}>${moi?'Ton prénom :':dis?"Touche d'abord ton prénom, pour qu'on sache qui prend quoi :":'Touche ton prénom, pour qu\'on sache qui prend quoi :'}</p><div>${NOM.map(n=>`<button type="button" data-q="${n}" aria-pressed="${n===moi}">${n}</button>`).join('')}</div>`;
+  SHARED.forEach(l=>{const m=e.items.filter(x=>x.list===l).map(x=>[x.id,x.label]),t=k=>e.ticks.find(x=>x.item===k),z=[...LS[l],...m],nom=l==='commun'||l==='maison';
+    $(`[data-list=${l}]`).innerHTML=z.map((i,n)=>ligne(i,t(i[0]),0,n>=LS[l].length,nom&&t(i[0])?.by)).join('');$(`[data-c=${l}]`).textContent=`${z.filter(i=>t(i[0])).length}/${z.length}`});
+  document.querySelectorAll('.net').forEach(x=>x.innerHTML=net?`<p class="sync">${net}</p>`:'');
+  if(foc)$(foc)?.focus({preventScroll:true});
 }
 const rpc=async(f,a)=>{const q=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});if(!q.ok)throw Object.assign(Error(),{s:q.status});return q.json()};
 async function sync(){
-  if(!moi||busy)return;busy=true;const q=moi;let n='';
+  if(busy)return;busy=true;let n='';
   try{let e;
-    while(ops.length&&q===moi){const o=ops[0];try{e=await rpc(o[0],{...o[1],p_who:q,p_key:cle})}catch(x){if(x.s!==400)throw x}if(q!==moi)break;ops.shift();if(e)base=e;set('ski-ops-'+q,ops)}
-    if(!e&&q===moi){e=await rpc('ski_state',{p_who:q,p_key:cle});if(q===moi)base=e}
-    if(q===moi)set('ski-etat-'+q,base);
-  }catch(x){if(x.s===401&&q===moi&&q!==INV){busy=false;set('ski-cle-'+q,null);moi=INV;cle=CINV;base=get('ski-etat-'+INV,vide);ops=get('ski-ops-'+INV,[]);net='';perdu=true;listes();return sync()}n='Pas de réseau : tes changements partiront dès que ça revient.'}
+    while(ops.length){try{e=await rpc(...ops[0])}catch(x){if(x.s!==400)throw x}ops.shift();if(e)base=e;set('ski-envoi',ops)}
+    if(!e)base=await rpc('ski_state',{});
+    set('ski-commun',base);
+  }catch{n='Pas de réseau : tes changements partiront dès que ça revient.'}
   busy=false;const was=JSON.stringify([listes.v,net]);net=n;const v=JSON.stringify(etat());listes.v=v;if(was!==JSON.stringify([v,net]))listes();if(ops.length&&!n)sync();
 }
-const faire=(f,a)=>{ops.push([f,{p_who:moi,...a}]);set('ski-ops-'+moi,ops);listes();sync()};
-document.addEventListener('change',e=>{const d=e.target.dataset;if(d.k)faire('ski_tick',{p_item:d.k,p_perso:!!d.p,p_on:e.target.checked})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;
-  if(confirm('Supprimer cet ajout ?'))faire('ski_del',{p_id:b.dataset.d})});
+const faire=(f,a)=>{ops.push([f,a]);set('ski-envoi',ops);listes();sync()},garde=()=>{set('ski-perso',perso);listes()};
+document.addEventListener('change',e=>{const d=e.target.dataset,on=e.target.checked;if(!d.k)return;
+  if(d.p){perso.ticks=perso.ticks.filter(k=>k!==d.k);if(on)perso.ticks.push(d.k);return garde()}
+  if(on&&!moi&&e.target.closest('[data-list=commun]')){dis=true;listes();return $('#qui').scrollIntoView({block:'center'})}
+  faire('ski_tick',{p_who:moi||INV,p_item:d.k,p_on:on})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-q]');if(!b)return;
+  if(b.dataset.q){const y=b.getBoundingClientRect().top;moi=b.dataset.q;dis=false;set('ski-qui',moi);listes();return scrollBy(0,$(`[data-q=${moi}]`).getBoundingClientRect().top-y)}
+  if(!confirm('Supprimer cet ajout ?'))return;const k=b.dataset.d;
+  if(b.dataset.p){perso.items=perso.items.filter(i=>i[0]!==k);perso.ticks=perso.ticks.filter(x=>x!==k);return garde()}
+  faire('ski_del',{p_id:k})});
 document.addEventListener('submit',e=>{const f=e.target;if(!f.matches('.add'))return;e.preventDefault();const i=f.querySelector('input'),t=i.value.trim().replace(/\s+/g,' ');if(!t)return i.focus();
-  i.value='';faire('ski_add',{p_list:f.dataset.l,p_label:t,p_id:([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16))})});
+  const id=([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));i.value='';
+  if(f.dataset.l==='perso'){perso.items.push([id,t]);return garde()}
+  faire('ski_add',{p_who:moi||INV,p_list:f.dataset.l,p_label:t,p_id:id})});
 const enliste=()=>!document.hidden&&(vue==='checklist'||vue==='courses');
 setInterval(()=>enliste()&&sync(),6000);addEventListener('online',sync);document.addEventListener('visibilitychange',()=>enliste()&&sync());
 let carte=()=>{};
@@ -235,7 +234,7 @@ function page(){
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(ch||location.hash)scrollTo(0,0);if(h==='appart')carte();if(enliste()){listes();sync()}
 }
-addEventListener('hashchange',()=>lien()?location.reload():page());page();
+addEventListener('hashchange',page);page();
 const LIFT=[['Jandri 3S',1,45.0098,6.12666,44.99769,6.17187],['Jandri 3S',0,44.99761,6.1724,44.99661,6.2043],['Diable',1,45.00431,6.12496,44.99807,6.14796],['Super Diable',0,44.99685,6.14734,44.99149,6.15785],['Belle Étoile',1,45.01505,6.12685,45.0094,6.14377],['Village',1,45.01829,6.13049,45.00966,6.14381],['Super Venosc',1,45.00634,6.11942,45.00832,6.10554],['Venosc',1,45.00266,6.11955,44.98782,6.11612],['Vallée Blanche',1,45.01808,6.12396,45.00939,6.10603],['La Côte',0,45.02329,6.12315,45.01663,6.11892],['Petite Aiguille',0,45.02348,6.12302,45.02386,6.13318],['Mont-de-Lans',0,45.03306,6.12702,45.02357,6.12446],["L'Alpette",0,45.01218,6.1269,45.01196,6.13183],['Les Crêtes',0,45.01026,6.14088,44.99862,6.14833],['Téléski des Lutins',0,45.01072,6.12638,45.01058,6.13139],['Téléski du Viking',0,45.00578,6.12599,45.00556,6.12913],['Téléski de Côte Brune',0,45.00662,6.12727,45.00635,6.13323],["Téléski de l'Orée des Pistes",0,45.00862,6.12585,45.00848,6.13275],['Téléski des Gentianes',0,45.00503,6.12519,45.00504,6.12852],['La Voûte',0,45.0112,6.15164,45.00902,6.14575],['Bellecombes',0,45.00225,6.15846,44.99233,6.16187],['La Fée',0,45.01875,6.1625,45.00438,6.16755],['Le Sautet',0,45.00023,6.1674,45.0042,6.16676],['La Toura',0,44.99376,6.17339,44.98597,6.17856],['Pierre Grosse',0,45.01413,6.17461,45.00085,6.19998]];
 let map;
 carte=()=>{
